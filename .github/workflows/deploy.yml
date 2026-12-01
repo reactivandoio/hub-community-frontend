@@ -33,19 +33,26 @@ jobs:
           [ -d "$APP_DIR/.git" ] && { [ -f "$APP_DIR/makefile" ] || [ -f "$APP_DIR/Makefile" ]; } || { echo "$APP_DIR não parece o projeto (sem .git ou makefile)." >&2; exit 1; }
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
+      # Cada secret pelo nome, nunca o objeto secrets inteiro: o GitHub trava o workflow como
+      # "may be malicious" (runner self-hosted em repositório público). Secret novo: uma linha
+      # aqui e no outro workflow do thor (o teste dos scripts confere as duas listas).
       - name: Montar o .env a partir dos secrets
         env:
-          ALL_SECRETS: ${{ toJSON(secrets) }}
-        run: |
-          umask 077
-          printf '%s' "$ALL_SECRETS" \
-            | jq -r 'to_entries[]
-                | select(.key | test("^(SSH_|GITHUB_|ACTIONS_)"; "i") | not)
-                | "\(.key)=\(.value)"' > "$RUNNER_TEMP/app.env"
-          echo "Variáveis no .env montado:"
-          cut -d= -f1 "$RUNNER_TEMP/app.env" | sort | sed 's/^/  /'
+          APP_ENV_GRAPHQL_URL: ${{ secrets.GRAPHQL_URL }}
+          APP_ENV_MANAGER_TOKEN: ${{ secrets.MANAGER_TOKEN }}
+          APP_ENV_MANAGER_URL: ${{ secrets.MANAGER_URL }}
+          APP_ENV_NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
+          APP_ENV_NEXT_PUBLIC_FIREBASE_APP_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_APP_ID }}
+          APP_ENV_NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN }}
+          APP_ENV_NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID }}
+          APP_ENV_NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
+          APP_ENV_NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
+          APP_ENV_NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ secrets.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET }}
+          APP_ENV_NEXT_PUBLIC_GRAPHQL_URL: ${{ secrets.NEXT_PUBLIC_GRAPHQL_URL }}
+          APP_ENV_NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+        run: bash .github/scripts/build-env.sh "$RUNNER_TEMP/app.env"
 
       - name: Pôr o .env montado ao lado do atual
         run: install -m 600 "$RUNNER_TEMP/app.env" "$APP_DIR/$ENV_FILE.next"
