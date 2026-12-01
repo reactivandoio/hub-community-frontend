@@ -3,7 +3,7 @@ symptom: "GitHub detected that this workflow file may be malicious. It will not 
 tags: [deploy, github-actions, self-hosted, secrets]
 evidence: observed
 card: REA-99
-pr: https://github.com/reactivandoio/hub-community-frontend/pull/PRNUM
+pr: https://github.com/reactivandoio/hub-community-frontend/pull/102
 agent: claude
 date: 2026-12-01
 ---
