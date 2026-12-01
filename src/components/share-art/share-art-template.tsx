@@ -19,6 +19,10 @@ const ROLE_BADGE: Record<string, string> = {
   Voluntário: 'bg-pink-500 text-white',
   Palestrante: 'bg-sky-500 text-white',
   Organizador: 'bg-white text-slate-950',
+  // REA-99: the feminine forms wear their role's color.
+  Mentora: 'bg-violet-500 text-white',
+  Voluntária: 'bg-pink-500 text-white',
+  Organizadora: 'bg-white text-slate-950',
 };
 
 export interface ShareArtTemplateProps {

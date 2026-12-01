@@ -330,13 +330,19 @@ describe('ShareArtConfigForm — roles offered in the generator (REA-49)', () =>
     font: 'inter', size: 0.04, color: '#ffffff', align: 'center',
   };
   const withRole = () => ({ ...storyFormat(), role_text: ROLE });
-  const roleBox = (role: string) => screen.getByRole('checkbox', { name: role });
+  // REA-99: a role with a feminine form is labeled with both ("Mentor / Mentora").
+  const LABEL: Record<string, string> = {
+    Mentor: 'Mentor / Mentora', Voluntário: 'Voluntário / Voluntária', Organizador: 'Organizador / Organizadora',
+  };
+  const roleBox = (role: string) => screen.getByRole('checkbox', { name: LABEL[role] ?? role });
   const ORDER = ['Participante', 'Líder', 'Mentor', 'Voluntário', 'Palestrante', 'Organizador'];
 
   it('marks every role, in the usual order, when nothing is configured', () => {
     renderForm(null);
     const group = screen.getByRole('group', { name: 'Papéis oferecidos no gerador' });
-    expect(Array.from(group.querySelectorAll('label')).map(l => l.textContent)).toEqual(ORDER);
+    expect(Array.from(group.querySelectorAll('label')).map(l => l.textContent)).toEqual(
+      ORDER.map(role => LABEL[role] ?? role)
+    );
     ORDER.forEach(role => expect(roleBox(role)).toBeChecked());
   });
 

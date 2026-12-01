@@ -28,6 +28,41 @@ export function offeredRoles(
   return picked.length ? picked : [...SHARE_ART_ROLES];
 }
 
+/**
+ * REA-99: the feminine form of each role that has one (Organizador → Organizadora). Unisex roles
+ * (Participante, Líder, Palestrante) are left out. The event's config stays keyed by the role
+ * (SHARE_ART_ROLES, the BFF's list): offering a role offers both of its forms, and the person picks
+ * the one that fits — the profile has no gender to derive it from.
+ */
+export const SHARE_ART_ROLE_FEMININE: Readonly<
+  Partial<Record<ShareArtRole, string>>
+> = {
+  Mentor: 'Mentora',
+  Voluntário: 'Voluntária',
+  Organizador: 'Organizadora',
+};
+
+/** REA-99: the texts a role can be drawn as — the role itself, then its feminine form if any. */
+export function roleForms(role: ShareArtRole): string[] {
+  const feminine = SHARE_ART_ROLE_FEMININE[role];
+  return feminine ? [role, feminine] : [role];
+}
+
+/** REA-99: how the admin sees a role in the list it marks ("Organizador / Organizadora"). */
+export function roleLabel(role: ShareArtRole): string {
+  return roleForms(role).join(' / ');
+}
+
+/**
+ * REA-99: the options of "Seu papel no evento" — every form of each offered role (offeredRoles),
+ * the feminine right after its role.
+ */
+export function offeredRoleOptions(
+  configured?: readonly string[] | null
+): string[] {
+  return offeredRoles(configured).flatMap(roleForms);
+}
+
 export type ShareArtFormat = 'story' | 'feed';
 
 export const SHARE_ART_FORMATS: Record<
