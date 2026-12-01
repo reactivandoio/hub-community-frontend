@@ -91,7 +91,7 @@ describe("ShareArtGenerator — name and role on the organizer's art (REA-47)", 
     render(<ShareArtGenerator event={EVENT} defaultName="Ana" customConfig={WITH_TEXTS} />);
     await screen.findByRole('img', { name: 'Prévia da sua arte' });
     expect(screen.getByText('Seu papel no evento')).toBeInTheDocument();
-    for (const role of ['Participante', 'Líder', 'Mentor', 'Voluntário', 'Palestrante', 'Organizador']) {
+    for (const role of ['Participante', 'Líder', 'Mentor', 'Mentora', 'Voluntário', 'Voluntária', 'Palestrante', 'Organizador', 'Organizadora']) {
       expect(screen.getByRole('button', { name: role })).toBeInTheDocument();
     }
     await userEvent.click(screen.getByRole('button', { name: 'Mentor' }));
@@ -127,10 +127,10 @@ describe('ShareArtGenerator — roles offered by the organizer (REA-49)', () => 
   const roleButtons = () =>
     screen.getAllByRole('button').filter(b => b.closest('section')?.textContent?.includes('Seu papel no evento'));
 
-  it('offers every role, in the usual order, without configuration', () => {
+  it('offers every role, in the usual order, with the feminine forms (REA-99), without configuration', () => {
     render(<ShareArtGenerator event={EVENT} customConfig={{ ...CONFIG, story: null, roles: null }} />);
     expect(roleButtons().map(b => b.textContent)).toEqual([
-      'Participante', 'Líder', 'Mentor', 'Voluntário', 'Palestrante', 'Organizador',
+      'Participante', 'Líder', 'Mentor', 'Mentora', 'Voluntário', 'Voluntária', 'Palestrante', 'Organizador', 'Organizadora',
     ]);
   });
 
@@ -138,7 +138,7 @@ describe('ShareArtGenerator — roles offered by the organizer (REA-49)', () => 
     render(
       <ShareArtGenerator event={EVENT} customConfig={{ ...CONFIG, story: null, roles: ['Organizador', 'Mentor'] }} />
     );
-    expect(roleButtons().map(b => b.textContent)).toEqual(['Mentor', 'Organizador']);
+    expect(roleButtons().map(b => b.textContent)).toEqual(['Mentor', 'Mentora', 'Organizador', 'Organizadora']);
     expect(screen.getByRole('button', { name: 'Mentor' })).toHaveAttribute('aria-pressed', 'true');
     // The default art shows the picked role.
     expect(screen.getAllByText('Mentor').length).toBeGreaterThan(1);
@@ -156,7 +156,7 @@ describe('ShareArtGenerator — roles offered by the organizer (REA-49)', () => 
     const config: ShareArtConfig = {
       ...CONFIG,
       story: { ...CONFIG.story!, role_text: TEXT, name_text: { ...TEXT, y: 0.7 } },
-      roles: ['Voluntário'],
+      roles: ['Líder'],
     };
     render(<ShareArtGenerator event={EVENT} customConfig={config} />);
     await screen.findByRole('img', { name: 'Prévia da sua arte' });
@@ -166,6 +166,18 @@ describe('ShareArtGenerator — roles offered by the organizer (REA-49)', () => 
 
   it('offers every role when the list is empty (the role text is not on the art)', () => {
     render(<ShareArtGenerator event={EVENT} customConfig={{ ...CONFIG, story: null, roles: [] }} />);
-    expect(roleButtons()).toHaveLength(6);
+    expect(roleButtons()).toHaveLength(9);
+  });
+
+  // REA-99: a role with a feminine form is offered in both forms, and the art shows the one picked.
+  it('with a single role that has a feminine form, asks which form and draws the picked one', async () => {
+    render(<ShareArtGenerator event={EVENT} customConfig={{ ...CONFIG, story: null, roles: ['Organizador'] }} />);
+    expect(screen.getByText('Seu papel no evento')).toBeInTheDocument();
+    expect(roleButtons().map(b => b.textContent)).toEqual(['Organizador', 'Organizadora']);
+    expect(screen.getByRole('button', { name: 'Organizador' })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'Organizadora' }));
+    expect(screen.getByRole('button', { name: 'Organizadora' })).toHaveAttribute('aria-pressed', 'true');
+    // The default art shows the picked form.
+    expect(screen.getAllByText('Organizadora').length).toBeGreaterThan(1);
   });
 });

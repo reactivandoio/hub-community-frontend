@@ -35,14 +35,13 @@ import {
   SHARE_ART_NAME_MAX,
   buildShareArtEvent,
   cleanShareArtName,
-  offeredRoles,
+  offeredRoleOptions,
   sameOriginImageUrl,
   shareArtFileName,
   shareArtHeadline,
   type ShareArtEventInput,
   type ShareArtFilter,
   type ShareArtFormat,
-  type ShareArtRole,
 } from '@/lib/share-art';
 import {
   areaAspect,
@@ -152,11 +151,11 @@ export function ShareArtGenerator({
   );
 
   const [format, setFormat] = useState<ShareArtFormat>('story');
-  const [pickedRole, setRole] = useState<ShareArtRole>('Participante');
+  const [pickedRole, setRole] = useState<string>('Participante');
   // REA-49: only the roles the organizer offers, in the usual order; a single one is picked alone
-  // and its step is not asked.
+  // and its step is not asked. REA-99: each role comes with its feminine form, if it has one.
   const roles = useMemo(
-    () => offeredRoles(customConfig?.roles),
+    () => offeredRoleOptions(customConfig?.roles),
     [customConfig?.roles]
   );
   const role = roles.includes(pickedRole) ? pickedRole : roles[0];

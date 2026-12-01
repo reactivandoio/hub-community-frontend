@@ -49,6 +49,7 @@ import { UPSERT_SHARE_ART_CONFIG } from '@/lib/queries';
 import {
   SHARE_ART_FORMATS,
   SHARE_ART_ROLES,
+  roleLabel,
   sameOriginImageUrl,
   type ShareArtFormat,
   type ShareArtRole,
@@ -738,8 +739,10 @@ export function ShareArtConfigForm({
           <CardTitle>Papéis no gerador</CardTitle>
           <CardDescription>
             Quais papéis o participante pode escolher em &quot;Seu papel no
-            evento&quot;, nos dois formatos e na arte padrão. Com um papel só,
-            ele já vem escolhido e o passo não aparece.
+            evento&quot;, nos dois formatos e na arte padrão. Papéis com forma
+            feminina aparecem nas duas formas (Organizador e Organizadora), e o
+            participante escolhe a sua. Com um só papel sem forma feminina, ele
+            já vem escolhido e o passo não aparece.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -761,7 +764,7 @@ export function ShareArtConfigForm({
                     disabled={locked}
                     onCheckedChange={value => toggleRole(role, value === true)}
                   />
-                  <Label htmlFor={id}>{role}</Label>
+                  <Label htmlFor={id}>{roleLabel(role)}</Label>
                 </div>
               );
             })}

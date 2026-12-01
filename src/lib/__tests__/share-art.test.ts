@@ -7,7 +7,10 @@ import {
   cleanShareArtName,
   fitWithin,
   formatShareArtDate,
+  offeredRoleOptions,
   offeredRoles,
+  roleForms,
+  roleLabel,
   sameOriginImageUrl,
   shareArtFileName,
 } from '../share-art';
@@ -133,5 +136,27 @@ describe('offeredRoles', () => {
   it('falls back to every role on an empty or unknown list (the default art still needs one)', () => {
     expect(offeredRoles([])).toEqual([...SHARE_ART_ROLES]);
     expect(offeredRoles(['Patrocinador'])).toEqual([...SHARE_ART_ROLES]);
+  });
+});
+
+// REA-99: feminine forms of the roles.
+describe('roleForms / roleLabel / offeredRoleOptions', () => {
+  it('adds the feminine form only to the roles that change, unisex ones stay as they are', () => {
+    expect(roleForms('Organizador')).toEqual(['Organizador', 'Organizadora']);
+    expect(roleForms('Mentor')).toEqual(['Mentor', 'Mentora']);
+    expect(roleForms('Voluntário')).toEqual(['Voluntário', 'Voluntária']);
+    expect(roleForms('Participante')).toEqual(['Participante']);
+    expect(roleForms('Líder')).toEqual(['Líder']);
+    expect(roleForms('Palestrante')).toEqual(['Palestrante']);
+  });
+  it('labels a role with both forms for the admin', () => {
+    expect(roleLabel('Organizador')).toBe('Organizador / Organizadora');
+    expect(roleLabel('Palestrante')).toBe('Palestrante');
+  });
+  it('offers each offered role followed by its feminine form', () => {
+    expect(offeredRoleOptions(['Organizador', 'Líder'])).toEqual(['Líder', 'Organizador', 'Organizadora']);
+    expect(offeredRoleOptions(null)).toEqual([
+      'Participante', 'Líder', 'Mentor', 'Mentora', 'Voluntário', 'Voluntária', 'Palestrante', 'Organizador', 'Organizadora',
+    ]);
   });
 });
