@@ -75,4 +75,27 @@ done < "$FILE"
 value=""
 
 echo "$count variável(is) gravada(s)."
+
+# O deploy só leva para o .env os secrets listados no passo "Montar o .env" dos workflows do thor
+# (APP_ENV_<NOME>: ${{ secrets.<NOME> }}); o GitHub trava o workflow que lê todos de uma vez.
+WORKFLOW=.github/workflows/deploy.yml
+unlisted_keys() {
+  local line key
+  while IFS= read -r line || [ -n "$line" ]; do
+    line=${line%$'\r'}
+    line="${line#"${line%%[![:space:]]*}"}"
+    case "$line" in '' | '#'*) continue ;; esac
+    line=${line#export }
+    key=${line%%=*}
+    grep -qF "APP_ENV_$key: \${{ secrets.$key }}" "$WORKFLOW" || echo "  $key"
+  done < "$FILE"
+}
+if [ -f "$WORKFLOW" ]; then
+  unlisted=$(unlisted_keys)
+  if [ -n "$unlisted" ]; then
+    echo "Atenção: estas variáveis ainda não vão para o .env do servidor. Acrescente cada uma no passo" >&2
+    echo "\"Montar o .env\" de .github/workflows/deploy.yml e deploy-env.yml (APP_ENV_NOME: \${{ secrets.NOME }}):" >&2
+    printf '%s\n' "$unlisted" >&2
+  fi
+fi
 echo "Agora apague o arquivo com as variáveis: rm $(pwd)/$FILE"

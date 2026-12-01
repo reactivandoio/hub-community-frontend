@@ -1,5 +1,5 @@
 #!/bin/bash
-# Testes do env-to-github.sh, do env-swap.sh e do passo que monta o .env no deploy-env.yml.
+# Testes do env-to-github.sh, do env-swap.sh e do build-env.sh (passo que monta o .env nos workflows do thor).
 # Usam um gh e um make falsos; nada sai da máquina. Rodar da raiz: bash .github/scripts/env-scripts.test.sh
 # Precisa de: bash, git, jq, ruby (para ler o passo do workflow).
 set -uo pipefail
@@ -60,6 +60,12 @@ check "export removido do nome" '[ -f "$GH_LOG/secret-A" ] && [ "$(cat "$GH_LOG/
 check "comentário e linha vazia ignorados" '[ "$(ls "$GH_LOG" | grep -c "^secret-")" -eq 6 ]'
 check "usa o Environment production" 'grep -q "secret set SEGREDO --env production -R acme/app" "$GH_LOG/args"'
 check "avisa para apagar o .env.temp" 'printf "%s" "$OUT" | grep -q "rm .*\.env\.temp"'
+
+R=$(new_repo listed); export GH_LOG="$R/gh"
+mkdir -p "$R/.github/workflows" && printf '          APP_ENV_A: ${{ secrets.A }}\n' > "$R/.github/workflows/deploy.yml"
+printf 'A=1\nNOVA=2\n' > "$R/.env.temp"
+OUT=$("$R/env-to-github.sh" 2>&1); RC=$?
+check "avisa da variável fora do deploy.yml" '[ $RC -eq 0 ] && printf "%s" "$OUT" | grep -qx "  NOVA" && printf "%s" "$OUT" | grep -q "ainda não vão para o .env" && [ "$(printf "%s" "$OUT" | grep -cx "  A")" -eq 1 ]'
 
 R=$(new_repo bad); export GH_LOG="$R/gh"
 printf 'A=1\nsem igual\n9X=2\nM="começa e não fecha\n' > "$R/.env.temp"
@@ -153,14 +159,24 @@ R=$(rm_repo c)
 OUT=$(GH_LOG="$R/gh" FAKE_REMOVED='X_OLD\n' FAKE_SECRETS='' bash "$R/env-remove-from-github.sh" --sem-deploy X_OLD 2>&1); RC=$?
 check "remove: secret ausente e --sem-deploy" '[ $RC -eq 0 ] && printf "%s" "$OUT" | grep -q "já não existia" && [ ! -e "$R/gh/workflow" ]'
 
-# ---------- passo "Montar o .env" do workflow ----------
-STEP=$(ruby -ryaml -e 'puts YAML.load_file(ARGV[0])["jobs"]["deploy"]["steps"].find { |s| s["name"].start_with?("Montar") }["run"]' "$ROOT/.github/workflows/deploy-env.yml")
+# ---------- passo "Montar o .env" dos workflows do thor (build-env.sh) ----------
 export RUNNER_TEMP="$WORK/runner"; mkdir -p "$RUNNER_TEMP"
-export ALL_SECRETS='{"github_token":"ghs_x","SSH_HOST":"h","SSH_PRIVATE_KEY":"k","A":"1","B":"\"x y\"","OPAPINGOU_API_KEY":"opk_test_abc"}'
-OUT=$(bash -c "$STEP" 2>&1); RC=$?
-check "workflow: monta o .env" '[ $RC -eq 0 ] && grep -qx "A=1" "$RUNNER_TEMP/app.env" && grep -qx "B=\"x y\"" "$RUNNER_TEMP/app.env" && grep -qx "OPAPINGOU_API_KEY=opk_test_abc" "$RUNNER_TEMP/app.env"'
-check "workflow: tira SSH_* e github_token do .env" '! grep -qi "^ssh_\|^github_token" "$RUNNER_TEMP/app.env"'
-check "workflow: log só com nomes" '! printf "%s" "$OUT" | grep -q "opk_test_abc\|x y"'
+OUT=$(env -i PATH="$PATH" APP_ENV_A=1 APP_ENV_B='"x y"' APP_ENV_OPAPINGOU_API_KEY=opk_test_abc APP_ENV_VAZIO= \
+  OUTRA=nao bash "$ROOT/.github/scripts/build-env.sh" "$RUNNER_TEMP/app.env" 2>&1); RC=$?
+check "build-env: monta o .env" '[ $RC -eq 0 ] && grep -qx "A=1" "$RUNNER_TEMP/app.env" && grep -qx "B=\"x y\"" "$RUNNER_TEMP/app.env" && grep -qx "OPAPINGOU_API_KEY=opk_test_abc" "$RUNNER_TEMP/app.env"'
+check "build-env: só APP_ENV_*, sem secret vazio" '[ "$(wc -l < "$RUNNER_TEMP/app.env" | tr -d " ")" = 3 ] && ! grep -q "^OUTRA\|^VAZIO" "$RUNNER_TEMP/app.env"'
+check "build-env: log só com nomes" '! printf "%s" "$OUT" | grep -q "opk_test_abc\|x y"'
+check "build-env: arquivo só para o dono" '[ "$(stat -c %a "$RUNNER_TEMP/app.env" 2>/dev/null || stat -f %Lp "$RUNNER_TEMP/app.env")" = 600 ]'
+
+# Secrets do passo "Montar" de um workflow: "NOME=secrets.NOME" por linha (APP_ENV_NOME → secret).
+mount_env() { ruby -ryaml -e 'y = YAML.load_file(ARGV[0]); s = y["jobs"]["deploy"]["steps"].find { |x| x["name"].start_with?("Montar") }; (s["env"] || {}).sort.each { |k, v| puts "#{k}=#{v}" }' "$1"; }
+DEPLOY_ENV=$(mount_env "$ROOT/.github/workflows/deploy.yml")
+check "thor: deploy.yml e deploy-env.yml montam o .env com os mesmos secrets" '[ -n "$DEPLOY_ENV" ] && [ "$DEPLOY_ENV" = "$(mount_env "$ROOT/.github/workflows/deploy-env.yml")" ]'
+mapping_ok() {
+  printf '%s\n' "$DEPLOY_ENV" | ruby -e 'exit(STDIN.each_line.all? { |l| k, v = l.chomp.split("=", 2); m = k.match(/\AAPP_ENV_(\w+)\z/); m && v == "${{ secrets.#{m[1]} }}" })'
+}
+check "thor: cada APP_ENV_X vem de secrets.X" mapping_ok
+check "thor: nenhuma aposentada (.github/env-removed) montada" '! printf "%s\n" "$DEPLOY_ENV" | sed "s/^APP_ENV_//; s/=.*//" | grep -qxFf <(grep -E "^[A-Za-z_]" "$ROOT/.github/env-removed")'
 
 # ---------- regras do runner self-hosted (roda em produção) ----------
 for wf in "$ROOT"/.github/workflows/*.yml; do
@@ -171,6 +187,10 @@ for wf in "$ROOT"/.github/workflows/*.yml; do
     check "$name: no thor, sem pull_request" '! printf "%s" "$TRIG" | grep -q "pull_request"'
     check "$name: todos os jobs em [self-hosted, thor]" '[ "$RUNS" = "self-hosted,thor" ]'
     check "$name: sem SSH" '! grep -q "secrets.SSH_\|ssh " "$wf"'
+    # REA-99: despejar todos os secrets num runner self-hosted de repositório público faz o GitHub
+    # travar o workflow como "may be malicious".
+    check "$name: sem toJSON(secrets)" '! grep -q "toJSON(secrets)" "$wf"'
+    check "$name: ações com SHA fixo" '! grep -E "^\s*(- )?uses:" "$wf" | grep -vqE "@[0-9a-f]{40}( |$)"'
     check "$name: caminho do projeto pode vir de vars.APP_DIR" 'grep -q "APP_DIR: \${{ vars.APP_DIR" "$wf"'
     check "$name: aceita makefile minúsculo" 'grep -q "\$APP_DIR/makefile" "$wf"'
   else
