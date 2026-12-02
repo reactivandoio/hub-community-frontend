@@ -19,6 +19,16 @@ const base = {
   start_date: '2027-01-25T21:30:00.000Z',
 };
 
+describe('SignupBar static + preview', () => {
+  it('renderiza em linha, sem lg:hidden nem dark:, e sem link no preview', () => {
+    const { container } = render(<SignupBar {...base} slotsLeft={3} variant="static" preview />);
+    expect(screen.getByRole('region', { name: 'Inscrição' })).toBeInTheDocument();
+    expect(screen.getByText('Quero ir')).toBeInTheDocument();
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(container.innerHTML).not.toMatch(/lg:hidden|dark:/);
+  });
+});
+
 describe('SignupBar', () => {
   it('mostra preço, vagas e "Quero ir"', () => {
     render(<SignupBar {...base} slotsLeft={18} variant="mobile" />);

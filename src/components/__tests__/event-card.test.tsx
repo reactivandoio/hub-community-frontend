@@ -53,3 +53,16 @@ describe('EventCard', () => {
     expect(container.innerHTML).toMatch(/motion-safe:group-hover:scale/);
   });
 });
+
+describe('EventCard preview', () => {
+  it('não é link nem entra na ordem de tab, mas mostra o mesmo conteúdo', () => {
+    const { container } = render(<EventCard event={base} preview />);
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(container.querySelector('[href], [tabindex]')).toBeNull();
+    expect(screen.getByText('React Goiânia')).toBeInTheDocument();
+  });
+  it('a linha de quando mostra só a hora (o dia vem do DateBlock)', () => {
+    render(<EventCard event={base} />);
+    expect(screen.getByText('09:00 · Goiânia')).toBeInTheDocument();
+  });
+});

@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react';
+
 import { EventCard } from '@/components/event-card';
 import { DateBlock } from '@/components/event/date-block';
-import { SignupCtaButton } from '@/components/event/signup-bar';
+import { SignupBar } from '@/components/event/signup-bar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { Event } from '@/lib/types';
@@ -43,14 +45,24 @@ const EXAMPLE_EVENT = {
 
 // Fixed so the sample never turns into "inscrições encerradas".
 const EXAMPLE_NOW = new Date('2026-12-01T12:00:00Z');
+const EXAMPLE_CTA_SUMMARY = { kind: 'free' } as const;
 const EXAMPLE_CTA = signupCta({
   eventPath: '/events/exemplo',
   hasInternalRegistration: true,
   signedUp: false,
-  summary: { kind: 'free' },
+  summary: EXAMPLE_CTA_SUMMARY,
 });
 
 /** The top of an event page on a phone, static: no image button and no second h1. */
+function Example({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <figure className="space-y-2">
+      {children}
+      <figcaption className="text-sm text-muted-foreground">Exemplo: {label}</figcaption>
+    </figure>
+  );
+}
+
 function MiniTop() {
   return (
     <div data-testid="mini-topo" className="space-y-3">
@@ -61,26 +73,6 @@ function MiniTop() {
       <span className="inline-block rounded-full bg-secondary px-3 py-1 text-[13px] font-semibold text-secondary-foreground">
         Presencial
       </span>
-    </div>
-  );
-}
-
-/**
- * Look-alike of the mobile SignupBar: the real one is hidden from `lg` up and carries a `dark:`
- * shadow, which would match inside a .light half. The button is the real one.
- */
-function SampleSignupBar() {
-  return (
-    <div
-      role="region"
-      aria-label="Inscrição"
-      className="flex items-center gap-3 rounded-2xl border border-border bg-background px-4 py-3 shadow-lg shadow-black/5"
-    >
-      <div className="min-w-0 leading-tight">
-        <p className="font-display text-base font-semibold text-foreground">Gratuito</p>
-        <p className="mt-0.5 text-sm text-muted-foreground">30 vagas</p>
-      </div>
-      <SignupCtaButton cta={EXAMPLE_CTA} showIcon={false} className="ml-auto h-11 shrink-0 px-6" />
     </div>
   );
 }
@@ -101,9 +93,15 @@ function Sample({ title, theme }: { title: string; theme: 'light' | 'dark' }) {
         <Badge className={SOFT}>Presencial</Badge>
         <Badge className={SUN}>Últimas vagas</Badge>
       </div>
-      <EventCard event={EXAMPLE_EVENT} now={EXAMPLE_NOW} />
-      <MiniTop />
-      <SampleSignupBar />
+      <Example label="Card de evento">
+        <EventCard event={EXAMPLE_EVENT} now={EXAMPLE_NOW} preview />
+      </Example>
+      <Example label="Topo da página do evento">
+        <MiniTop />
+      </Example>
+      <Example label="Barra de inscrição">
+        <SignupBar summary={EXAMPLE_CTA_SUMMARY} slotsLeft={30} cta={EXAMPLE_CTA} ended={false} start_date={EXAMPLE_EVENT.start_date} variant="static" preview />
+      </Example>
     </div>
   );
 }

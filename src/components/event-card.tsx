@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { DateBlock } from '@/components/event/date-block';
 import { GoingCount } from '@/components/event/going-count';
@@ -8,7 +9,7 @@ import type { Event } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 const TZ = 'America/Sao_Paulo';
-const WHEN = new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, weekday: 'short', hour: '2-digit', minute: '2-digit' });
+const WHEN = new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
 
 // estado, não marca (REA-101): green/zinc mark a status, so they stay out of the brand tokens.
 const STATUS = {
@@ -16,25 +17,33 @@ const STATUS = {
   past: { label: 'Finalizado', className: 'bg-zinc-600 text-white' },
 } as const;
 
+// Preview: same classes, but a plain div (no href, not focusable).
+function Wrapper({ href, preview, ...props }: { href: string; preview: boolean; className: string; children: ReactNode }) {
+  return preview ? <div {...props} /> : <Link href={href} {...props} />;
+}
+
 interface EventCardProps {
   event: Event;
   now?: Date;
   /** Lists of live and finished events keep their status badge over the image. */
   status?: keyof typeof STATUS;
+  /** Illustration only (the /marca page): the same card, but not a link and not focusable. */
+  preview?: boolean;
 }
 
 /** The one event card, used wherever events are listed. A server component: no hooks. */
-export function EventCard({ event, now = new Date(), status }: EventCardProps) {
+export function EventCard({ event, now = new Date(), status, preview = false }: EventCardProps) {
   const price = eventPriceSummary(event.products, now);
   const href = `/events/${event.slug || event.documentId || event.id}`;
   const image = Array.isArray(event.images) && event.images.length > 0 ? event.images[0] : '/placeholder.svg';
-  const when = event.start_date ? WHEN.format(new Date(event.start_date)).replace('.', '') : null;
+  const when = event.start_date ? WHEN.format(new Date(event.start_date)) : null;
   const community = event.communities?.[0]?.title;
   const state = status ? STATUS[status] : null;
 
   return (
-    <Link
+    <Wrapper
       href={href}
+      preview={preview}
       className="group block h-full overflow-hidden rounded-2xl border border-border/60 bg-card text-card-foreground transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
@@ -74,6 +83,6 @@ export function EventCard({ event, now = new Date(), status }: EventCardProps) {
         {community && <p className="text-sm text-foreground">por {community}</p>}
         <GoingCount count={event.signups_count} />
       </div>
-    </Link>
+    </Wrapper>
   );
 }
