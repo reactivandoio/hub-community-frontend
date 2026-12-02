@@ -1,6 +1,12 @@
+import type { ReactNode } from 'react';
+
+import { EventCard } from '@/components/event-card';
+import { DateBlock } from '@/components/event/date-block';
+import { SignupBar } from '@/components/event/signup-bar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import type { Event } from '@/lib/types';
+import { signupCta } from '@/lib/signup-cta';
 import { cn } from '@/lib/utils';
 
 // Só classes de token, sem variantes dark:. Com darkMode: 'class', `dark:` casa com qualquer
@@ -13,6 +19,64 @@ const BLOCKS = [
 const SOFT = 'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary';
 const SUN = 'border-transparent bg-highlight text-highlight-foreground hover:bg-highlight';
 
+// exemplo fictício
+const EXAMPLE_EVENT = {
+  id: 'exemplo',
+  slug: 'exemplo',
+  title: 'Encontro de comunidades',
+  start_date: '2026-12-12T12:00:00Z',
+  end_date: '2026-12-12T20:00:00Z',
+  is_online: false,
+  communities: [{ id: 'reactivando', title: 'Reactivando' }],
+  talks: [],
+  location: { id: 'anapolis', title: 'Anápolis', city: 'Anápolis' },
+  signups_count: 42,
+  products: [
+    {
+      id: 'ingresso',
+      name: 'Ingresso',
+      enabled: true,
+      batches: [
+        { id: 'lote-1', batch_number: 1, value: 0, enabled: true, half_price_eligible: false, valid_from: null, valid_until: null },
+      ],
+    },
+  ],
+} as unknown as Event;
+
+// Fixed so the sample never turns into "inscrições encerradas".
+const EXAMPLE_NOW = new Date('2026-12-01T12:00:00Z');
+const EXAMPLE_CTA_SUMMARY = { kind: 'free' } as const;
+const EXAMPLE_CTA = signupCta({
+  eventPath: '/events/exemplo',
+  hasInternalRegistration: true,
+  signedUp: false,
+  summary: EXAMPLE_CTA_SUMMARY,
+});
+
+/** The top of an event page on a phone, static: no image button and no second h1. */
+function Example({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <figure className="space-y-2">
+      {children}
+      <figcaption className="text-sm text-muted-foreground">Exemplo: {label}</figcaption>
+    </figure>
+  );
+}
+
+function MiniTop() {
+  return (
+    <div data-testid="mini-topo" className="space-y-3">
+      <div className="relative h-32 overflow-hidden rounded-2xl bg-muted">
+        <DateBlock start={EXAMPLE_EVENT.start_date} className="absolute bottom-3 left-3" />
+      </div>
+      <p className="font-display text-xl font-bold text-foreground">{EXAMPLE_EVENT.title}</p>
+      <span className="inline-block rounded-full bg-secondary px-3 py-1 text-[13px] font-semibold text-secondary-foreground">
+        Presencial
+      </span>
+    </div>
+  );
+}
+
 function Sample({ title, theme }: { title: string; theme: 'light' | 'dark' }) {
   return (
     <div
@@ -21,7 +85,6 @@ function Sample({ title, theme }: { title: string; theme: 'light' | 'dark' }) {
     >
       <h3 className="font-display text-xl font-semibold">{title}</h3>
       <div className="flex flex-wrap gap-3">
-        <Button className="h-11 rounded-full px-6">Quero ir</Button>
         <Button variant="outline" className="h-11 rounded-full px-6">Ver comunidade</Button>
       </div>
       <div className="flex flex-wrap gap-2">
@@ -30,19 +93,15 @@ function Sample({ title, theme }: { title: string; theme: 'light' | 'dark' }) {
         <Badge className={SOFT}>Presencial</Badge>
         <Badge className={SUN}>Últimas vagas</Badge>
       </div>
-      <Card>
-        <CardContent className="flex items-center gap-4 p-4">
-          <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
-            <span className="font-display text-2xl font-bold leading-none">13</span>
-            <span className="text-[13px] font-semibold uppercase tracking-wide">dez</span>
-          </div>
-          <div className="min-w-0">
-            <p className="font-display font-semibold">Encontro de comunidades</p>
-            <p className="text-sm text-muted-foreground">por Reactivando</p>
-            <p className="text-sm text-muted-foreground">Sábado · 9h · Anápolis</p>
-          </div>
-        </CardContent>
-      </Card>
+      <Example label="Card de evento">
+        <EventCard event={EXAMPLE_EVENT} now={EXAMPLE_NOW} preview />
+      </Example>
+      <Example label="Topo da página do evento">
+        <MiniTop />
+      </Example>
+      <Example label="Barra de inscrição">
+        <SignupBar summary={EXAMPLE_CTA_SUMMARY} slotsLeft={30} cta={EXAMPLE_CTA} ended={false} start_date={EXAMPLE_EVENT.start_date} variant="static" preview />
+      </Example>
     </div>
   );
 }

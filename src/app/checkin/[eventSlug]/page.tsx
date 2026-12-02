@@ -118,7 +118,7 @@ export default function CheckinPage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-background via-background to-muted/30">
       {/* Header */}
-      <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50">
+      <div className="sticky top-0 lg:top-16 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50">
         <div className="max-w-lg mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -136,7 +136,7 @@ export default function CheckinPage() {
 
       {/* Success Toast */}
       {successMessage && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[90vw] max-w-md animate-in fade-in slide-in-from-top-2">
+        <div className="fixed top-20 lg:top-36 left-1/2 -translate-x-1/2 z-50 w-[90vw] max-w-md animate-in fade-in slide-in-from-top-2">
           <div className="bg-primary backdrop-blur text-primary-foreground rounded-2xl px-5 py-4 shadow-2xl shadow-primary/25 flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-primary-foreground/20 flex items-center justify-center flex-shrink-0">
               <Check className="w-5 h-5" />

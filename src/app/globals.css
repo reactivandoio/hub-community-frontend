@@ -161,7 +161,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground pb-24;
+    @apply bg-background text-foreground pb-24 lg:pb-0;
   }
 }
 
@@ -173,7 +173,7 @@
 /*
  * A page that fills the bottom slot (BottomSlotPortal, e.g. the event signup bar) reserves room for
  * bar + gap + navigation + offset + safe area, so its last lines never hide behind them. The bar only
- * shows below lg; from lg up the default pb-24 stays.
+ * shows below lg; from lg up there is no bottom bar at all, so no padding (pb-24 lg:pb-0).
  */
 @media (max-width: 1023.98px) {
   body.has-bottom-slot {

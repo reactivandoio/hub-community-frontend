@@ -9,11 +9,11 @@ vi.mock('@/contexts/login-prompt-context', () => ({ useLoginPrompt: () => ({ req
 vi.mock('@/components/mode-toggle', () => ({ ModeToggle: () => null }));
 
 import { Footer } from '@/components/footer';
-import { Navigation } from '@/components/navigation';
+import { SiteHeader } from '@/components/site-header';
 
-describe('Navigation', () => {
+describe('SiteHeader', () => {
   it('usa o HubLogo vetorial, não o PNG antigo', () => {
-    const { container } = render(<Navigation />);
+    const { container } = render(<SiteHeader />);
     expect(screen.getAllByRole('img', { name: 'Hub Community' }).length).toBeGreaterThan(0);
     expect(container.innerHTML).not.toContain('logo-horizontal-raw');
   });

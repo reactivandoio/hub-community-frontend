@@ -1,8 +1,11 @@
 import { gql } from '@apollo/client';
 
+/** Every GET_COMMUNITIES caller passes this, so the cache keys match (the BFF default is 25). */
+export const COMMUNITIES_VARIABLES = { pagination: { page: 1, pageSize: 100 } };
+
 export const GET_COMMUNITIES = gql`
-  query GetCommunities($filters: CommunityFilter) {
-    communities(filters: $filters) {
+  query GetCommunities($filters: CommunityFilter, $pagination: PaginationInput) {
+    communities(filters: $filters, pagination: $pagination) {
       data {
         id
         title
@@ -91,21 +94,11 @@ export const GET_COMMUNITY_BY_SLUG_OR_ID = gql`
           avatar
         }
       }
+      # Only the id: the BFF fills this relation shallowly (images: [], location: null, talks: null) and
+      # any of those fields would overwrite the full Event:<id> in the cache. The page reads the events
+      # from GET_EVENTS (docs/lessons/2026-12-02-apollo-relacao-rasa-sobrescreve-evento.md).
       events {
         id
-        documentId
-        slug
-        title
-        start_date
-        end_date
-        images
-        location {
-          title
-          city
-        }
-        talks {
-          id
-        }
       }
       tags {
         id
@@ -120,9 +113,12 @@ export const GET_COMMUNITY_BY_SLUG_OR_ID = gql`
   }
 `;
 
+/** Public lists ask for one big page: the BFF defaults to 25 and would drop upcoming events. */
+export const PUBLIC_EVENTS_PAGE = { page: 1, pageSize: 100 };
+
 export const GET_EVENTS = gql`
-  query GetEvents($filters: EventFilter, $sort: [EventSort], $include_unlisted: Boolean) {
-    events(filters: $filters, sort: $sort, include_unlisted: $include_unlisted) {
+  query GetEvents($filters: EventFilter, $sort: [EventSort], $include_unlisted: Boolean, $pagination: PaginationInput) {
+    events(filters: $filters, sort: $sort, include_unlisted: $include_unlisted, pagination: $pagination) {
       data {
         id
         documentId
@@ -133,6 +129,23 @@ export const GET_EVENTS = gql`
         end_date
         images
         unlisted
+        is_online
+        products {
+          id
+          enabled
+          can_be_listed
+          name
+          batches {
+            id
+            batch_number
+            value
+            max_quantity
+            enabled
+            valid_from
+            valid_until
+            half_price_eligible
+          }
+        }
         communities {
           id
           slug
@@ -151,6 +164,7 @@ export const GET_EVENTS = gql`
           }
         }
         location {
+          id
           title
           region
           latitude

@@ -19,6 +19,16 @@ const base = {
   start_date: '2027-01-25T21:30:00.000Z',
 };
 
+describe('SignupBar static + preview', () => {
+  it('renderiza em linha, sem lg:hidden nem dark:, e sem link no preview', () => {
+    const { container } = render(<SignupBar {...base} slotsLeft={3} variant="static" preview />);
+    expect(screen.getByRole('region', { name: 'Inscrição' })).toBeInTheDocument();
+    expect(screen.getByText('Quero ir')).toBeInTheDocument();
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(container.innerHTML).not.toMatch(/lg:hidden|dark:/);
+  });
+});
+
 describe('SignupBar', () => {
   it('mostra preço, vagas e "Quero ir"', () => {
     render(<SignupBar {...base} slotsLeft={18} variant="mobile" />);
@@ -49,6 +59,8 @@ describe('SignupBar', () => {
     expect(container.firstChild).toHaveClass('lg:hidden');
     rerender(<SignupBar {...base} variant="aside" />);
     expect(container.firstChild).toHaveClass('hidden', 'lg:block', 'sticky');
+    // Clears the sticky SiteHeader (h-16) on desktop.
+    expect(container.firstChild).toHaveClass('top-24');
   });
   it('sem inscrição nenhuma: nem barra do celular nem card lateral', () => {
     const closed = signupCta({ ...ctaInput, hasInternalRegistration: false, summary: null });

@@ -15,14 +15,26 @@ interface SignupCtaButtonProps {
   onNavigate?: () => void;
   className?: string;
   showIcon?: boolean;
+  /** Illustration only (the /marca page): the same look, but not a link or a button. */
+  preview?: boolean;
 }
 
 /** The one signup button. Its label, target and state come from `signupCta`. */
-export function SignupCtaButton({ cta, onNavigate, className, showIcon = true }: SignupCtaButtonProps) {
+export function SignupCtaButton({ cta, onNavigate, className, showIcon = true, preview = false }: SignupCtaButtonProps) {
   const classes = cn('rounded-full font-semibold', cta.kind === 'signed-up' && SIGNED_UP_CLASS, className);
   const Icon = cta.kind === 'signed-up' ? CheckCircle2 : Calendar;
   const icon = showIcon ? <Icon className="h-4 w-4" aria-hidden /> : null;
 
+  if (preview) {
+    return (
+      <Button asChild size="lg" className={cn(classes, 'cursor-default')}>
+        <span>
+          {icon}
+          {cta.label}
+        </span>
+      </Button>
+    );
+  }
   if (!cta.href) {
     return (
       <Button size="lg" className={classes} disabled>
@@ -58,8 +70,11 @@ interface SignupBarProps {
   ended: boolean;
   /** Event start; the mobile bar shows it when there is no price line. */
   start_date: string;
-  variant: 'mobile' | 'aside';
+  /** `static` is the mobile look rendered inline everywhere: no `lg:hidden`, no `dark:` class (the /marca samples). */
+  variant: 'mobile' | 'aside' | 'static';
   onNavigate?: () => void;
+  /** Illustration only: the button is not a link. */
+  preview?: boolean;
 }
 
 /**
@@ -86,7 +101,7 @@ export function shortDateTime(iso: string): string {
  * `BottomSlotPortal`, stacked above the navigation) and a sticky side card from `lg` up.
  * Nothing once the event is over. Not animated: it must never delay the action.
  */
-export function SignupBar({ summary, slotsLeft, cta, ended, start_date, variant, onNavigate }: SignupBarProps) {
+export function SignupBar({ summary, slotsLeft, cta, ended, start_date, variant, onNavigate, preview }: SignupBarProps) {
   if (!signupBarVisible(cta, ended)) return null;
 
   // Never the button's own label again, and never "encerradas" beside an active button.
@@ -108,7 +123,7 @@ export function SignupBar({ summary, slotsLeft, cta, ended, start_date, variant,
     return (
       <aside
         aria-label="Inscrição"
-        className="sticky top-6 hidden space-y-4 self-start rounded-2xl border border-border bg-card p-5 text-card-foreground lg:block"
+        className="sticky top-24 hidden space-y-4 self-start rounded-2xl border border-border bg-card p-5 text-card-foreground lg:block"
       >
         {info}
         <SignupCtaButton cta={cta} onNavigate={onNavigate} className="w-full" />
@@ -119,10 +134,13 @@ export function SignupBar({ summary, slotsLeft, cta, ended, start_date, variant,
     <div
       role="region"
       aria-label="Inscrição"
-      className="flex items-center gap-3 rounded-2xl border border-border bg-background px-4 py-3 shadow-lg shadow-black/5 dark:shadow-black/20 lg:hidden"
+      className={cn(
+        'flex items-center gap-3 rounded-2xl border border-border bg-background px-4 py-3 shadow-lg shadow-black/5',
+        variant === 'mobile' && 'dark:shadow-black/20 lg:hidden',
+      )}
     >
       {info}
-      <SignupCtaButton cta={cta} onNavigate={onNavigate} showIcon={false} className="ml-auto h-11 shrink-0 px-6" />
+      <SignupCtaButton cta={cta} onNavigate={onNavigate} preview={preview} showIcon={false} className="ml-auto h-11 shrink-0 px-6" />
     </div>
   );
 }

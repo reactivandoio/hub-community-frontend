@@ -271,7 +271,7 @@ export function DeleteAccountView() {
   return (
     <div className="min-h-screen bg-background">
       <div className="border-b border-border/40 bg-card/30">
-        <div className="container mx-auto px-4 pb-8 pt-24">
+        <div className="container mx-auto px-4 pb-8 pt-24 lg:pt-8">
           <div className="mx-auto max-w-3xl">
             <div className="mb-2 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-destructive/10">

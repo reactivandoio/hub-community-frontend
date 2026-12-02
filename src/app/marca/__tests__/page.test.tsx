@@ -35,7 +35,24 @@ describe('/marca', () => {
     const apps = document.getElementById('aplicacoes')!;
     expect(apps.querySelector('.light')).not.toBeNull();
     expect(apps.querySelector('.dark')).not.toBeNull();
-    expect(within(apps).getAllByRole('button', { name: 'Quero ir' })).toHaveLength(2);
+    // Os exemplos são ilustrações: o "Quero ir" aparece nos dois temas, mas não é link nem botão.
+    expect(within(apps).getAllByText('Quero ir')).toHaveLength(2);
+    expect(within(apps).queryAllByRole('link', { name: 'Quero ir' })).toHaveLength(0);
+    expect(within(apps).queryAllByRole('button', { name: 'Quero ir' })).toHaveLength(0);
+    expect(apps.querySelectorAll('a[href*="/events/exemplo"]')).toHaveLength(0);
+  });
+
+  it('aplicações mostram o card real, o mini topo e a barra de inscrição nos dois temas', () => {
+    render(<MarcaPage />);
+    for (const theme of ['light', 'dark']) {
+      const half = within(screen.getByTestId(`app-${theme}`));
+      expect(half.getAllByText('Encontro de comunidades').length).toBeGreaterThan(0);
+      expect(half.getAllByText(/^Exemplo:/)).toHaveLength(3);
+      expect(half.getByTestId('mini-topo')).toBeInTheDocument();
+      expect(half.getByRole('region', { name: 'Inscrição' })).toBeInTheDocument();
+    }
+    // Nenhum h1 a mais: a página só tem o seu.
+    expect(document.querySelectorAll('h1')).toHaveLength(1);
   });
 
   it('tem metadados próprios', () => {

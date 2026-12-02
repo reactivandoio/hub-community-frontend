@@ -1,227 +1,102 @@
 'use client';
 
-import { Calendar, Home, Info, LogIn, LogOut, Menu, Users, CalendarDays, User, X } from 'lucide-react';
+import { CalendarDays, Home, LogIn, User, Users, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Suspense } from 'react';
+import { Suspense, type ReactNode } from 'react';
 
 import { BottomSlotTarget } from '@/components/bottom-slot';
-import { HubLogo } from '@/components/brand/hub-logo';
-import { ModeToggle } from '@/components/mode-toggle';
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { PhoneMissingDot } from '@/components/user-menu';
 import { useAuth } from '@/contexts/auth-context';
 import { useLoginPrompt } from '@/contexts/login-prompt-context';
+import { isActivePath } from '@/lib/nav';
+import { cn } from '@/lib/utils';
 
-const ADMIN_EMAILS = [
-  'gleidson10daniel@hotmail.com',
-  'fjrleao@gmail.com',
-  'lucashenriqueblemos@gmail.com',
-  'marcelo@softprime.com.br',
-  'marcus.vinicius.marques@hotmail.com',
-  'pedrogoiania95@gmail.com',
-  'pedrogoiania95',
-];
+/*
+  Equal columns (flex-1 basis-0) with no side padding and no gap: "Comunidades" at 13 px Inter 500 with
+  tracking-tight is ~82 px, and each of the 4 columns is ~84 px at 360 px (8 px insets below sm). It must
+  never truncate. Stage 6's 5th item ("Inscrições", ~64 px) does NOT fit that way (~67 px per column at
+  360 px): that stage has to decide (drop a label, move an item to the avatar/profile, or two lines).
+*/
+const ITEM =
+  'relative flex min-w-0 flex-1 basis-0 flex-col items-center justify-center gap-0.5 rounded-xl px-0 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+
+function ItemBody({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children?: ReactNode }) {
+  return (
+    <>
+      <span className="relative">
+        <Icon className="h-6 w-6" aria-hidden />
+        {children}
+      </span>
+      {/* 13 px, the floor for any text on the site (REA-101), even in the tab bar. */}
+      <span className="whitespace-nowrap text-[13px] font-medium leading-4 tracking-tight">{label}</span>
+    </>
+  );
+}
+
+function NavItem({ href, icon, label, active, children }: {
+  href: string;
+  icon: LucideIcon;
+  label: string;
+  active: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? 'page' : undefined}
+      className={cn(ITEM, active ? 'bg-primary/10 text-primary-text' : 'text-muted-foreground')}
+    >
+      <ItemBody icon={icon} label={label}>
+        {children}
+      </ItemBody>
+    </Link>
+  );
+}
 
 function NavigationContent() {
   const pathname = usePathname();
-  const { isAuthenticated, user, signOut } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   // Old ?login=true&redirect= links are handled by the LoginPrompt provider (REA-25).
   const { requestLogin } = useLoginPrompt();
-  const openLogin = () => requestLogin();
-
-  const handleSignOut = () => {
-    signOut();
-  };
-
-  const isActive = (href: string) => {
-    if (href === '/') return pathname === '/';
-    return pathname.startsWith(href);
-  };
+  const active = (href: string) => isActivePath(pathname, href);
 
   return (
-    <>
-      {/*
-        One fixed container for everything at the bottom (REA-101): the page's slot (e.g. the event
-        signup bar) sits right above the navigation, with the same offset, safe area and
-        pwa-bottom-offset, so the two stack and never overlap. Only its children take clicks.
-      */}
-      <div className="fixed bottom-4 left-4 right-4 z-50 flex flex-col gap-2 pointer-events-none pwa-bottom-offset">
+    /*
+      One fixed container for everything at the bottom (REA-101): the page's slot (e.g. the event
+      signup bar) sits right above the navigation, with the same offset, safe area and
+      pwa-bottom-offset, so the two stack and never overlap. Only its children take clicks.
+      From lg up the SiteHeader is the navigation; the slot's bars are lg:hidden too.
+    */
+    <div className="fixed bottom-4 left-2 right-2 sm:left-4 sm:right-4 z-50 flex flex-col gap-2 pointer-events-none pwa-bottom-offset">
       <BottomSlotTarget className="pointer-events-auto empty:hidden md:container md:mx-auto md:max-w-6xl md:px-0" />
 
-      {/* Desktop Navigation - floating bottom bar */}
-      <nav className="hidden md:block pointer-events-auto">
-        <div className="container mx-auto max-w-6xl bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 shadow-lg shadow-black/5 dark:shadow-black/20 border border-border/50 rounded-2xl px-6">
-          <div className="flex items-center justify-between h-14">
-            {/* Logo */}
-            <Link href="/" className="flex items-center">
-              <HubLogo className="h-7" />
-            </Link>
-
-            {/* Desktop Menu */}
-            <div className="flex items-center space-x-8">
-              <Link
-                href="/"
-                className={`transition-colors ${isActive('/') ? 'text-primary-text font-medium' : 'text-muted-foreground hover:text-primary-text'}`}
-              >
-                Início
-              </Link>
-              <Link
-                href="/communities"
-                className={`transition-colors ${isActive('/communities') ? 'text-primary-text font-medium' : 'text-muted-foreground hover:text-primary-text'}`}
-              >
-                Comunidades
-              </Link>
-              <Link
-                href="/events"
-                className={`transition-colors ${isActive('/events') ? 'text-primary-text font-medium' : 'text-muted-foreground hover:text-primary-text'}`}
-              >
-                Eventos
-              </Link>
-              <Link
-                href="/about"
-                className={`transition-colors ${isActive('/about') ? 'text-primary-text font-medium' : 'text-muted-foreground hover:text-primary-text'}`}
-              >
-                Sobre
-              </Link>
-            </div>
-
-            {/* Desktop Actions */}
-            <div className="flex items-center space-x-4">
-              <ModeToggle />
-              {isAuthenticated ? (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="gap-2 relative">
-                      <User className="h-4 w-4" />
-                      <span className="hidden sm:inline-block">
-                        {user?.name || user?.username || 'Perfil'}
-                      </span>
-                      {!user?.phone && (
-                        <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-background animate-pulse" />
-                      )}
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" side="top">
-                    <DropdownMenuItem asChild>
-                      <Link href="/profile" className="cursor-pointer">
-                        <User className="mr-2 h-4 w-4" />
-                        <span>Perfil</span>
-                      </Link>
-                    </DropdownMenuItem>
-                    {user?.email && ADMIN_EMAILS.includes(user.email) && (
-                      <>
-                        <DropdownMenuItem asChild>
-                          <Link href="/admin/events" className="cursor-pointer">
-                            <Calendar className="mr-2 h-4 w-4" />
-                            <span>Gerenciar Eventos</span>
-                          </Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                          <Link href="/admin/speakers" className="cursor-pointer">
-                            <Users className="mr-2 h-4 w-4" />
-                            <span>Gerenciar Palestrantes</span>
-                          </Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                          <Link href="/admin/voting-sessions" className="cursor-pointer">
-                            <Calendar className="mr-2 h-4 w-4" />
-                            <span>Gerenciar Sessões</span>
-                          </Link>
-                        </DropdownMenuItem>
-                      </>
-                    )}
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      className="text-red-500 focus:text-red-500 cursor-pointer"
-                      onClick={handleSignOut}
-                    >
-                      <LogOut className="mr-2 h-4 w-4" />
-                      <span>Sair</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              ) : (
-                <Button size="sm" onClick={openLogin}>
-                  Entrar
-                </Button>
-              )}
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile Navigation - floating bottom icon bar */}
-      <nav className="md:hidden pointer-events-auto bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 border border-border/50 rounded-2xl shadow-lg shadow-black/5 dark:shadow-black/20 safe-area-bottom">
-        <div className="flex items-center justify-around h-14">
-          <Link
-            href="/"
-            className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
-              isActive('/') ? 'text-primary-text bg-primary/10' : 'text-muted-foreground'
-            }`}
-          >
-            <Home className="h-6 w-6" />
-          </Link>
-
-          <Link
-            href="/communities"
-            className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
-              isActive('/communities') ? 'text-primary-text bg-primary/10' : 'text-muted-foreground'
-            }`}
-          >
-            <Users className="h-6 w-6" />
-          </Link>
-
-          <Link
-            href="/events"
-            className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
-              isActive('/events') ? 'text-primary-text bg-primary/10' : 'text-muted-foreground'
-            }`}
-          >
-            <CalendarDays className="h-6 w-6" />
-          </Link>
-
-          <Link
-            href="/about"
-            className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
-              isActive('/about') ? 'text-primary-text bg-primary/10' : 'text-muted-foreground'
-            }`}
-          >
-            <Info className="h-6 w-6" />
-          </Link>
-
+      {/* Mobile and tablet: floating bottom tab bar, icon + label. */}
+      <nav
+        aria-label="Navegação inferior"
+        className="lg:hidden pointer-events-auto bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 border border-border/50 rounded-2xl shadow-lg shadow-black/5 dark:shadow-black/20 safe-area-bottom md:container md:mx-auto md:max-w-6xl"
+      >
+        <div className="flex h-16 items-stretch gap-0 px-0.5 py-1">
+          <NavItem href="/" icon={Home} label="Início" active={active('/')} />
+          <NavItem href="/events" icon={CalendarDays} label="Eventos" active={active('/events')} />
+          <NavItem href="/communities" icon={Users} label="Comunidades" active={active('/communities')} />
           {isAuthenticated ? (
-            <Link
-              href="/profile"
-              className={`relative flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
-                isActive('/profile') ? 'text-primary-text bg-primary/10' : 'text-muted-foreground'
-              }`}
-            >
-              <User className="h-6 w-6" />
+            <NavItem href="/profile" icon={User} label="Perfil" active={active('/profile')}>
               {!user?.phone && (
-                <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-background animate-pulse" />
+                <>
+                  <PhoneMissingDot className="-right-1 -top-0.5" />
+                  <span className="sr-only">(falta o telefone)</span>
+                </>
               )}
-            </Link>
+            </NavItem>
           ) : (
-            <button
-              type="button"
-              onClick={openLogin}
-              aria-label="Entrar"
-              className="flex items-center justify-center w-10 h-10 rounded-xl transition-colors text-muted-foreground"
-            >
-              <LogIn className="h-6 w-6" />
+            <button type="button" onClick={() => requestLogin()} className={cn(ITEM, 'text-muted-foreground')}>
+              <ItemBody icon={LogIn} label="Entrar" />
             </button>
           )}
         </div>
       </nav>
-      </div>
-    </>
+    </div>
   );
 }
 

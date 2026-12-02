@@ -101,7 +101,7 @@ export default function VencedoresPage() {
       </div>
 
       {/* Floating Controls (No-Print) */}
-      <div className="fixed top-6 left-6 z-[60] flex gap-3 print:hidden">
+      <div className="fixed top-6 lg:top-20 left-6 z-[60] flex gap-3 print:hidden">
         <Button 
           variant="outline" 
           size="icon" 
@@ -112,7 +112,7 @@ export default function VencedoresPage() {
         </Button>
       </div>
 
-      <div className="fixed top-6 right-6 z-[60] flex gap-3 print:hidden">
+      <div className="fixed top-6 lg:top-20 right-6 z-[60] flex gap-3 print:hidden">
         <AnimatePresence>
           {isExporting ? (
             <motion.div

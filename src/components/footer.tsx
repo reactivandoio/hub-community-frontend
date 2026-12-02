@@ -2,6 +2,7 @@ import { Github, Linkedin } from 'lucide-react';
 import Link from 'next/link';
 
 import { HubLogo } from '@/components/brand/hub-logo';
+import { ModeToggle } from '@/components/mode-toggle';
 
 export function Footer() {
   return (
@@ -103,10 +104,12 @@ export function Footer() {
           </div>
 
           {/* Copyright */}
-          <div className="border-t border-zinc-800 px-8 py-5">
+          <div className="flex flex-col items-center gap-3 border-t border-zinc-800 px-8 py-5 sm:flex-row sm:justify-between">
             <p className="text-center text-zinc-400 text-sm">
               &copy; {new Date().getFullYear()} Hub Community. Todos os direitos reservados.
             </p>
+            {/* The theme toggle's only home on mobile (the bottom bar has no room); on desktop it is also in the header. */}
+            <ModeToggle className="text-zinc-300 hover:bg-white/10 hover:text-white" />
           </div>
         </div>
       </div>

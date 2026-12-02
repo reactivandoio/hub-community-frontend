@@ -1,35 +1,44 @@
 'use client';
 
 import { useQuery } from '@apollo/client';
-import { ArrowRight, Calendar, Users } from 'lucide-react';
+import { Calendar, Users } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
 import { StaggerContainer, StaggerItem } from '@/components/animations';
+import { CommunityGridSkeleton } from '@/components/community-grid-skeleton';
 import { LoadError } from '@/components/load-error';
-import { Badge } from '@/components/ui/badge';
 import { useFilters } from '@/contexts/filter-context';
-import { GET_COMMUNITIES } from '@/lib/queries';
+import { filterCommunities } from '@/lib/community-filters';
+import { COMMUNITIES_VARIABLES, GET_COMMUNITIES } from '@/lib/queries';
 import { CommunitiesResponse, Community, Tag } from '@/lib/types';
 
 import { adjustToBrazilTimezone, getNextFutureEvents } from '../utils/event';
 
 export function CommunityGrid({
   onCountChange,
+  featured,
 }: {
   onCountChange?: (count: number) => void;
+  /** Home: the first N communities, ignoring the /communities search and tags. */
+  featured?: number;
 }) {
-  const { debouncedSearchTerm } = useFilters();
+  const filters = useFilters();
+  const debouncedSearchTerm = featured ? '' : filters.debouncedSearchTerm;
+  const selectedTags = featured ? [] : filters.selectedTags;
 
-  const { data, error, refetch } = useQuery<CommunitiesResponse>(GET_COMMUNITIES, {
-    variables: {
-      filters: debouncedSearchTerm ? { title: { contains: 'over' } } : {},
-    },
+  const { data, loading, error, refetch } = useQuery<CommunitiesResponse>(GET_COMMUNITIES, {
+    variables: COMMUNITIES_VARIABLES,
     fetchPolicy: 'network-only',
   });
 
-  const communities = data?.communities?.data || [];
+  const filtered = filterCommunities(
+    data?.communities?.data || [],
+    debouncedSearchTerm,
+    selectedTags,
+  );
+  const communities = featured ? filtered.slice(0, featured) : filtered;
 
   // Call the onCountChange callback if provided
   React.useEffect(() => {
@@ -46,6 +55,9 @@ export function CommunityGrid({
       </div>
     );
   }
+
+  // Without this the empty message flashed while the list loaded (the query does not suspend).
+  if (loading && !data) return <CommunityGridSkeleton />;
 
   if (communities.length === 0) {
     return (
@@ -75,95 +87,61 @@ export function CommunityGrid({
 
         return (
           <StaggerItem key={community.id}>
-            <Link href={`/communities/${community.slug}`} className="block group h-full">
-              <div className="relative flex flex-col h-full rounded-2xl border border-border/50 bg-card overflow-hidden hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300">
-                {/* Image with overlay gradient */}
-                <div className="relative h-44 overflow-hidden bg-muted">
-                  {imageSrc ? (
-                    <Image
-                      src={imageSrc}
-                      alt={
-                        typeof community.title === 'string'
-                          ? community.title
-                          : 'Community'
-                      }
-                      width={400}
-                      height={176}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                      unoptimized
-                      suppressHydrationWarning
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-muted">
-                      <Users className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
-                    </div>
-                  )}
-                  {/* Subtle bottom gradient for image-to-content transition */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-
-                  {/* Members badge overlaid on image */}
-                  <div className="absolute bottom-3 left-3">
-                    <div className="flex items-center gap-1.5 bg-black/50 backdrop-blur-md text-white text-xs font-medium px-2.5 py-1 rounded-full">
-                      <Users className="h-3 w-3" />
-                      {typeof community.members_quantity === 'number'
-                        ? `${community.members_quantity} membros`
-                        : '0 membros'}
-                    </div>
+            {/* Same shell as EventCard: radius, border, 4:3 cover, Sora title and hover. */}
+            <Link
+              href={`/communities/${community.slug}`}
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card text-card-foreground transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                {imageSrc ? (
+                  // Decorative: the title is right below.
+                  <Image
+                    src={imageSrc}
+                    alt=""
+                    fill
+                    unoptimized
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]"
+                    suppressHydrationWarning
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center">
+                    <Users className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
                   </div>
-                </div>
+                )}
+                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-0.5 text-[13px] font-medium text-white">
+                  <Users className="h-4 w-4" aria-hidden="true" />
+                  {typeof community.members_quantity === 'number' ? community.members_quantity : 0} membros
+                </span>
+              </div>
 
-                {/* Content */}
-                <div className="flex flex-col flex-1 p-4">
-                  <h3 className="text-base font-semibold text-foreground mb-1 group-hover:text-primary-text transition-colors line-clamp-1">
-                    {typeof community.title === 'string'
-                      ? community.title
-                      : 'Título não disponível'}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-3 line-clamp-2 leading-relaxed">
-                    {typeof community.short_description === 'string'
-                      ? community.short_description
-                      : 'Descrição não disponível'}
-                  </p>
-
-                  {/* Tags */}
-                  {community.tags?.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mb-3">
-                      {community.tags.slice(0, 3).map((tag: Tag) => (
-                        <Badge key={tag.id} variant="secondary" className="text-[10px] px-2 py-0.5 rounded-full font-medium">
-                          {typeof tag.value === 'string' ? tag.value : 'Tag'}
-                        </Badge>
-                      ))}
-                      {community.tags.length > 3 && (
-                        <span className="text-[10px] text-muted-foreground self-center">
-                          +{community.tags.length - 3}
-                        </span>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Footer with next event + arrow */}
-                  <div className="mt-auto flex items-center justify-between pt-3 border-t border-border/40">
-                    {!!communityNextEvents?.length ? (
-                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <Calendar className="h-3.5 w-3.5 text-primary-text" />
-                        <span>
-                          Próximo:{' '}
-                          {adjustToBrazilTimezone(
-                            new Date(communityNextEvents[0].start_date)
-                          ).toLocaleDateString('pt-BR', {
-                            day: '2-digit',
-                            month: 'short',
-                          })}
-                        </span>
-                      </div>
-                    ) : (
-                      <span className="text-xs text-muted-foreground">
-                        Sem eventos próximos
+              <div className="flex flex-1 flex-col space-y-2 p-4">
+                {community.tags?.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 text-[13px] font-medium">
+                    {community.tags.slice(0, 3).map((tag: Tag) => (
+                      <span key={tag.id} className="rounded-full bg-secondary px-2.5 py-0.5 text-secondary-foreground">
+                        {typeof tag.value === 'string' ? tag.value : 'Tag'}
                       </span>
+                    ))}
+                    {community.tags.length > 3 && (
+                      <span className="self-center text-muted-foreground">+{community.tags.length - 3}</span>
                     )}
-                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary-text group-hover:translate-x-0.5 transition-all duration-200" />
                   </div>
-                </div>
+                )}
+                <h3 className="font-display text-lg font-semibold leading-snug text-foreground line-clamp-2">
+                  {typeof community.title === 'string' ? community.title : 'Título não disponível'}
+                </h3>
+                <p className="text-sm text-muted-foreground line-clamp-2">
+                  {typeof community.short_description === 'string'
+                    ? community.short_description
+                    : 'Descrição não disponível'}
+                </p>
+                <p className="mt-auto flex items-center gap-1.5 pt-1 text-sm text-foreground">
+                  <Calendar className="h-4 w-4 text-primary-text" aria-hidden="true" />
+                  {communityNextEvents?.length
+                    ? `Próximo: ${adjustToBrazilTimezone(new Date(communityNextEvents[0].start_date)).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })}`
+                    : 'Sem eventos próximos'}
+                </p>
               </div>
             </Link>
           </StaggerItem>
