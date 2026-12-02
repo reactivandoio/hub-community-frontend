@@ -41,8 +41,14 @@ describe('EventCard', () => {
   });
 
   it('selo de estado para evento ao vivo ou encerrado', () => {
-    const { rerender } = render(<EventCard event={base} status="ongoing" />);
-    expect(screen.getByText('Ao Vivo')).toBeInTheDocument();
+    const { rerender, container } = render(<EventCard event={base} status="ongoing" />);
+    const live = screen.getByText('Acontecendo agora');
+    expect(live).toHaveClass('bg-primary', 'text-primary-foreground');
+    // The dot pulses only without prefers-reduced-motion.
+    const dot = container.querySelector('[data-live-dot]');
+    expect(dot).toHaveClass('motion-safe:animate-pulse');
+    expect(dot?.className).not.toMatch(/(^|\s)animate-pulse/);
+    expect(screen.queryByText('Ao Vivo')).toBeNull();
     rerender(<EventCard event={base} status="past" />);
     expect(screen.getByText('Finalizado')).toBeInTheDocument();
   });

@@ -6,10 +6,10 @@ export function CommunityGridSkeleton() {
       {Array.from({ length: 6 }).map((_, index) => (
         <div
           key={index}
-          className="flex flex-col h-full rounded-2xl border border-border/50 bg-card overflow-hidden"
+          className="flex flex-col h-full rounded-2xl border border-border/60 bg-card overflow-hidden"
         >
           {/* Image skeleton */}
-          <div className="relative h-44">
+          <div className="relative aspect-[4/3]">
             <Skeleton className="w-full h-full rounded-none" />
             {/* Members badge skeleton */}
             <div className="absolute bottom-3 left-3">
@@ -17,24 +17,16 @@ export function CommunityGridSkeleton() {
             </div>
           </div>
 
-          {/* Content skeleton */}
-          <div className="flex flex-col flex-1 p-4">
-            <Skeleton className="h-5 w-3/4 mb-2" />
-            <Skeleton className="h-4 w-full mb-1" />
-            <Skeleton className="h-4 w-2/3 mb-3" />
-
-            {/* Tags skeleton */}
-            <div className="flex flex-wrap gap-1.5 mb-3">
-              <Skeleton className="h-5 w-14 rounded-full" />
-              <Skeleton className="h-5 w-18 rounded-full" />
-              <Skeleton className="h-5 w-12 rounded-full" />
+          {/* Content skeleton: tags, title, description, next event */}
+          <div className="flex flex-col flex-1 space-y-2 p-4">
+            <div className="flex flex-wrap gap-1.5">
+              <Skeleton className="h-6 w-16 rounded-full" />
+              <Skeleton className="h-6 w-20 rounded-full" />
             </div>
-
-            {/* Footer skeleton */}
-            <div className="mt-auto flex items-center justify-between pt-3 border-t border-border/40">
-              <Skeleton className="h-4 w-28" />
-              <Skeleton className="h-4 w-4 rounded" />
-            </div>
+            <Skeleton className="h-6 w-3/4" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-2/3" />
+            <Skeleton className="h-4 w-32" />
           </div>
         </div>
       ))}

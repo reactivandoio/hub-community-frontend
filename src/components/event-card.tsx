@@ -11,10 +11,11 @@ import { cn } from '@/lib/utils';
 const TZ = 'America/Sao_Paulo';
 const WHEN = new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
 
-// estado, não marca (REA-101): green/zinc mark a status, so they stay out of the brand tokens.
+// §4.7: "Acontecendo agora" is a brand badge (Jade, Jade vivo in dark; the pair is "botão primário" in
+// CONTRAST_PAIRS). estado, não marca (REA-101): zinc marks the finished status, out of the brand tokens.
 const STATUS = {
-  ongoing: { label: 'Ao Vivo', className: 'bg-green-700 text-white' },
-  past: { label: 'Finalizado', className: 'bg-zinc-600 text-white' },
+  ongoing: { label: 'Acontecendo agora', className: 'bg-primary text-primary-foreground', live: true },
+  past: { label: 'Finalizado', className: 'bg-zinc-600 text-white', live: false },
 } as const;
 
 // Preview: same classes, but a plain div (no href, not focusable).
@@ -66,7 +67,15 @@ export function EventCard({ event, now = new Date(), status, preview = false }: 
         />
         {event.start_date && <DateBlock start={event.start_date} className="absolute bottom-3 left-3" />}
         {state && (
-          <span className={cn('absolute right-3 top-3 rounded-full px-2.5 py-0.5 text-[13px] font-semibold', state.className)}>
+          <span
+            className={cn(
+              'absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[13px] font-semibold',
+              state.className,
+            )}
+          >
+            {state.live && (
+              <span data-live-dot aria-hidden className="h-2 w-2 rounded-full bg-current motion-safe:animate-pulse" />
+            )}
             {state.label}
           </span>
         )}

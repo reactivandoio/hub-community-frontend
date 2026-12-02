@@ -73,9 +73,14 @@ describe('MoreFromCommunity', () => {
     expect(screen.getByRole('heading', { name: 'Mais eventos de Comu' })).toBeInTheDocument();
     expect(screen.queryByText('Evento cur')).not.toBeInTheDocument();
     expect(screen.queryByText('Evento b')).not.toBeInTheDocument();
-    expect(screen.getByText('Goiânia')).toBeInTheDocument();
-    const img = screen.getByRole('link', { name: /Evento a/ }).querySelector('img')!;
-    expect(img.getAttribute('src')).toBe('https://cdn.test/a.jpg');
+    // The shared EventCard: city in the time line, format chip, community and Sora title.
+    const link = screen.getByRole('link', { name: /Evento a/ });
+    expect(link).toHaveAttribute('href', '/events/ev-a');
+    expect(link).toHaveTextContent('Goiânia');
+    expect(link).toHaveTextContent('Presencial');
+    expect(link).toHaveTextContent('por Comu');
+    expect(screen.getByRole('heading', { level: 3, name: 'Evento a' })).toHaveClass('font-display');
+    expect(link.querySelector('img')!.getAttribute('src')).toBe('https://cdn.test/a.jpg');
   });
   it('sem imagem usa o placeholder', async () => {
     render(
