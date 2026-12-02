@@ -5,6 +5,7 @@ import { DateBlock } from '@/components/event/date-block';
 import { GoingCount } from '@/components/event/going-count';
 import { HostedBy } from '@/components/event/hosted-by';
 import { eventPriceSummary, priceLabel } from '@/lib/event-price';
+import type { Product } from '@/lib/types';
 
 const TZ = 'America/Sao_Paulo';
 
@@ -16,7 +17,7 @@ interface HeroEvent {
   is_online?: boolean;
   location?: { title?: string; city?: string } | null;
   communities?: { id: string; title: string; slug?: string }[];
-  products?: any[];
+  products?: Product[];
   signups_count?: number | null;
 }
 
@@ -57,7 +58,7 @@ export function EventHero({ event, onOpenImage, price: priceOverride, children }
         <button
           type="button"
           onClick={onOpenImage}
-          aria-label="Ver imagem"
+          aria-label={`Ver imagem de ${title}`}
           className="group relative block h-56 w-full overflow-hidden rounded-2xl bg-muted bg-cover bg-center md:h-72 lg:h-96"
           style={{ backgroundImage: `url(${event.images?.[0] || '/placeholder.jpg'})` }}
         >

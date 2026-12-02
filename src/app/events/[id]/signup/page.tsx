@@ -25,7 +25,7 @@ import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { AddToCalendarButton } from '@/components/add-to-calendar-button';
-import { StepIndicator } from '@/components/signup/step-indicator';
+import { StepIndicator, stepTotalPaid } from '@/components/signup/step-indicator';
 import { SignupTicketQr } from '@/components/signup-ticket-qr';
 import { SignupPixPayment } from '@/components/signup-pix-payment';
 import { GuestPaymentResume } from '@/components/guest-payment-resume';
@@ -800,7 +800,7 @@ export default function EventSignupPage() {
 
           {/* REA-101: visual progress only, derived from the existing step state. */}
           {!(resumePaymentId && step === 'select') && (
-            <StepIndicator step={step === 'processing' ? 'confirm' : step} paid={finalPrice > 0} />
+            <StepIndicator step={step === 'processing' ? 'confirm' : step} paid={stepTotalPaid(step === 'processing' ? 'confirm' : step, finalPrice)} />
           )}
 
           {/* REA-22: back to the Pix from the e-mail */}

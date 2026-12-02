@@ -7,6 +7,11 @@ const ORDER = {
   paid: ['select', 'confirm', 'payment', 'success'],
 } as const;
 
+/** A flow with a payment step counts as paid even when the final price drops to zero (e.g. coupon). */
+export function stepTotalPaid(step: IndicatorStep, finalPrice: number): boolean {
+  return finalPrice > 0 || step === 'payment';
+}
+
 export function StepIndicator({ step, paid }: { step: IndicatorStep; paid: boolean }) {
   const steps: readonly string[] = paid ? ORDER.paid : ORDER.free;
   const index = Math.max(0, steps.indexOf(step));

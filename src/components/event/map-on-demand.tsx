@@ -24,7 +24,7 @@ export function MapOnDemand({ location }: { location: EventLocation }) {
             title={`Mapa de ${location.title ?? 'local do evento'}`}
             src={`https://maps.google.com/maps?q=${q}&output=embed`}
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            referrerPolicy="strict-origin-when-cross-origin"
             className="h-64 w-full rounded-2xl border border-border"
           />
         </motion.div>

@@ -42,6 +42,22 @@ describe('HostedBy', () => {
     expect(screen.getByText('Organizado por')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Reactivando/ })).toHaveAttribute('href', '/communities/reactivando');
   });
+  it('com várias comunidades renderiza um link para cada', () => {
+    render(
+      <HostedBy
+        communities={[
+          { id: '1', slug: 'a', title: 'Alfa' },
+          { id: '2', slug: 'b', title: 'Beta' },
+        ]}
+      />,
+    );
+    expect(screen.getAllByRole('link')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'Beta' })).toHaveAttribute('href', '/communities/b');
+  });
+  it('comunidade sem slug linka pelo id', () => {
+    render(<HostedBy communities={[{ id: '42', title: 'Sem Slug' }]} />);
+    expect(screen.getByRole('link', { name: 'Sem Slug' })).toHaveAttribute('href', '/communities/42');
+  });
   it('não renderiza sem comunidades', () => {
     const { container } = render(<HostedBy communities={[]} />);
     expect(container).toBeEmptyDOMElement();
@@ -56,6 +72,8 @@ describe('MapOnDemand', () => {
     const iframe = document.querySelector('iframe')!;
     expect(iframe.getAttribute('src')).toContain('output=embed');
     expect(iframe.getAttribute('loading')).toBe('lazy');
+    expect(iframe.getAttribute('title')).toBe('Mapa de Auditório');
+    expect(iframe.getAttribute('referrerpolicy')).toBe('strict-origin-when-cross-origin');
     expect(screen.getByRole('link', { name: 'Abrir no Google Maps' })).toBeInTheDocument();
   });
   it('sem endereço nem título não oferece o mapa embutido', () => {

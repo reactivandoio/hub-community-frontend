@@ -309,6 +309,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
         </div>
       )}
 
+      <div className="mb-8">
       <EventHero event={event} price={signupPriceLine(priceSummary)} onOpenImage={() => setShowLightbox(true)}>
       {/* Action Buttons — below the info card */}
       <div className="space-y-3">
@@ -415,7 +416,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
         )}
       </div>
       </EventHero>
-      <div className="mb-8" />
+      </div>
 
       {/* Phones and tablets: price + "Quero ir" fixed above the bottom navigation (same container). */}
       {signupBarVisible(cta, eventHasPassed, 'mobile') && (
@@ -662,6 +663,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
         </div>
       )}
 
+      {/* Uses the first community on purpose: the event's main organizer comes first. */}
       {event.communities?.[0] && (
         <MoreFromCommunity
           communitySlug={event.communities[0].slug || String(event.communities[0].id)}

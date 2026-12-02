@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { StepIndicator } from '@/components/signup/step-indicator';
+import { StepIndicator, stepTotalPaid } from '@/components/signup/step-indicator';
 
 describe('StepIndicator', () => {
   it.each([
@@ -20,5 +20,15 @@ describe('StepIndicator', () => {
   it('etapa de pagamento num evento gratuito não passa do fim', () => {
     render(<StepIndicator step="payment" paid={false} />);
     expect(screen.getByText('Etapa 1 de 3')).toBeInTheDocument();
+  });
+});
+
+describe('stepTotalPaid', () => {
+  it('pago quando o preço final é maior que zero', () => {
+    expect(stepTotalPaid('select', 10)).toBe(true);
+    expect(stepTotalPaid('confirm', 0)).toBe(false);
+  });
+  it('na etapa de pagamento conta como pago mesmo com preço zero', () => {
+    expect(stepTotalPaid('payment', 0)).toBe(true);
   });
 });
