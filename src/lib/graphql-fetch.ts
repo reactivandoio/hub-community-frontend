@@ -18,7 +18,7 @@ const SITE_URL =
  * with the CMS domain.
  */
 export function getOgImageUrl(imageUrl: string | undefined): string {
-  if (!imageUrl) return `${SITE_URL}/images/logo-square.png`;
+  if (!imageUrl) return `${SITE_URL}/brand/escuro/hub-og-padrao-escuro-1200x630.png`;
 
   // Always proxy through our API route for reliable social preview
   const fullUrl = imageUrl.startsWith('http')

@@ -1,6 +1,8 @@
 import { Github, Linkedin } from 'lucide-react';
 import Link from 'next/link';
 
+import { HubLogo } from '@/components/brand/hub-logo';
+
 export function Footer() {
   return (
     <footer className="px-4 pb-4 pt-8">
@@ -11,7 +13,7 @@ export function Footer() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               {/* Brand */}
               <div>
-                <h3 className="text-2xl font-bold mb-4">Hub Community</h3>
+                <HubLogo tone="dark" className="mb-4 h-8" />
                 <p className="text-zinc-400 mb-4 text-sm leading-relaxed">
                   Conectando desenvolvedores e comunidades de tecnologia em todo o
                   Brasil.

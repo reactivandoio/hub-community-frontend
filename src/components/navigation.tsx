@@ -1,11 +1,11 @@
 'use client';
 
 import { Calendar, Home, Info, LogIn, LogOut, Menu, Users, CalendarDays, User, X } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Suspense } from 'react';
 
+import { HubLogo } from '@/components/brand/hub-logo';
 import { ModeToggle } from '@/components/mode-toggle';
 import { Button } from '@/components/ui/button';
 import {
@@ -52,14 +52,7 @@ function NavigationContent() {
           <div className="flex items-center justify-between h-14">
             {/* Logo */}
             <Link href="/" className="flex items-center">
-              <Image
-                src="/images/logo-horizontal-raw.png"
-                alt="Hub Community"
-                width={200}
-                height={40}
-                priority
-                className="h-8 w-auto"
-              />
+              <HubLogo className="h-7" />
             </Link>
 
             {/* Desktop Menu */}
