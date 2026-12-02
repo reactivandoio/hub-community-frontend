@@ -1,7 +1,7 @@
 'use client';
 
 import { Search } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { EventFilters } from '@/lib/event-filters';
@@ -9,6 +9,8 @@ import { cn } from '@/lib/utils';
 
 const SEARCH_LABEL = 'Buscar eventos, comunidades ou cidades';
 const ALL_CITIES = 'todas';
+/** The header's "Buscar" links to /events#busca: the field takes this id and the focus. */
+const SEARCH_ID = 'busca';
 
 const CHIPS: { label: string; key: keyof EventFilters; on: string; off: string }[] = [
   { label: 'Esta semana', key: 'quando', on: 'semana', off: 'todos' },
@@ -34,6 +36,11 @@ export function DiscoveryBar({ cities, value, onChange }: DiscoveryBarProps) {
     if (draft.trim() !== value.q) setDraft(value.q);
   }
 
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (window.location.hash === `#${SEARCH_ID}`) searchRef.current?.focus();
+  }, []);
+
   // A shared link may name a city that is not in today's list: keep it selectable and visible.
   const options = value.cidade && !cities.includes(value.cidade) ? [...cities, value.cidade] : cities;
 
@@ -47,6 +54,8 @@ export function DiscoveryBar({ cities, value, onChange }: DiscoveryBarProps) {
             aria-hidden
           />
           <input
+            ref={searchRef}
+            id={SEARCH_ID}
             type="search"
             value={draft}
             onChange={(e) => {

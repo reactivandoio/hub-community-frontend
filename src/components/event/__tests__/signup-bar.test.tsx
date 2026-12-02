@@ -59,6 +59,8 @@ describe('SignupBar', () => {
     expect(container.firstChild).toHaveClass('lg:hidden');
     rerender(<SignupBar {...base} variant="aside" />);
     expect(container.firstChild).toHaveClass('hidden', 'lg:block', 'sticky');
+    // Clears the sticky SiteHeader (h-16) on desktop.
+    expect(container.firstChild).toHaveClass('top-24');
   });
   it('sem inscrição nenhuma: nem barra do celular nem card lateral', () => {
     const closed = signupCta({ ...ctaInput, hasInternalRegistration: false, summary: null });

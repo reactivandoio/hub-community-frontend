@@ -12,6 +12,7 @@ import { CompleteProfileModal } from '@/components/complete-profile-modal';
 import { LogoutModalWrapper } from '@/components/logout-modal-wrapper';
 import { Navigation } from '@/components/navigation';
 import { PublicOnly } from '@/components/public-only';
+import { SiteHeader } from '@/components/site-header';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { AgendaProvider } from '@/contexts/agenda-context';
@@ -48,6 +49,7 @@ export default function RootLayout({
                       disableTransitionOnChange
                     >
                       <PublicOnly>
+                        <SiteHeader />
                         <Navigation />
                       </PublicOnly>
                       <RouteErrorBoundary>

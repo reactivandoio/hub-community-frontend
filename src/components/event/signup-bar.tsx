@@ -123,7 +123,7 @@ export function SignupBar({ summary, slotsLeft, cta, ended, start_date, variant,
     return (
       <aside
         aria-label="Inscrição"
-        className="sticky top-6 hidden space-y-4 self-start rounded-2xl border border-border bg-card p-5 text-card-foreground lg:block"
+        className="sticky top-24 hidden space-y-4 self-start rounded-2xl border border-border bg-card p-5 text-card-foreground lg:block"
       >
         {info}
         <SignupCtaButton cta={cta} onNavigate={onNavigate} className="w-full" />

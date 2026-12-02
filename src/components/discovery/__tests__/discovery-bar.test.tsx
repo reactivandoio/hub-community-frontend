@@ -48,4 +48,15 @@ describe('DiscoveryBar', () => {
     const select = screen.getByRole('combobox', { name: 'Cidade' });
     expect(select).toHaveTextContent('Rio Verde');
   });
+  it('com #busca no endereço (o "Buscar" do cabeçalho), o campo já vem com o foco', () => {
+    window.history.replaceState(null, '', '/events#busca');
+    render(<DiscoveryBar cities={[]} value={DEFAULT_FILTERS} onChange={vi.fn()} />);
+    expect(screen.getByRole('searchbox')).toHaveFocus();
+    expect(screen.getByRole('searchbox')).toHaveAttribute('id', 'busca');
+    window.history.replaceState(null, '', '/');
+  });
+  it('sem #busca, não rouba o foco', () => {
+    render(<DiscoveryBar cities={[]} value={DEFAULT_FILTERS} onChange={vi.fn()} />);
+    expect(screen.getByRole('searchbox')).not.toHaveFocus();
+  });
 });
