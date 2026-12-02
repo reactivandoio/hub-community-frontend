@@ -1,0 +1,31 @@
+---
+symptom: "Página do evento: a capa, o local e o mapa somem cerca de 1 segundo depois de carregar"
+tags: [apollo, cache, graphql, bff, evento]
+evidence: fixed
+card: REA-101
+pr:
+agent: claude
+date: 2026-12-02
+---
+## Causa
+
+Uma segunda query da mesma página ("Mais eventos", `communityBySlugOrId { events { … images location } }`)
+trazia o próprio evento aberto dentro de uma relação. O BFF popula essa relação rasa: os eventos aninhados
+vêm com `images: []` e `location: null`. No `InMemoryCache`, os dois resultados viram a mesma entidade
+normalizada `Event:<id>`, e o resultado raso, que chega depois, sobrescreve `images` e `location` do
+evento aberto. A query da página é notificada e re-renderiza sem capa, sem local e sem mapa. Não há erro
+no console: os dados são válidos, só estão errados.
+
+## Correção
+
+- Não ler eventos por relações aninhadas do BFF (`community.events`, etc.) quando os campos importam: usar a
+  query pública `GET_EVENTS` (que traz `images`, `location` e `communities`) e filtrar no cliente.
+  O filtro `community` do `events` é rejeitado pelo BFF ("Invalid key community").
+- Em listas secundárias que podem conter a entidade da página, usar `fetchPolicy: 'no-cache'`, para que
+  elas nunca escrevam no cache normalizado.
+
+## Como conferir
+
+`src/components/__tests__/event-details-cache.test.tsx` renderiza `EventDetails` com um `InMemoryCache`
+real e um mock de "Mais eventos" que devolve o evento aberto raso; o teste lê o cache e confere que
+`images` e `location` continuam lá. Sem o `no-cache`, ele falha com `expected [] to deeply equal [ '…cover.jpg' ]`.

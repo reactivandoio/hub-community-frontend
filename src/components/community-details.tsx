@@ -9,7 +9,6 @@ import {
   Linkedin,
   MapPin,
   MessageCircle,
-  Share2,
   Users,
 } from 'lucide-react';
 import Image from 'next/image';
@@ -19,6 +18,7 @@ import { FadeIn } from '@/components/animations';
 import { CommunityDetailsSkeleton } from '@/components/community-details-skeleton';
 import { CommunityOrganizers } from '@/components/community-organizers';
 import { Badge } from '@/components/ui/badge';
+import { ShareMenu } from '@/components/share-menu';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ExpandableRichText } from '@/components/ui/expandable-rich-text';
@@ -194,27 +194,10 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
                   <ExternalLink className="h-4 w-4 mr-2" />
                   Participar da comunidade
                 </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
+                <ShareMenu
                   className="border-white text-white hover:bg-white hover:text-blue-600 bg-transparent w-full sm:w-auto"
-                  onClick={() => {
-                    if (
-                      typeof navigator !== 'undefined' &&
-                      typeof window !== 'undefined' &&
-                      'share' in navigator
-                    ) {
-                      navigator.share({
-                        title: `Confira a comunidade ${community.title}\n`,
-                        text: `\n${community.short_description}`,
-                        url: window.location.href,
-                      });
-                    }
-                  }}
-                >
-                  <Share2 className="h-4 w-4 mr-2" />
-                  Compartilhar
-                </Button>
+                  title={community.title}
+                />
               </div>
             </div>
           </div>

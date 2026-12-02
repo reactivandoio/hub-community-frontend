@@ -4,18 +4,13 @@ import { useQuery } from '@apollo/client';
 import {
   Award,
   Calendar,
-  CheckCircle2,
-  Clock,
   ExternalLink,
   ImagePlus,
   MapPin,
-  Share2,
   Tag,
   Users,
   Video,
-  Wifi,
   X,
-  ZoomIn,
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -24,7 +19,13 @@ import { useEffect, useState } from 'react';
 
 import { AddToCalendarButton } from '@/components/add-to-calendar-button';
 import { FadeIn } from '@/components/animations';
+import { BottomSlotPortal } from '@/components/bottom-slot';
 import { EventDetailsSkeleton } from '@/components/event-details-skeleton';
+import { EventHero } from '@/components/event/event-hero';
+import { MapOnDemand } from '@/components/event/map-on-demand';
+import { MoreFromCommunity } from '@/components/event/more-from-community';
+import { SignupBar, SignupCtaButton, signupBarVisible } from '@/components/event/signup-bar';
+import { ShareMenu } from '@/components/share-menu';
 import { TalkCard } from '@/components/talk-card';
 import { Button } from '@/components/ui/button';
 import { ExpandableRichText } from '@/components/ui/expandable-rich-text';
@@ -34,9 +35,11 @@ import { useLoginPrompt } from '@/contexts/login-prompt-context';
 import { useCouponLink } from '@/hooks/use-coupon-link';
 import { usePageVisitTracker, useTracking } from '@/hooks/use-tracking';
 import { trackViewEventDetail } from '@/lib/analytics';
-import { couponHash } from '@/lib/coupon-link';
+import { eventPriceSummary } from '@/lib/event-price';
 import { richTextToMarkdown } from '@/lib/rich-text';
+import { ctaTracksSignup, signupCta, signupPriceLine, slotsLeft } from '@/lib/signup-cta';
 import { GET_AGENDA_BY_EVENT_ID, GET_EVENT_BY_SLUG_OR_ID, IS_USER_SIGNED_UP } from '@/lib/queries';
+import { cn } from '@/lib/utils';
 import { adjustToBrazilTimezone } from '@/utils/event';
 
 // estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
@@ -96,9 +99,11 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
   const isAlreadySignedUp = signupCheckData?.isUserSignedUp?.is_signed_up;
   const callLink = signupCheckData?.isUserSignedUp?.call_link;
 
-  // Check if event has internal registration (products with enabled batches)
-  const hasInternalRegistration =
-    event?.products?.some((p: any) => p.enabled && p.batches?.some((b: any) => b.enabled));
+  // Internal registration: listed products with enabled batches, the same filter as the signup page.
+  // Hidden products (can_be_listed false) are not sold there, so they do not count here.
+  const hasInternalRegistration = event?.products?.some(
+    (p: any) => p.enabled && p.can_be_listed !== false && p.batches?.some((b: any) => b.enabled),
+  );
 
   // Handle agenda changes
   const handleAgendaChange = () => {
@@ -106,19 +111,14 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
     refetchAgenda();
   };
 
-  // Handle "Participar" button click
-  const handleParticipate = () => {
+  // Signup buttons ("Quero ir"): the link itself navigates (internal page or the organizer's,
+  // in a new tab); this only records the click.
+  const trackSignupClick = () => {
     track({
       eventType: 'signup_click',
       eventDocumentId: event?.documentId,
       metadata: { route: `/events/${event?.slug || slugOrId}/signup` },
     });
-    if (hasInternalRegistration) {
-      // The coupon of a ready-made link goes along in the fragment (REA-18).
-      router.push(`/events/${event?.slug || slugOrId}/signup${couponHash(linkCoupon)}`);
-    } else if (event?.subscription_link) {
-      window.open(event.subscription_link, '_blank');
-    }
   };
 
   if (loading) {
@@ -220,10 +220,31 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
   // Event start_date/end_date are proper UTC — display with explicit timezone
   const startDate = new Date(event.start_date);
   const endDate = new Date(event.end_date);
-  const TZ = 'America/Sao_Paulo';
-  const isMultiDay =
-    startDate.toLocaleDateString('pt-BR', { timeZone: TZ }) !==
-    endDate.toLocaleDateString('pt-BR', { timeZone: TZ });
+  const eventHasPassed = new Date() > endDate;
+
+  // One decision for every signup button on the page: top, mobile bar, side card, after the description.
+  const priceSummary = eventPriceSummary(event.products, new Date());
+  const cta = signupCta({
+    eventPath: `/events/${event.slug || slugOrId}`,
+    hasInternalRegistration: !!hasInternalRegistration,
+    subscriptionLink: event.subscription_link,
+    signedUp: !!isAlreadySignedUp,
+    summary: priceSummary,
+    coupon: linkCoupon,
+  });
+  // "Ver minha inscrição" is not a signup click.
+  const onCtaNavigate = ctaTracksSignup(cta) ? trackSignupClick : undefined;
+  const signupBarProps = {
+    summary: priceSummary,
+    slotsLeft: slotsLeft(event.max_slots, event.signups_count),
+    cta,
+    ended: eventHasPassed,
+    start_date: event.start_date,
+    onNavigate: onCtaNavigate,
+  };
+  // A past event, or one with no signup at all, keeps the top button only: no bar, no side card
+  // (and no empty column), no repeat after the description.
+  const showSignupExtras = signupBarVisible(cta, eventHasPassed);
 
   // Talk occur_date is stored as local Brazil time but incorrectly tagged as UTC — strip Z
   const parseTalkDate = (isoStr: string) =>
@@ -266,32 +287,6 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
   return (
     <FadeIn direction="up" duration={0.3}>
     <div className="min-h-screen bg-background">
-      {/* Hero Section — title only, tight to the card below */}
-      <div
-        className="relative bg-black overflow-hidden cursor-pointer group"
-        onClick={() => setShowLightbox(true)}
-      >
-        <div
-          className="absolute inset-0 bg-cover bg-center scale-105 transition-transform duration-700 group-hover:scale-110"
-          style={{
-            backgroundImage: `url(${event.images?.[0] || '/placeholder.jpg'})`,
-          }}
-        ></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/30"></div>
-
-        {/* Zoom indicator */}
-        <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-sm text-white/70 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-          <ZoomIn className="h-3.5 w-3.5" />
-          Ver imagem
-        </div>
-
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-4 pt-48 md:pt-64 lg:pt-80 pb-12">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white drop-shadow-lg max-w-4xl">
-            {typeof event.title === 'string' ? event.title : 'Evento'}
-          </h1>
-        </div>
-      </div>
-
       {/* Fullscreen Image Lightbox */}
       {showLightbox && event.images?.[0] && (
         <div
@@ -316,146 +311,23 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
         </div>
       )}
 
-      {/* Quick Info Bar — floating summary strip */}
-      <div className="container mx-auto px-4 -mt-5 relative z-10 mb-4">
-        <div className="bg-card/80 backdrop-blur-md border border-border/50 rounded-2xl shadow-lg px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-6">
-            <div className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-primary-text" />
-              <div>
-                <p className="text-xs text-muted-foreground">Data</p>
-                <p className="text-sm font-medium text-foreground">
-                  {startDate.toLocaleDateString('pt-BR', {
-                    weekday: 'short',
-                    day: '2-digit',
-                    month: 'short',
-                    timeZone: TZ,
-                  })}
-                  {isMultiDay && (
-                    <>
-                      {' — '}
-                      {endDate.toLocaleDateString('pt-BR', {
-                        day: '2-digit',
-                        month: 'short',
-                        timeZone: TZ,
-                      })}
-                    </>
-                  )}
-                </p>
-              </div>
-            </div>
-            <div className="w-px h-8 bg-border/50 hidden sm:block" />
-            <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-primary-text" />
-              <div>
-                <p className="text-xs text-muted-foreground">Horário</p>
-                <p className="text-sm font-medium text-foreground">
-                  {startDate.toLocaleTimeString('pt-BR', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    timeZone: TZ,
-                  })}
-                  {isMultiDay && (
-                    <>
-                      {' — '}
-                      {endDate.toLocaleTimeString('pt-BR', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        timeZone: TZ,
-                      })}
-                    </>
-                  )}
-                </p>
-              </div>
-            </div>
-            {event.is_online ? (
-              <>
-                <div className="w-px h-8 bg-border/50 hidden sm:block" />
-                <div className="flex items-center gap-2">
-                  <Wifi className="h-4 w-4 text-primary-text" />
-                  <div>
-                    <p className="text-xs text-muted-foreground">Local</p>
-                    <p className="text-sm font-medium text-green-700 dark:text-green-400">
-                      Online
-                    </p>
-                  </div>
-                </div>
-              </>
-            ) : event.location ? (
-              <>
-                <div className="w-px h-8 bg-border/50 hidden sm:block" />
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-primary-text" />
-                  <div>
-                    <p className="text-xs text-muted-foreground">Local</p>
-                    <p className="text-sm font-medium text-foreground">
-                      {event.location.title || event.location.city || 'A definir'}
-                    </p>
-                  </div>
-                </div>
-              </>
-            ) : null}
-          </div>
-          <div className="flex items-center gap-4 text-sm">
-            <div className="text-center">
-              <p className="text-lg font-bold text-foreground">{Array.isArray(event.talks) ? event.talks.length : 0}</p>
-              <p className="text-xs text-muted-foreground">Palestras</p>
-            </div>
-            <div className="text-center">
-              <p className="text-lg font-bold text-foreground">{Array.isArray(event.communities) ? event.communities.length : 0}</p>
-              <p className="text-xs text-muted-foreground">Comunidades</p>
-            </div>
-            <div className="text-center">
-              <p className="text-lg font-bold text-foreground">
-                {(() => {
-                  const diffMs = endDate.getTime() - startDate.getTime();
-                  const diffHours = diffMs / (1000 * 60 * 60);
-                  return diffHours.toFixed(0) + 'h';
-                })()}
-              </p>
-              <p className="text-xs text-muted-foreground">Duração</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      <div className="mb-8">
+      <EventHero event={event} price={signupPriceLine(priceSummary)} onOpenImage={() => setShowLightbox(true)}>
       {/* Action Buttons — below the info card */}
-      <div className="container mx-auto px-4 mb-8 space-y-3">
+      <div className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
-          <Button
-            size="lg"
-            variant="outline"
-            className="rounded-full w-full"
-            onClick={() => {
+          <ShareMenu
+            className="w-full"
+            title={typeof event.title === 'string' ? event.title : 'Evento'}
+            onShare={(channel) =>
               track({
                 eventType: 'share_click',
                 eventDocumentId: event?.documentId,
-                metadata: { route: `/events/${event?.slug || slugOrId}` },
-              });
-              if (
-                typeof navigator !== 'undefined' &&
-                typeof window !== 'undefined' &&
-                'share' in navigator
-              ) {
-                navigator.share({
-                  title: `Confira o evento ${
-                    typeof event.title === 'string' ? event.title : 'Evento'
-                  }\n`,
-                  text: `\n${
-                    typeof event?.description === 'string'
-                      ? event.description
-                      : 'Descrição não disponível'
-                  }`,
-                  url: window.location.href,
-                });
-              }
-            }}
-          >
-            <Share2 className="h-4 w-4 mr-2" />
-            Compartilhar
-          </Button>
+                metadata: { route: `/events/${event?.slug || slugOrId}`, channel },
+              })
+            }
+          />
           {(() => {
-            const eventHasPassed = new Date() > endDate;
             const certificateDisabled = isAuthenticated && !eventHasPassed;
 
             const handleCertificateClick = () => {
@@ -505,14 +377,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
               size="lg"
               className="w-full"
             />
-            <Button
-              size="lg"
-              className="rounded-full w-full font-semibold bg-green-700 hover:bg-green-800 text-white"
-              onClick={() => router.push(`/events/${event?.slug || slugOrId}/signup`)}
-            >
-              <CheckCircle2 className="h-4 w-4 mr-2" />
-              Já Inscrito — Ver Inscrição
-            </Button>
+            <SignupCtaButton cta={cta} onNavigate={onCtaNavigate} className="w-full" />
             <Button
               size="lg"
               variant="outline"
@@ -525,7 +390,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
           </div>
         ) : (
           <>
-            {linkCoupon && hasInternalRegistration && (
+            {linkCoupon && cta.kind === 'open' && (
               <p
                 className="flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 py-2 text-sm text-foreground"
                 data-testid="link-coupon-notice"
@@ -536,15 +401,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
                 </span>
               </p>
             )}
-            <Button
-              size="lg"
-              className="rounded-full w-full font-semibold"
-              disabled={!hasInternalRegistration && !event.subscription_link}
-              onClick={handleParticipate}
-            >
-              <Calendar className="h-4 w-4 mr-2" />
-              Participar do Evento
-            </Button>
+            <SignupCtaButton cta={cta} onNavigate={onCtaNavigate} className="w-full" />
             {/* REA-45: the organizer opened the "eu vou" art to people who are not signed up. */}
             {event.share_art_open && (
               <Button
@@ -560,9 +417,24 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
           </>
         )}
       </div>
+      </EventHero>
+      </div>
 
-      {/* Main Content — single-column flowing layout */}
-      <div className="container mx-auto px-4 pb-16 space-y-12">
+      {/* Phones and tablets: price + "Quero ir" fixed above the bottom navigation (same container). */}
+      {showSignupExtras && (
+        <BottomSlotPortal>
+          <SignupBar {...signupBarProps} variant="mobile" />
+        </BottomSlotPortal>
+      )}
+
+      {/* Main Content — one column; from lg a sticky signup card on the right */}
+      <div
+        className={cn(
+          'container mx-auto px-4 pb-16',
+          showSignupExtras && 'lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8',
+        )}
+      >
+      <div className="min-w-0 space-y-12">
 
         {/* About Section */}
         {hasDescription && (
@@ -579,6 +451,12 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
                 <ExpandableRichText content={event.description} maxLines={24} />
               </div>
             </div>
+            {/* The signup button again, for whoever read all the way down. */}
+            {showSignupExtras && (
+              <div className="mt-6 max-w-4xl">
+                <SignupCtaButton cta={cta} onNavigate={onCtaNavigate} className="w-full sm:w-auto sm:px-8" />
+              </div>
+            )}
           </section>
         )}
 
@@ -607,22 +485,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
                     {event.location.city}
                   </p>
                 )}
-                {event.location.google_maps_url && (
-                  <a
-                    href={event.location.google_maps_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="rounded-full border-primary text-primary-text hover:bg-primary/10"
-                    >
-                      <MapPin className="h-4 w-4 mr-2" />
-                      Ver no Google Maps
-                    </Button>
-                  </a>
-                )}
+                <MapOnDemand location={event.location} />
               </div>
             </section>
           </>
@@ -775,6 +638,8 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
           </div>
         </section>
       </div>
+      {showSignupExtras && <SignupBar {...signupBarProps} variant="aside" />}
+      </div>
 
       {/* Online Event Call Link for signed-up users */}
       {isAlreadySignedUp && event.is_online && callLink && (
@@ -798,6 +663,15 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
             </a>
           </div>
         </div>
+      )}
+
+      {/* Uses the first community on purpose: the event's main organizer comes first. */}
+      {event.communities?.[0] && (
+        <MoreFromCommunity
+          communityId={String(event.communities[0].id)}
+          communityTitle={typeof event.communities[0].title === 'string' ? event.communities[0].title : 'Comunidade'}
+          excludeId={String(event.id)}
+        />
       )}
     </div>
     </FadeIn>

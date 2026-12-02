@@ -131,6 +131,8 @@ export interface Event {
   location?: EventLocation;
   products?: Product[];
   max_slots?: number;
+  /** Confirmed signups; public BFF field, not queried until the BFF exposes it (REA-101). */
+  signups_count?: number | null;
 }
 
 export interface Batch {
@@ -147,6 +149,8 @@ export interface Batch {
 export interface Product {
   id?: string;
   enabled: boolean;
+  /** false hides the product from the event page (e.g. import-only batches). */
+  can_be_listed?: boolean | null;
   name: string;
   batches: Batch[];
 }

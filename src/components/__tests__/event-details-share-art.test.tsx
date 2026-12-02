@@ -11,8 +11,9 @@ const event: Record<string, unknown> = {
   slug: 'meetup',
   title: 'Meetup',
   description: '',
-  start_date: '2026-11-01T10:00:00.000Z',
-  end_date: '2026-11-01T12:00:00.000Z',
+  // Far in the future: a past event hides the signup bar and card (REA-101).
+  start_date: '2099-11-01T10:00:00.000Z',
+  end_date: '2099-11-01T12:00:00.000Z',
   images: [],
   talks: [],
   communities: [],
@@ -64,6 +65,6 @@ describe('EventDetails (REA-45 arte para não inscritos)', () => {
   it('keeps the page as before when the event did not open it', () => {
     render(<EventDetails slugOrId="meetup" />);
     expect(screen.queryByRole('button', { name: /Gerar arte/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Participar do Evento/ })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Quero ir/ }).length).toBeGreaterThan(0);
   });
 });

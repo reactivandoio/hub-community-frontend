@@ -170,6 +170,17 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/*
+ * A page that fills the bottom slot (BottomSlotPortal, e.g. the event signup bar) reserves room for
+ * bar + gap + navigation + offset + safe area, so its last lines never hide behind them. The bar only
+ * shows below lg; from lg up the default pb-24 stays.
+ */
+@media (max-width: 1023.98px) {
+  body.has-bottom-slot {
+    padding-bottom: calc(12rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* PWA standalone mode — extra 12px bottom offset */
 @media (display-mode: standalone) {
   .pwa-bottom-offset {
