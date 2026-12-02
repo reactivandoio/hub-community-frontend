@@ -5,16 +5,13 @@ import {
   Award,
   Calendar,
   CheckCircle2,
-  Clock,
   ExternalLink,
   ImagePlus,
   MapPin,
   Tag,
   Users,
   Video,
-  Wifi,
   X,
-  ZoomIn,
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -24,6 +21,8 @@ import { useEffect, useState } from 'react';
 import { AddToCalendarButton } from '@/components/add-to-calendar-button';
 import { FadeIn } from '@/components/animations';
 import { EventDetailsSkeleton } from '@/components/event-details-skeleton';
+import { EventHero } from '@/components/event/event-hero';
+import { MapOnDemand } from '@/components/event/map-on-demand';
 import { ShareMenu } from '@/components/share-menu';
 import { TalkCard } from '@/components/talk-card';
 import { Button } from '@/components/ui/button';
@@ -220,10 +219,6 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
   // Event start_date/end_date are proper UTC — display with explicit timezone
   const startDate = new Date(event.start_date);
   const endDate = new Date(event.end_date);
-  const TZ = 'America/Sao_Paulo';
-  const isMultiDay =
-    startDate.toLocaleDateString('pt-BR', { timeZone: TZ }) !==
-    endDate.toLocaleDateString('pt-BR', { timeZone: TZ });
 
   // Talk occur_date is stored as local Brazil time but incorrectly tagged as UTC — strip Z
   const parseTalkDate = (isoStr: string) =>
@@ -266,32 +261,6 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
   return (
     <FadeIn direction="up" duration={0.3}>
     <div className="min-h-screen bg-background">
-      {/* Hero Section — title only, tight to the card below */}
-      <div
-        className="relative bg-black overflow-hidden cursor-pointer group"
-        onClick={() => setShowLightbox(true)}
-      >
-        <div
-          className="absolute inset-0 bg-cover bg-center scale-105 transition-transform duration-700 group-hover:scale-110"
-          style={{
-            backgroundImage: `url(${event.images?.[0] || '/placeholder.jpg'})`,
-          }}
-        ></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/30"></div>
-
-        {/* Zoom indicator */}
-        <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-sm text-white/70 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-          <ZoomIn className="h-3.5 w-3.5" />
-          Ver imagem
-        </div>
-
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-4 pt-48 md:pt-64 lg:pt-80 pb-12">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white drop-shadow-lg max-w-4xl">
-            {typeof event.title === 'string' ? event.title : 'Evento'}
-          </h1>
-        </div>
-      </div>
-
       {/* Fullscreen Image Lightbox */}
       {showLightbox && event.images?.[0] && (
         <div
@@ -316,111 +285,9 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
         </div>
       )}
 
-      {/* Quick Info Bar — floating summary strip */}
-      <div className="container mx-auto px-4 -mt-5 relative z-10 mb-4">
-        <div className="bg-card/80 backdrop-blur-md border border-border/50 rounded-2xl shadow-lg px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-6">
-            <div className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-primary-text" />
-              <div>
-                <p className="text-xs text-muted-foreground">Data</p>
-                <p className="text-sm font-medium text-foreground">
-                  {startDate.toLocaleDateString('pt-BR', {
-                    weekday: 'short',
-                    day: '2-digit',
-                    month: 'short',
-                    timeZone: TZ,
-                  })}
-                  {isMultiDay && (
-                    <>
-                      {' — '}
-                      {endDate.toLocaleDateString('pt-BR', {
-                        day: '2-digit',
-                        month: 'short',
-                        timeZone: TZ,
-                      })}
-                    </>
-                  )}
-                </p>
-              </div>
-            </div>
-            <div className="w-px h-8 bg-border/50 hidden sm:block" />
-            <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-primary-text" />
-              <div>
-                <p className="text-xs text-muted-foreground">Horário</p>
-                <p className="text-sm font-medium text-foreground">
-                  {startDate.toLocaleTimeString('pt-BR', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    timeZone: TZ,
-                  })}
-                  {isMultiDay && (
-                    <>
-                      {' — '}
-                      {endDate.toLocaleTimeString('pt-BR', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        timeZone: TZ,
-                      })}
-                    </>
-                  )}
-                </p>
-              </div>
-            </div>
-            {event.is_online ? (
-              <>
-                <div className="w-px h-8 bg-border/50 hidden sm:block" />
-                <div className="flex items-center gap-2">
-                  <Wifi className="h-4 w-4 text-primary-text" />
-                  <div>
-                    <p className="text-xs text-muted-foreground">Local</p>
-                    <p className="text-sm font-medium text-green-700 dark:text-green-400">
-                      Online
-                    </p>
-                  </div>
-                </div>
-              </>
-            ) : event.location ? (
-              <>
-                <div className="w-px h-8 bg-border/50 hidden sm:block" />
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-primary-text" />
-                  <div>
-                    <p className="text-xs text-muted-foreground">Local</p>
-                    <p className="text-sm font-medium text-foreground">
-                      {event.location.title || event.location.city || 'A definir'}
-                    </p>
-                  </div>
-                </div>
-              </>
-            ) : null}
-          </div>
-          <div className="flex items-center gap-4 text-sm">
-            <div className="text-center">
-              <p className="text-lg font-bold text-foreground">{Array.isArray(event.talks) ? event.talks.length : 0}</p>
-              <p className="text-xs text-muted-foreground">Palestras</p>
-            </div>
-            <div className="text-center">
-              <p className="text-lg font-bold text-foreground">{Array.isArray(event.communities) ? event.communities.length : 0}</p>
-              <p className="text-xs text-muted-foreground">Comunidades</p>
-            </div>
-            <div className="text-center">
-              <p className="text-lg font-bold text-foreground">
-                {(() => {
-                  const diffMs = endDate.getTime() - startDate.getTime();
-                  const diffHours = diffMs / (1000 * 60 * 60);
-                  return diffHours.toFixed(0) + 'h';
-                })()}
-              </p>
-              <p className="text-xs text-muted-foreground">Duração</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      <EventHero event={event} onOpenImage={() => setShowLightbox(true)}>
       {/* Action Buttons — below the info card */}
-      <div className="container mx-auto px-4 mb-8 space-y-3">
+      <div className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           <ShareMenu
             className="w-full"
@@ -490,7 +357,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
               onClick={() => router.push(`/events/${event?.slug || slugOrId}/signup`)}
             >
               <CheckCircle2 className="h-4 w-4 mr-2" />
-              Já Inscrito — Ver Inscrição
+              Ver minha inscrição
             </Button>
             <Button
               size="lg"
@@ -522,7 +389,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
               onClick={handleParticipate}
             >
               <Calendar className="h-4 w-4 mr-2" />
-              Participar do Evento
+              Quero ir
             </Button>
             {/* REA-45: the organizer opened the "eu vou" art to people who are not signed up. */}
             {event.share_art_open && (
@@ -539,6 +406,8 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
           </>
         )}
       </div>
+      </EventHero>
+      <div className="mb-8" />
 
       {/* Main Content — single-column flowing layout */}
       <div className="container mx-auto px-4 pb-16 space-y-12">
@@ -586,22 +455,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
                     {event.location.city}
                   </p>
                 )}
-                {event.location.google_maps_url && (
-                  <a
-                    href={event.location.google_maps_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="rounded-full border-primary text-primary-text hover:bg-primary/10"
-                    >
-                      <MapPin className="h-4 w-4 mr-2" />
-                      Ver no Google Maps
-                    </Button>
-                  </a>
-                )}
+                <MapOnDemand location={event.location} />
               </div>
             </section>
           </>

@@ -64,6 +64,6 @@ describe('EventDetails (REA-45 arte para não inscritos)', () => {
   it('keeps the page as before when the event did not open it', () => {
     render(<EventDetails slugOrId="meetup" />);
     expect(screen.queryByRole('button', { name: /Gerar arte/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Participar do Evento/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Quero ir/ })).toBeInTheDocument();
   });
 });

@@ -131,6 +131,8 @@ export interface Event {
   location?: EventLocation;
   products?: Product[];
   max_slots?: number;
+  /** Confirmed signups; public BFF field, not queried until the BFF exposes it (REA-101). */
+  signups_count?: number | null;
 }
 
 export interface Batch {

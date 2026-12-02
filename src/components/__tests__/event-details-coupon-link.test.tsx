@@ -58,7 +58,7 @@ describe('EventDetails (REA-18 cupom pelo link)', () => {
     expect(await screen.findByTestId('link-coupon-notice')).toHaveTextContent(
       'Cupom PROMO10 será aplicado na inscrição.',
     );
-    fireEvent.click(screen.getByRole('button', { name: /Participar do Evento/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Quero ir/ }));
     expect(routerPush).toHaveBeenCalledWith('/events/meetup/signup#cupom=PROMO10');
     expect(window.localStorage.getItem('pending_coupon:meetup')).toContain('PROMO10');
   });
@@ -67,7 +67,7 @@ describe('EventDetails (REA-18 cupom pelo link)', () => {
     window.history.replaceState(null, '', '/events/meetup#agenda');
     render(<EventDetails slugOrId="meetup" />);
     expect(screen.queryByTestId('link-coupon-notice')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Participar do Evento/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Quero ir/ }));
     expect(routerPush).toHaveBeenCalledWith('/events/meetup/signup');
     expect(window.location.hash).toBe('#agenda');
   });
