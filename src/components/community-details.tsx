@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@apollo/client';
-import { ExternalLink, Instagram, Linkedin, MapPin, MessageCircle, Users } from 'lucide-react';
+import { CalendarDays, ExternalLink, Instagram, Linkedin, MapPin, MessageCircle, Users } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { MouseEvent } from 'react';
@@ -18,6 +18,7 @@ import { ExpandableRichText } from '@/components/ui/expandable-rich-text';
 import { useAuth } from '@/contexts/auth-context';
 import { useLoginPrompt } from '@/contexts/login-prompt-context';
 import { usePublicEvents } from '@/hooks/use-public-events';
+import { useTracking } from '@/hooks/use-tracking';
 import { joinLabel, safeHttpUrl } from '@/lib/community-link';
 import { communityEvents } from '@/lib/event-communities';
 import { GET_COMMUNITY_BY_SLUG_OR_ID } from '@/lib/queries';
@@ -36,6 +37,7 @@ interface CommunityDetailsProps {
 export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
   const { isAuthenticated } = useAuth();
   const { requestLogin } = useLoginPrompt();
+  const { track } = useTracking();
 
   const { data, loading, error } = useQuery<CommunityResponse>(
     GET_COMMUNITY_BY_SLUG_OR_ID,
@@ -100,13 +102,19 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
   const ongoingEvents = getOngoingEvents(eventsToUse) ?? [];
   const [nextEvent, ...otherFutureEvents] = futureEvents;
 
-  // The city is where the next in-person meeting happens; the community itself has no city field.
-  const city = futureEvents.find(e => !e.is_online && e.location?.city)?.location?.city ?? null;
+  // The community has no city field. Show one only when every public event with a city agrees.
+  const cities = new Set(eventsToUse.map(e => e.location?.city?.trim()).filter(Boolean));
+  const city = cities.size === 1 ? [...cities][0] : null;
   // Counted on the public list shown below, never on the BFF relation (it may hold unlisted ids).
-  const facts = [
-    community.members_quantity > 0 ? plural(community.members_quantity, 'membro', 'membros') : null,
-    eventsToUse.length > 0 ? plural(eventsToUse.length, 'evento', 'eventos') : null,
-  ].filter(Boolean);
+  const members = community.members_quantity > 0 ? plural(community.members_quantity, 'membro', 'membros') : null;
+  const eventCount = eventsToUse.length > 0 ? plural(eventsToUse.length, 'evento', 'eventos') : null;
+  // Same signup_click as the event page's "Quero ir".
+  const trackSignupClick = (event: Event) =>
+    track({
+      eventType: 'signup_click',
+      eventDocumentId: event.documentId,
+      metadata: { route: `/events/${event.slug || event.documentId || event.id}/signup` },
+    });
 
   const joinUrl = safeHttpUrl(community.links?.[0]?.url);
   const joinText = joinLabel(community.links?.[0]?.url);
@@ -134,16 +142,18 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
         {/* Top: on the page background, so the text keeps the theme's AA pairs (no text over the photo). */}
         <header className="container mx-auto px-4 pt-4">
           {cover && (
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-muted md:aspect-[3/1]">
+            // Bounded frame, whole image: a wide banner fills it, a square logo sits centered on the
+            // muted token background instead of being blown up and cropped.
+            <div className="relative aspect-[3/1] max-h-72 w-full overflow-hidden rounded-2xl bg-muted">
               {/* Decorative: the name is right below. */}
-              <Image src={cover} alt="" fill unoptimized priority sizes="100vw" className="object-cover" />
+              <Image src={cover} alt="" fill unoptimized priority sizes="100vw" className="object-contain" />
             </div>
           )}
           <div className="mt-6 max-w-4xl space-y-4">
             <h1 className="font-display text-3xl font-bold text-foreground md:text-4xl">{community.title}</h1>
             {tagline && <p className="text-base text-muted-foreground md:text-lg">{tagline}</p>}
 
-            {(city || facts.length > 0) && (
+            {(city || members || eventCount) && (
               <ul className="flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-foreground">
                 {city && (
                   <li className="flex items-center gap-2">
@@ -151,10 +161,16 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
                     <span>{city}</span>
                   </li>
                 )}
-                {facts.length > 0 && (
+                {members && (
                   <li className="flex items-center gap-2">
                     <Users className="h-4 w-4 shrink-0 text-primary-text" aria-hidden />
-                    <span>{facts.join(' · ')}</span>
+                    <span>{members}</span>
+                  </li>
+                )}
+                {eventCount && (
+                  <li className="flex items-center gap-2">
+                    <CalendarDays className="h-4 w-4 shrink-0 text-primary-text" aria-hidden />
+                    <span>{eventCount}</span>
                   </li>
                 )}
               </ul>
@@ -209,7 +225,7 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
               Próximo evento
             </h2>
             {nextEvent ? (
-              <NextEventHighlight event={nextEvent} />
+              <NextEventHighlight event={nextEvent} onSignupClick={() => trackSignupClick(nextEvent)} />
             ) : (
               <p className="text-muted-foreground">Nenhum evento marcado por enquanto.</p>
             )}

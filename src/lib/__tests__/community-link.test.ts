@@ -10,6 +10,12 @@ describe('joinLabel', () => {
     ['https://t.me/grupo', 'Entrar no grupo do Telegram'],
     ['https://discord.gg/xyz', 'Entrar no Discord'],
     ['https://reactivando.io', 'Acessar a comunidade'],
+    ['https://web.whatsapp.com/x', 'Entrar no grupo do WhatsApp'],
+    ['https://discord.com/invite/x', 'Entrar no Discord'],
+    // Look-alike hosts are not the real service.
+    ['https://evilwhatsapp.com/x', 'Acessar a comunidade'],
+    ['https://eviltelegram.org/x', 'Acessar a comunidade'],
+    ['https://evildiscord.com/x', 'Acessar a comunidade'],
   ])('%s → %s', (url, label) => {
     expect(joinLabel(url)).toBe(label);
   });

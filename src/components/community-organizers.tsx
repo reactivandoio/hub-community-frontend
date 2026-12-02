@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
 
 import type { Organizer } from '@/lib/types';
@@ -56,30 +55,5 @@ export function OrganizerAvatar({
     >
       {name.charAt(0).toUpperCase()}
     </div>
-  );
-}
-
-export function CommunityOrganizers({ organizers }: { organizers: Organizer[] }) {
-  if (!organizers.length) return null;
-
-  return (
-    <section>
-      <h2 className="text-2xl font-bold text-foreground mb-6">Organizadores</h2>
-      <div className="flex flex-wrap gap-4">
-        {organizers.map(organizer => (
-          <Link
-            key={organizer.id}
-            href={`/users/${organizer.username}`}
-            className="flex items-center gap-3 px-4 py-3 rounded-xl border border-border hover:border-primary/30 hover:shadow-sm transition-all"
-          >
-            <OrganizerAvatar organizer={organizer} />
-            <div>
-              <h4 className="font-semibold text-foreground text-sm">{organizerDisplayName(organizer)}</h4>
-              <p className="text-xs text-muted-foreground">{organizer.role || 'Organizador'}</p>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </section>
   );
 }

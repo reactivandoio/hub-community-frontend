@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { DateBlock } from '@/components/event/date-block';
 import { GoingCount } from '@/components/event/going-count';
 import { Button } from '@/components/ui/button';
+import { safeHttpUrl } from '@/lib/community-link';
+import { eventPriceSummary } from '@/lib/event-price';
+import { ctaTracksSignup, hasInternalRegistration, signupCta } from '@/lib/signup-cta';
 import type { Event } from '@/lib/types';
 
 const TZ = 'America/Sao_Paulo';
@@ -17,10 +20,27 @@ function place(event: Event): string | null {
   return parts.length ? [...new Set(parts)].join(' · ') : null;
 }
 
+interface NextEventHighlightProps {
+  event: Event;
+  /** Called on a click that moves toward signing up (the page tracks `signup_click`). */
+  onSignupClick?: () => void;
+}
+
 /** REA-101 §8 Etapa 5: the community's next event, big, with the signup button. No hooks. */
-export function NextEventHighlight({ event }: { event: Event }) {
+export function NextEventHighlight({ event, onSignupClick }: NextEventHighlightProps) {
   const slug = event.slug || event.documentId || event.id;
   const href = `/events/${slug}`;
+  // The same decision as the event page's buttons. This page does not know whether the person is
+  // signed up, so it never says "Ver minha inscrição"; the signup page handles that.
+  const cta = signupCta({
+    eventPath: href,
+    hasInternalRegistration: hasInternalRegistration(event.products),
+    // Only http(s): the organizer's link never becomes a `javascript:` href.
+    subscriptionLink: safeHttpUrl(event.subscription_link),
+    signedUp: false,
+    summary: eventPriceSummary(event.products, new Date()),
+  });
+  const onClick = ctaTracksSignup(cta) ? onSignupClick : undefined;
   const image = Array.isArray(event.images) && event.images.length > 0 ? event.images[0] : '/placeholder.svg';
   const start = event.start_date ? new Date(event.start_date) : null;
   const where = place(event);
@@ -58,10 +78,21 @@ export function NextEventHighlight({ event }: { event: Event }) {
           )}
         </ul>
         <GoingCount count={event.signups_count} />
-        {/* Button asChild, not buttonVariants(): this component also renders on the server (docs/lessons). */}
-        <Button asChild size="lg" className="w-full rounded-full sm:w-fit">
-          <Link href={`${href}/signup`}>Quero ir</Link>
-        </Button>
+        {/* No signup at all: no disabled button here, the title still leads to the event page.
+            Button asChild, not buttonVariants(): this component also renders on the server (docs/lessons). */}
+        {cta.href && (
+          <Button asChild size="lg" className="w-full rounded-full sm:w-fit">
+            {cta.external ? (
+              <a href={cta.href} target="_blank" rel="noopener noreferrer" onClick={onClick}>
+                {cta.label}
+              </a>
+            ) : (
+              <Link href={cta.href} onClick={onClick}>
+                {cta.label}
+              </Link>
+            )}
+          </Button>
+        )}
       </div>
     </article>
   );

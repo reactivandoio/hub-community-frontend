@@ -16,7 +16,7 @@ const PRODUCT = { __typename: 'Product', id: 'p1', enabled: true, name: 'Ingress
 const BASE = {
   __typename: 'Event', id: 'e1', documentId: 'd1', slug: 'meetup', title: 'Meetup', description: null,
   start_date: '2099-11-01T10:00:00.000Z', end_date: '2099-11-01T12:00:00.000Z', images: [], unlisted: false,
-  is_online: false, communities: [COMMUNITY], talks: [], products: [PRODUCT], location: LOCATION,
+  is_online: false, subscription_link: null, communities: [COMMUNITY], talks: [], products: [PRODUCT], location: LOCATION,
 };
 const FULL = {
   ...BASE, max_slots: null, subscription_link: null, call_link: null, share_art_open: false,

@@ -37,7 +37,7 @@ import { usePageVisitTracker, useTracking } from '@/hooks/use-tracking';
 import { trackViewEventDetail } from '@/lib/analytics';
 import { eventPriceSummary } from '@/lib/event-price';
 import { richTextToMarkdown } from '@/lib/rich-text';
-import { ctaTracksSignup, signupCta, signupPriceLine, slotsLeft } from '@/lib/signup-cta';
+import { ctaTracksSignup, hasInternalRegistration, signupCta, signupPriceLine, slotsLeft } from '@/lib/signup-cta';
 import { GET_AGENDA_BY_EVENT_ID, GET_EVENT_BY_SLUG_OR_ID, IS_USER_SIGNED_UP } from '@/lib/queries';
 import { cn } from '@/lib/utils';
 import { adjustToBrazilTimezone } from '@/utils/event';
@@ -99,11 +99,6 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
   const isAlreadySignedUp = signupCheckData?.isUserSignedUp?.is_signed_up;
   const callLink = signupCheckData?.isUserSignedUp?.call_link;
 
-  // Internal registration: listed products with enabled batches, the same filter as the signup page.
-  // Hidden products (can_be_listed false) are not sold there, so they do not count here.
-  const hasInternalRegistration = event?.products?.some(
-    (p: any) => p.enabled && p.can_be_listed !== false && p.batches?.some((b: any) => b.enabled),
-  );
 
   // Handle agenda changes
   const handleAgendaChange = () => {
@@ -226,7 +221,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
   const priceSummary = eventPriceSummary(event.products, new Date());
   const cta = signupCta({
     eventPath: `/events/${event.slug || slugOrId}`,
-    hasInternalRegistration: !!hasInternalRegistration,
+    hasInternalRegistration: hasInternalRegistration(event.products),
     subscriptionLink: event.subscription_link,
     signedUp: !!isAlreadySignedUp,
     summary: priceSummary,

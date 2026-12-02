@@ -6,7 +6,7 @@ export function CommunityDetailsSkeleton() {
     <div className="min-h-screen bg-background">
       {/* Top skeleton: cover, name, facts, organizers and buttons on the page background. */}
       <div className="container mx-auto px-4 pt-4">
-        <Skeleton className="aspect-[16/9] w-full rounded-2xl md:aspect-[3/1]" />
+        <Skeleton className="aspect-[3/1] max-h-72 w-full rounded-2xl" />
         <div className="mt-6 max-w-4xl space-y-4">
           <Skeleton className="h-9 w-2/3" />
           <Skeleton className="h-5 w-full max-w-xl" />

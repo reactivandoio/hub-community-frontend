@@ -9,6 +9,8 @@ const auth = { isAuthenticated: true };
 const requestLogin = vi.fn();
 
 vi.mock('@/contexts/auth-context', () => ({ useAuth: () => auth }));
+const track = vi.fn();
+vi.mock('@/hooks/use-tracking', () => ({ useTracking: () => ({ track }) }));
 vi.mock('@/contexts/login-prompt-context', () => ({ useLoginPrompt: () => ({ requestLogin }) }));
 vi.mock('@/components/ui/expandable-rich-text', () => ({
   ExpandableRichText: ({ content }: { content: unknown }) => <p>{typeof content === 'string' ? content : ''}</p>,
@@ -27,7 +29,16 @@ const event = (id: string, title: string, start: string, end: string, over: Reco
   images: [],
   unlisted: false,
   is_online: false,
-  products: [],
+  subscription_link: null,
+  products: [
+    {
+      id: `p${id}`, enabled: true, can_be_listed: true, name: 'Ingresso',
+      batches: [{
+        id: `b${id}`, batch_number: 1, value: 0, max_quantity: null, enabled: true,
+        valid_from: null, valid_until: null, half_price_eligible: false,
+      }],
+    },
+  ],
   communities: [{ id: COMMUNITY_ID, slug: 'gojs', title: 'GoJS', short_description: '', full_description: '' }],
   talks: [],
   location: {
@@ -44,6 +55,8 @@ const EVENTS = [
   // Another community: never counted nor shown.
   { ...event('9', 'De outra comunidade', '2099-03-10T12:00:00Z', '2099-03-10T15:00:00Z'), communities: [] },
 ];
+
+let EVENTS_NOW = EVENTS;
 
 const community = (url: string | null) => ({
   id: COMMUNITY_ID,
@@ -70,7 +83,7 @@ const mocks = (url: string | null): MockedResponse[] => [
       query: GET_EVENTS,
       variables: { pagination: PUBLIC_EVENTS_PAGE, filters: {}, sort: [{ start_date: 'ASC' }] },
     },
-    result: { data: { events: { data: EVENTS } } },
+    result: { data: { events: { data: EVENTS_NOW } } },
   },
 ];
 
@@ -83,7 +96,9 @@ const renderPage = (url: string | null = 'https://chat.whatsapp.com/x') =>
 
 beforeEach(() => {
   auth.isAuthenticated = true;
+  EVENTS_NOW = EVENTS;
   requestLogin.mockClear();
+  track.mockClear();
 });
 
 describe('CommunityDetails (REA-101 Etapa 5)', () => {
@@ -140,7 +155,8 @@ describe('CommunityDetails (REA-101 Etapa 5)', () => {
     renderPage();
     await screen.findByRole('heading', { level: 1, name: 'GoJS' });
     // 3 public events of the community, not the 5 ids of the BFF relation.
-    expect(screen.getByText(/1\.200 membros · 3 eventos/)).toBeInTheDocument();
+    expect(screen.getByText('1.200 membros')).toBeInTheDocument();
+    expect(screen.getByText('3 eventos')).toBeInTheDocument();
     expect(screen.getByText('Goiânia')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Ana Souza/ })).toHaveAttribute('href', '/users/ana');
   });
@@ -151,5 +167,44 @@ describe('CommunityDetails (REA-101 Etapa 5)', () => {
     expect(container.innerHTML).not.toMatch(/blue-\d/);
     // The top sits on the page background: no white text over a photo.
     expect(container.querySelector('header')!.innerHTML).not.toMatch(/text-white/);
+  });
+
+  it('cidade só quando todos os eventos com cidade estão na mesma', async () => {
+    EVENTS_NOW = EVENTS.map(e =>
+      e.id === '3' ? { ...e, location: { ...e.location, id: 'l3b', city: 'Anápolis' } } : e,
+    );
+    renderPage();
+    await screen.findByRole('heading', { level: 1, name: 'GoJS' });
+    const header = screen.getByRole('banner');
+    expect(within(header).queryByText('Goiânia')).toBeNull();
+    expect(within(header).queryByText('Anápolis')).toBeNull();
+  });
+
+  it('um ícone por fato: membros com Users, eventos com CalendarDays', async () => {
+    renderPage();
+    await screen.findByRole('heading', { level: 1, name: 'GoJS' });
+    const members = screen.getByText('1.200 membros').closest('li')!;
+    const events = screen.getByText('3 eventos').closest('li')!;
+    expect(members.querySelector('.lucide-users')).not.toBeNull();
+    expect(events.querySelector('.lucide-calendar-days')).not.toBeNull();
+    expect(events.querySelector('.lucide-users')).toBeNull();
+  });
+
+  it('a capa fica num quadro limitado, inteira (object-contain), seja banner ou logo quadrado', async () => {
+    renderPage();
+    await screen.findByRole('heading', { level: 1, name: 'GoJS' });
+    const img = screen.getByRole('banner').querySelector('img')!;
+    expect(img).toHaveClass('object-contain');
+    expect(img.parentElement!.className).toMatch(/max-h-/);
+    expect(img.parentElement).toHaveClass('bg-muted');
+  });
+
+  it('o clique em "Quero ir" do destaque registra signup_click', async () => {
+    renderPage();
+    const highlight = (await screen.findByRole('heading', { level: 2, name: 'Próximo evento' })).closest('section')!;
+    fireEvent.click(within(highlight).getByRole('link', { name: 'Quero ir' }));
+    expect(track).toHaveBeenCalledWith(
+      expect.objectContaining({ eventType: 'signup_click', eventDocumentId: '1' }),
+    );
   });
 });

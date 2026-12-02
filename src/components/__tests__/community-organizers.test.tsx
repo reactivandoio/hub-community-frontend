@@ -4,7 +4,7 @@ import { print } from 'graphql';
 
 import { GET_COMMUNITY_BY_SLUG_OR_ID } from '@/lib/queries';
 import type { Organizer } from '@/lib/types';
-import { CommunityOrganizers, organizerAvatarUrl } from '../community-organizers';
+import { OrganizerAvatar, organizerAvatarUrl } from '../community-organizers';
 
 // REA-54: on /communities/<slug> the organizer's photo never showed: the card drew only the
 // initial, and the query did not even ask for the photo (it is the avatar of the user's speaker).
@@ -23,21 +23,21 @@ describe('REA-54: foto do organizador da comunidade', () => {
     expect(query).toMatch(/organizers \{[^}]*speaker \{[^}]*avatar/);
   });
 
-  it('mostra a foto e o nome do organizador', () => {
-    render(<CommunityOrganizers organizers={[organizer()]} />);
+  // The organizers now sit in the community page's top (community-details-order.test.tsx).
+  it('mostra a foto do organizador, com o nome como texto alternativo', () => {
+    render(<OrganizerAvatar organizer={organizer()} />);
     const img = screen.getByRole('img', { name: 'Pedro Goiano' });
     expect(img.getAttribute('src')).toBe(PHOTO);
-    expect(screen.getByRole('link').getAttribute('href')).toBe('/users/pedrogoiania');
   });
 
   it('sem foto, ou se a foto não carrega, mostra a inicial', () => {
     const { rerender } = render(
-      <CommunityOrganizers organizers={[organizer({ speaker: null })]} />,
+      <OrganizerAvatar organizer={organizer({ speaker: null })} />,
     );
     expect(screen.queryByRole('img')).toBeNull();
     expect(screen.getByText('P')).toBeTruthy();
 
-    rerender(<CommunityOrganizers organizers={[organizer({ id: 'u2' })]} />);
+    rerender(<OrganizerAvatar organizer={organizer({ id: 'u2' })} />);
     fireEvent.error(screen.getByRole('img'));
     expect(screen.queryByRole('img')).toBeNull();
     expect(screen.getByText('P')).toBeTruthy();

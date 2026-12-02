@@ -15,7 +15,7 @@ const TALK = { __typename: 'Talk', id: 't1', documentId: 'td1', title: 'Palestra
 const EVENT = {
   __typename: 'Event', id: 'e1', documentId: 'd1', slug: 'meetup', title: 'Meetup', description: null,
   start_date: '2099-11-01T10:00:00.000Z', end_date: '2099-11-01T12:00:00.000Z', images: ['https://x/cover.jpg'],
-  unlisted: false, is_online: false, products: [],
+  unlisted: false, is_online: false, subscription_link: null, products: [],
   communities: [{ __typename: 'Community', id: 'c1', slug: 'comu', title: 'Comu', short_description: null, full_description: null }],
   talks: [TALK], location: LOCATION,
 };
