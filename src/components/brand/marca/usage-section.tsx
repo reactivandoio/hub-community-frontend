@@ -8,6 +8,8 @@ interface Example {
   logo: { tone: 'light' | 'dark' | 'mono'; className?: string };
 }
 
+// Não coloque componente com classes dark: dentro de um frame .light/.dark: com darkMode: 'class',
+// `dark:` casa com qualquer descendente de html.dark, inclusive dentro de .light (REA-101).
 const DOS: Example[] = [
   { label: 'Fundo claro: versão clara', frame: 'light bg-background text-foreground', logo: { tone: 'light' } },
   { label: 'Fundo escuro: versão escura', frame: 'dark bg-background text-foreground', logo: { tone: 'dark' } },

@@ -14,11 +14,11 @@ function Downloads({ asset }: { asset: BrandAsset }) {
   return (
     <div className="flex gap-2">
       {asset.svg && (
-        <a href={asset.svg} download className="rounded-full border border-border px-3 py-1 text-sm font-medium">
+        <a href={asset.svg} download className="rounded-full border border-border px-3 py-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           SVG
         </a>
       )}
-      <a href={png} download className="rounded-full border border-border px-3 py-1 text-sm font-medium">
+      <a href={png} download className="rounded-full border border-border px-3 py-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         PNG
       </a>
     </div>
@@ -36,6 +36,8 @@ export function LogoSection() {
             <article key={piece.id} data-testid={`logo-${piece.id}`} className="overflow-hidden rounded-2xl border border-border">
               <h3 className="px-4 pt-4 font-semibold">{piece.label}</h3>
               <div className="mt-3 grid grid-cols-2">
+                {/* Não coloque componente com classes dark: dentro de uma metade: com darkMode: 'class',
+                    `dark:` casa com qualquer descendente de html.dark, inclusive dentro de .light (REA-101). */}
                 {(['claro', 'escuro'] as const).map((v) => (
                   <div
                     key={v}
@@ -62,10 +64,10 @@ export function LogoSection() {
         {BRAND_ASSETS.filter((a) => a.variant.startsWith('mono')).map((a) => (
           <span key={a.svg} className="mr-3 inline-block">
             {a.label} {a.variant.replace('mono-', '')}:{' '}
-            <a href={a.svg!} download className="text-primary-text underline">
+            <a href={a.svg!} download className="text-primary-text underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
               SVG
             </a>{' '}
-            <a href={a.png[a.png.length - 1]} download className="text-primary-text underline">
+            <a href={a.png[a.png.length - 1]} download className="text-primary-text underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
               PNG
             </a>
           </span>

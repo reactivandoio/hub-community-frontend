@@ -18,6 +18,7 @@ import {
   Zap,
 } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import {
   AnimateOnScroll,
@@ -392,6 +393,12 @@ export default function AboutPage() {
             </div>
           </section>
         </AnimateOnScroll>
+
+        <p className="mt-8 text-center text-sm">
+          <Link href="/marca" className="text-primary-text underline underline-offset-4">
+            Usar a marca do Hub
+          </Link>
+        </p>
       </div>
     </div>
   );

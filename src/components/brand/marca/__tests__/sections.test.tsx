@@ -1,9 +1,22 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import { toast } from 'sonner';
 import { describe, expect, it, vi } from 'vitest';
 
+import { CopyValue } from '@/components/brand/marca/copy-value';
 import { ColorsSection } from '@/components/brand/marca/colors-section';
 import { LogoSection } from '@/components/brand/marca/logo-section';
 import { BRAND_ASSETS, BRAND_COLORS, CONTRAST_PAIRS } from '@/lib/brand';
+
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+
+describe('CopyValue', () => {
+  it('mostra o toast de erro quando a área de transferência não existe', () => {
+    Object.assign(navigator, { clipboard: undefined });
+    render(<CopyValue value="#00875A" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Copiar #00875A' }));
+    expect(toast.error).toHaveBeenCalledWith('Não deu para copiar. Selecione e copie à mão.');
+  });
+});
 
 describe('LogoSection', () => {
   it('mostra claro e escuro de cada peça, com download de SVG e PNG', () => {

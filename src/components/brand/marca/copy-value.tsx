@@ -10,10 +10,15 @@ export function CopyValue({ value }: { value: string }) {
       aria-label={`Copiar ${value}`}
       className="inline-flex items-center gap-1 rounded-full px-2 py-1 font-mono text-sm hover:bg-secondary"
       onClick={() => {
+        const fail = () => toast.error('Não deu para copiar. Selecione e copie à mão.');
+        if (!navigator.clipboard) {
+          fail();
+          return;
+        }
         navigator.clipboard
-          ?.writeText(value)
+          .writeText(value)
           .then(() => toast.success(`${value} copiado`))
-          .catch(() => toast.error('Não deu para copiar. Selecione e copie à mão.'));
+          .catch(fail);
       }}
     >
       {value}
