@@ -32,12 +32,19 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/auth-context';
-import { PROFILE_ERRORS } from '@/lib/profile-errors';
+import {
+  isPhotoTooLarge,
+  PHOTO_MAX_BYTES,
+  PhotoTooLargeError,
+  photoUploadMessage,
+  PROFILE_ERRORS,
+} from '@/lib/profile-errors';
 import { GET_USER_BY_USERNAME, UPDATE_PROFILE } from '@/lib/queries';
 
 const BFF_URL = (process.env.NEXT_PUBLIC_GRAPHQL_URL || 'http://localhost:4001/graphql').replace('/graphql', '');
 
 async function uploadFile(file: File): Promise<string> {
+  if (file.size > PHOTO_MAX_BYTES) throw new PhotoTooLargeError();
   const formData = new FormData();
   formData.append('file', file);
 
@@ -48,7 +55,8 @@ async function uploadFile(file: File): Promise<string> {
 
   if (!response.ok) {
     const err = await response.json().catch(() => ({}));
-    throw new Error(err.error || `Upload failed (${response.status})`);
+    if (isPhotoTooLarge(response.status, err?.error)) throw new PhotoTooLargeError();
+    throw new Error(err?.error || `Upload failed (${response.status})`);
   }
 
   const data = await response.json();
@@ -115,7 +123,7 @@ export default function EditProfilePage() {
       setAvatarUrl(url);
     } catch (err) {
       console.error('Profile avatar error:', err);
-      setError(PROFILE_ERRORS.avatar);
+      setError(photoUploadMessage(err, 'avatar'));
     } finally {
       setUploadingAvatar(false);
     }
@@ -131,7 +139,7 @@ export default function EditProfilePage() {
       setCoverPhotoUrl(url);
     } catch (err) {
       console.error('Profile cover error:', err);
-      setError(PROFILE_ERRORS.cover);
+      setError(photoUploadMessage(err, 'cover'));
     } finally {
       setUploadingCover(false);
     }
@@ -478,9 +486,9 @@ export default function EditProfilePage() {
             <div className="space-y-3">
               {error && (
                 <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-3 flex items-center justify-between">
-                  <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
-                  <button onClick={() => setError('')}>
-                    <X className="h-4 w-4 text-red-400" />
+                  <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>
+                  <button type="button" aria-label="Fechar aviso" onClick={() => setError('')}>
+                    <X className="h-4 w-4 text-red-700 dark:text-red-300" aria-hidden />
                   </button>
                 </div>
               )}

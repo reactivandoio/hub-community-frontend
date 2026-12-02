@@ -10,3 +10,17 @@ describe('PROFILE_ERRORS', () => {
     }
   });
 });
+
+describe('foto grande demais', () => {
+  it('413 ou "File too large" contam; outros erros não', async () => {
+    const { isPhotoTooLarge } = await import('@/lib/profile-errors');
+    expect(isPhotoTooLarge(413)).toBe(true);
+    expect(isPhotoTooLarge(400, 'File too large')).toBe(true);
+    expect(isPhotoTooLarge(500, 'boom')).toBe(false);
+  });
+  it('a mensagem só muda para o erro de tamanho', async () => {
+    const { PhotoTooLargeError, photoUploadMessage, PHOTO_TOO_LARGE } = await import('@/lib/profile-errors');
+    expect(photoUploadMessage(new PhotoTooLargeError(), 'avatar')).toBe(PHOTO_TOO_LARGE);
+    expect(photoUploadMessage(new Error('x'), 'cover')).toBe(PROFILE_ERRORS.cover);
+  });
+});

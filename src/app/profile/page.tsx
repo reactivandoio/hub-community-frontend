@@ -210,7 +210,7 @@ export default function ProfilePage() {
                 <div className={`flex items-center justify-center h-10 w-10 rounded-xl flex-shrink-0 ${
                   user?.phone
                     ? 'bg-primary/10 text-primary-text'
-                    : 'bg-amber-500/10 text-amber-500'
+                    : 'bg-amber-500/10 text-amber-700 dark:text-amber-400'
                 }`}>
                   <Phone className="h-5 w-5" />
                 </div>
@@ -242,7 +242,7 @@ export default function ProfilePage() {
             <FadeIn direction="up" duration={0.4}>
               <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-5 sm:p-6">
                 <div className="flex items-start gap-3 mb-4">
-                  <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-amber-500/15 text-amber-500 flex-shrink-0 mt-0.5">
+                  <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400 flex-shrink-0 mt-0.5">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>

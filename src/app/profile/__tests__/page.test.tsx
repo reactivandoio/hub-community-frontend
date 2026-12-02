@@ -76,3 +76,13 @@ describe('/profile', () => {
     expect(screen.queryByText(/GraphQL/)).toBeNull();
   });
 });
+
+describe('/profile: ícones de aviso', () => {
+  it('âmbar com contraste ≥ 3:1 no claro (amber-700) e no escuro (amber-400)', () => {
+    const { container } = renderPage();
+    expect(container.innerHTML).not.toMatch(/text-amber-500\b/);
+    const icons = container.querySelectorAll('.text-amber-700');
+    expect(icons.length).toBeGreaterThanOrEqual(2);
+    icons.forEach((el) => expect(el).toHaveClass('dark:text-amber-400'));
+  });
+});
