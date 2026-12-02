@@ -25,6 +25,8 @@ import { adjustToBrazilTimezone } from '@/utils/event';
 import { CommunityGridSkeleton } from '../components/community-grid-skeleton';
 import { EventsSectionSkeleton } from '../components/events-section-skeleton';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 function EventSearchResults() {
   const { debouncedSearchTerm } = useFilters();
 

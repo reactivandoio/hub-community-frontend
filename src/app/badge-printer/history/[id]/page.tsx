@@ -44,6 +44,8 @@ import {
   TableRow,
 } from '@/components/ui/table';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 interface CSVRow {
   [key: string]: any;
   __printed?: boolean;
@@ -207,13 +209,13 @@ export default function HistoryDetailPage() {
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-              <CardTitle className="text-sm font-medium text-green-600">
+              <CardTitle className="text-sm font-medium text-green-700 dark:text-green-400">
                 Impressos
               </CardTitle>
-              <CheckCircle2 className="h-4 w-4 text-green-600" />
+              <CheckCircle2 className="h-4 w-4 text-green-700 dark:text-green-400" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-700">{printed}</div>
+              <div className="text-2xl font-bold text-green-700 dark:text-green-400">{printed}</div>
               <p className="text-xs text-muted-foreground">
                 {((printed / total) * 100).toFixed(1)}% do total
               </p>
@@ -379,7 +381,7 @@ export default function HistoryDetailPage() {
                     <TableRow key={index}>
                       <TableCell>
                         {row.__printed ? (
-                          <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                          <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-400">
                             Impresso
                           </span>
                         ) : (

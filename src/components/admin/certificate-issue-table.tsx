@@ -19,6 +19,8 @@ import { DEFAULT_CATEGORY, categoryKey, formatBirthDate, formatCpf, formatDate, 
 import { GET_CERTIFICATE_CANDIDATES, GET_CERTIFICATE_REQUEST_FORMS, ISSUE_CERTIFICATES } from '@/lib/queries';
 import type { CandidateSource, CertificateCandidate, CertificateCandidatesResponse, CertificateRequestFormsResponse, IssueCertificatesResponse, IssueEntryInput } from '@/lib/types';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 const SOURCE_LABEL: Record<CandidateSource, string> = { SIGNUP: 'Inscrito', ATTENDANCE: 'Presença', REQUEST: 'Solicitação' };
 type StatusFilter = 'all' | 'pending' | 'issued' | 'sent';
 const ZIP_BATCH = 500;
@@ -367,7 +369,7 @@ export function CertificateIssueTable({ eventId, eventSlug }: Props) {
                       <TableCell>{c.checked_in ? 'Sim' : '-'}</TableCell>
                       <TableCell className="whitespace-nowrap text-sm">
                         {!c.certificate ? <span className="text-muted-foreground">Não emitido</span>
-                          : c.certificate.sent_at ? <span className="text-green-600">Enviado {formatDate(c.certificate.sent_at)}</span>
+                          : c.certificate.sent_at ? <span className="text-green-700 dark:text-green-400">Enviado {formatDate(c.certificate.sent_at)}</span>
                           : <span>Emitido {c.certificate.issued_at ? formatDate(c.certificate.issued_at) : ''}</span>}
                       </TableCell>
                       <TableCell>

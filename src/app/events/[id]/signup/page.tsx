@@ -81,6 +81,8 @@ import { adjustToBrazilTimezone } from '@/utils/event';
 import { AdultDeclaration } from '@/components/adult-declaration';
 import { ADULT_DECLARATION_REQUIRED } from '@/lib/birth-date';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 interface Batch {
   id: string;
   batch_number: number;
@@ -637,7 +639,7 @@ export default function EventSignupPage() {
 
             <div className="bg-card border border-border rounded-2xl p-8 text-center space-y-6">
               <div className="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mx-auto">
-                <CheckCircle2 className="h-8 w-8 text-green-500" />
+                <CheckCircle2 className="h-8 w-8 text-green-700 dark:text-green-400" />
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-foreground mb-2">Você já está inscrito!</h1>
@@ -752,7 +754,7 @@ export default function EventSignupPage() {
                     </span>
                   )}
                   {event.is_online && (
-                    <span className="flex items-center gap-1 text-green-400">
+                    <span className="flex items-center gap-1 text-green-700 dark:text-green-400">
                       <Video className="h-4 w-4" />
                       Online
                     </span>
@@ -928,7 +930,7 @@ export default function EventSignupPage() {
                       {couponMessage && (
                         <p
                           className={`text-sm mt-2 ${
-                            couponDiscount || appliedCoupon ? 'text-green-600' : 'text-red-500'
+                            couponDiscount || appliedCoupon ? 'text-green-700 dark:text-green-400' : 'text-red-600 dark:text-red-400'
                           }`}
                         >
                           {couponMessage}
@@ -971,7 +973,7 @@ export default function EventSignupPage() {
                           </span>
                         </div>
                         {discountText && discountCents > 0 && (
-                          <div className="flex justify-between text-green-600">
+                          <div className="flex justify-between text-green-700 dark:text-green-400">
                             <span>{discountText}</span>
                             <span>-{formatCents(discountCents)}</span>
                           </div>
@@ -1059,7 +1061,7 @@ export default function EventSignupPage() {
                   </div>
                 )}
                 {discountText && discountCents > 0 && (
-                  <div className="flex justify-between py-2 border-b border-border/30 text-green-600">
+                  <div className="flex justify-between py-2 border-b border-border/30 text-green-700 dark:text-green-400">
                     <span>{discountText}</span>
                     <span>-{formatCents(discountCents)}</span>
                   </div>
@@ -1324,7 +1326,7 @@ export default function EventSignupPage() {
           {step === 'success' && (
             <div className="bg-card border border-border rounded-2xl p-8 text-center space-y-6">
               <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto">
-                <CheckCircle2 className="h-10 w-10 text-green-500" />
+                <CheckCircle2 className="h-10 w-10 text-green-700 dark:text-green-400" />
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-foreground mb-2">

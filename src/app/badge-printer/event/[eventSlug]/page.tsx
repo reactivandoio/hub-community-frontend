@@ -52,6 +52,8 @@ import type {
   ManualSignupResponse,
 } from '@/lib/types';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 // Reception settings survive reloads and are per event.
 const settingsKey = (slug: string) => `badge-printer-event-v1:${slug}`;
 
@@ -427,7 +429,7 @@ export default function EventBadgePrinterPage() {
                         <TableCell>
                           {s.checked_in ? (
                             <Badge variant="secondary" className="gap-1">
-                              <Check className="w-3 h-3 text-primary-text" /> Credenciado
+                              <Check className="w-3 h-3 text-green-700 dark:text-green-400" /> Credenciado
                             </Badge>
                           ) : (
                             <span className="text-xs text-muted-foreground">Pendente</span>
@@ -445,7 +447,7 @@ export default function EventBadgePrinterPage() {
                             {printingId === s.id ? (
                               <Loader2 className="w-4 h-4 animate-spin" />
                             ) : (
-                              <Printer className={`w-4 h-4 ${s.checked_in ? 'text-primary-text' : ''}`} />
+                              <Printer className={`w-4 h-4 ${s.checked_in ? 'text-green-700 dark:text-green-400' : ''}`} />
                             )}
                           </Button>
                         </TableCell>

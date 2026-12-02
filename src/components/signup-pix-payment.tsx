@@ -31,6 +31,8 @@ import {
 import { SIGNUP_PAYMENT_STATUS } from '@/lib/queries';
 import type { PaymentKind, SignupPayment, SignupPaymentStatus } from '@/lib/types';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 const POLL_MS = 4000;
 
 interface SignupPixPaymentProps {
@@ -190,7 +192,7 @@ export function SignupPixPayment({
           </p>
         ) : null}
         {discount && originalValue > Number(value) && (
-          <p className="text-sm text-green-600">
+          <p className="text-sm text-green-700 dark:text-green-400">
             {discount}: de {formatCents(originalValue)} por {formatCents(value)}
           </p>
         )}
@@ -268,7 +270,7 @@ export function SignupPixPayment({
           <div className="flex items-center gap-2 max-w-md mx-auto">
             <Input value={brCode} readOnly className="text-xs font-mono" aria-label="Pix copia e cola" />
             <Button variant="outline" size="sm" onClick={copy} aria-label="Copiar código Pix">
-              {copied ? <CheckCircle2 className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+              {copied ? <CheckCircle2 className="h-4 w-4 text-green-700 dark:text-green-400" /> : <Copy className="h-4 w-4" />}
             </Button>
           </div>
         </div>

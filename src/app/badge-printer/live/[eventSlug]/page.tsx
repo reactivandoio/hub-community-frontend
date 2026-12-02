@@ -52,6 +52,8 @@ import {
   EventSignupsResponse,
 } from '@/lib/types';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 // Station settings survive reloads and are per event.
 const settingsKey = (slug: string) => `badge-printer-live-v1:${slug}`;
 
@@ -340,7 +342,7 @@ export default function LiveBadgePrinterPage() {
                     variant={isConnected ? 'default' : 'destructive'}
                     className={`gap-1.5 text-xs ${
                       isConnected
-                        ? 'bg-primary/10 text-primary-text border-primary/20'
+                        ? 'bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/20'
                         : ''
                     }`}
                   >
@@ -415,7 +417,7 @@ export default function LiveBadgePrinterPage() {
                                 {signup.email || signup.phone_number || 'Sem contato'}
                               </p>
                               {signup.checked_in && (
-                                <p className="text-[10px] uppercase font-bold text-primary-text mt-1 inline-flex items-center gap-1">
+                                <p className="text-[10px] uppercase font-bold text-green-700 dark:text-green-400 mt-1 inline-flex items-center gap-1">
                                   <Check className="w-3 h-3" /> Credenciado
                                 </p>
                               )}
@@ -581,11 +583,11 @@ export default function LiveBadgePrinterPage() {
                       Check-ins
                     </div>
                   </div>
-                  <div className="bg-primary/10 p-4 rounded-xl border border-primary/20 text-center">
-                    <div className="text-3xl font-bold text-primary-text">
+                  <div className="bg-green-500/10 p-4 rounded-xl border border-green-500/20 text-center">
+                    <div className="text-3xl font-bold text-green-700 dark:text-green-400">
                       {printedCount}
                     </div>
-                    <div className="text-[10px] uppercase font-bold text-primary-text tracking-wider mt-1">
+                    <div className="text-[10px] uppercase font-bold text-green-700 dark:text-green-400 tracking-wider mt-1">
                       Impressos
                     </div>
                   </div>
@@ -614,13 +616,13 @@ export default function LiveBadgePrinterPage() {
                           key={pb.signup.id}
                           className={`flex items-center justify-between p-3 rounded-xl border transition-all ${
                             index === 0
-                              ? 'bg-primary/10 border-primary/20 animate-in fade-in slide-in-from-top-2'
+                              ? 'bg-green-500/10 border-green-500/20 animate-in fade-in slide-in-from-top-2'
                               : 'bg-card border-border/50'
                           }`}
                         >
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                              <Check className="w-4 h-4 text-primary-text" />
+                            <div className="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center">
+                              <Check className="w-4 h-4 text-green-700 dark:text-green-400" />
                             </div>
                             <div>
                               <p className="text-sm font-semibold">{pb.signup.name}</p>

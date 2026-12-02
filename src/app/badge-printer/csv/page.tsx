@@ -67,6 +67,8 @@ import {
 } from '@/components/ui/table';
 import { printBadge } from '@/lib/badge-print';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 const formSchema = z.object({
   link: z.string().url({
     message: 'Insira um link válido.',
@@ -652,10 +654,10 @@ export default function CSVBadgePrinterPage() {
                     </div>
                   </div>
                   <div className="bg-green-500/10 p-3 rounded-lg border border-green-500/20 text-center">
-                    <div className="text-2xl font-bold text-green-700">
+                    <div className="text-2xl font-bold text-green-700 dark:text-green-400">
                       {printedCount}
                     </div>
-                    <div className="text-[10px] uppercase font-bold text-green-600 tracking-wider">
+                    <div className="text-[10px] uppercase font-bold text-green-700 dark:text-green-400 tracking-wider">
                       Impressos
                     </div>
                   </div>
@@ -736,7 +738,7 @@ export default function CSVBadgePrinterPage() {
                                 <TableCell className="font-medium">
                                   <div className="flex items-center gap-2">
                                     {isPrinted && (
-                                      <Check className="w-3 h-3 text-green-600" />
+                                      <Check className="w-3 h-3 text-green-700 dark:text-green-400" />
                                     )}
                                     {name || (
                                       <span className="text-muted-foreground italic">
@@ -770,7 +772,7 @@ export default function CSVBadgePrinterPage() {
                                       }
                                     >
                                       <Printer
-                                        className={`${isPrinted ? 'text-green-600' : ''} w-4 h-4`}
+                                        className={`${isPrinted ? 'text-green-700 dark:text-green-400' : ''} w-4 h-4`}
                                       />
                                     </Button>
                                   </div>

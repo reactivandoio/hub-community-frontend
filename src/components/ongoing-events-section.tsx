@@ -14,6 +14,8 @@ import { GET_EVENTS } from '@/lib/queries';
 import { Event, EventsResponse } from '@/lib/types';
 import { adjustToBrazilTimezone, isEventOngoing } from '@/utils/event';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 export function OngoingEventsSection({
   onCountChange,
 }: {
@@ -62,12 +64,12 @@ export function OngoingEventsSection({
                   className="aspect-[4/3] w-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                   unoptimized
                 />
-                <Badge className="absolute top-3 left-3 bg-green-600 text-white text-xs">
+                <Badge className="absolute top-3 left-3 bg-green-700 text-white text-xs">
                   Ao Vivo
                 </Badge>
               </div>
               <CardContent className="p-4 flex flex-col flex-1">
-                <h3 className="font-bold text-foreground text-lg leading-snug mb-2 line-clamp-2 group-hover:text-green-600 transition-colors">
+                <h3 className="font-bold text-foreground text-lg leading-snug mb-2 line-clamp-2 group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">
                   {typeof event.title === 'string' ? event.title : 'Evento'}
                 </h3>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground mb-3">

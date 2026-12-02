@@ -80,6 +80,8 @@ import { formatCpf } from '@/lib/cpf';
 import { canApproveSignup, formatApprovalDate, manualApprovalNote } from '@/lib/manual-approval';
 import { cn } from '@/lib/utils';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 /* ─── Color Palette ──────────────────────────────────────────── */
 const COLORS = {
   primary: '#10B981',
@@ -216,7 +218,7 @@ function CustomTooltip({ active, payload, label }: any) {
 const REFRESH_MS = 30_000;
 
 const PAYMENT_TONE: Record<SignupPaymentTone, string> = {
-  paid: 'text-primary-text',
+  paid: 'text-green-700 dark:text-green-400',
   free: 'text-muted-foreground',
   pending: 'text-amber-600 dark:text-amber-400',
   lost: 'text-destructive',

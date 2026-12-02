@@ -97,7 +97,7 @@ export default function VencedoresPage() {
       {/* Background Orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/20 blur-[120px] rounded-full animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary blur-[120px] rounded-full animate-pulse delay-1000" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-brand-jade/20 blur-[120px] rounded-full animate-pulse delay-1000" />
       </div>
 
       {/* Floating Controls (No-Print) */}
@@ -156,10 +156,10 @@ export default function VencedoresPage() {
         {/* Decorative Internal Elements */}
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
            <Star className="absolute top-12 left-12 text-blue-500/20 w-8 h-8 opacity-50" />
-           <Star className="absolute bottom-12 right-12 text-foreground/20 w-12 h-12 opacity-50" />
+           <Star className="absolute bottom-12 right-12 text-white/20 w-12 h-12 opacity-50" />
            <Sparkles className="absolute top-24 right-24 text-blue-400/20 w-6 h-6 animate-bounce" />
            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 blur-[80px] rounded-full" />
-           <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary blur-[80px] rounded-full" />
+           <div className="absolute bottom-0 left-0 w-64 h-64 bg-brand-jade-vivo/10 blur-[80px] rounded-full" />
         </div>
 
         <div className="relative z-10 w-full flex flex-col items-center">
@@ -174,7 +174,7 @@ export default function VencedoresPage() {
               <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-white mb-8">
                 Grandes Ganhadores
               </h1>
-              <div className="h-1.5 w-40 bg-primary rounded-full shadow-[0_0_20px_rgba(59,130,246,0.3)]" />
+              <div className="h-1.5 w-40 bg-primary rounded-full shadow-[0_0_20px_rgba(0,194,124,0.3)]" />
             </header>
 
             {/* Next Winner Button */}

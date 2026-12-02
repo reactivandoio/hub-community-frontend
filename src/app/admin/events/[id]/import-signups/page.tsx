@@ -58,6 +58,8 @@ import { formatCents } from '@/lib/money';
 import { GET_EVENT_BY_SLUG_OR_ID, IMPORT_SIGNUPS, MANUAL_SIGNUP } from '@/lib/queries';
 import { EventResponse, ImportSignupsResponse, ManualSignupResponse } from '@/lib/types';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 // ── Types ──
 interface CSVRow {
   [key: string]: any;
@@ -591,13 +593,13 @@ export default function ImportSignupsPage() {
                           key={index}
                           className={`p-3 rounded-xl border text-sm ${
                             signup.success
-                              ? 'bg-primary/10 border-primary/20'
+                              ? 'bg-green-500/10 border-green-500/20'
                               : 'bg-destructive/5 border-destructive/20'
                           }`}
                         >
                           <div className="flex items-start gap-2">
                             {signup.success ? (
-                              <CheckCircle2 className="w-4 h-4 text-primary-text mt-0.5 shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-green-700 dark:text-green-400 mt-0.5 shrink-0" />
                             ) : (
                               <XCircle className="w-4 h-4 text-destructive mt-0.5 shrink-0" />
                             )}
@@ -798,7 +800,7 @@ export default function ImportSignupsPage() {
                         </SelectContent>
                       </Select>
                       {mapping.name && (
-                        <p className="text-xs text-primary-text flex items-center gap-1"><Check className="w-3 h-3" /> Auto-detectado</p>
+                        <p className="text-xs text-green-700 dark:text-green-400 flex items-center gap-1"><Check className="w-3 h-3" /> Auto-detectado</p>
                       )}
                     </div>
                     <div className="space-y-2">
@@ -939,14 +941,14 @@ export default function ImportSignupsPage() {
               <Card
                 className={
                   importResult.success
-                    ? 'border-primary/20 bg-primary/10'
+                    ? 'border-green-500/20 bg-green-500/10'
                     : 'border-destructive/30 bg-destructive/5'
                 }
               >
                 <CardContent className="flex flex-col items-center justify-center py-12">
                   {importResult.success ? (
-                    <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
-                      <CheckCircle2 className="w-8 h-8 text-primary-text" />
+                    <div className="w-16 h-16 rounded-2xl bg-green-500/10 flex items-center justify-center mb-6">
+                      <CheckCircle2 className="w-8 h-8 text-green-700 dark:text-green-400" />
                     </div>
                   ) : (
                     <div className="w-16 h-16 rounded-2xl bg-destructive/15 flex items-center justify-center mb-6">
@@ -960,9 +962,9 @@ export default function ImportSignupsPage() {
                     {importResult.message}
                   </p>
                   <div className="grid grid-cols-2 gap-4 mb-6 w-full max-w-sm">
-                    <div className="bg-primary/10 p-4 rounded-xl border border-primary/20 text-center">
-                      <div className="text-2xl font-bold text-primary-text">{importResult.imported_count}</div>
-                      <div className="text-[10px] uppercase font-bold text-primary-text tracking-wider mt-1">Importados</div>
+                    <div className="bg-green-500/10 p-4 rounded-xl border border-green-500/20 text-center">
+                      <div className="text-2xl font-bold text-green-700 dark:text-green-400">{importResult.imported_count}</div>
+                      <div className="text-[10px] uppercase font-bold text-green-700 dark:text-green-400 tracking-wider mt-1">Importados</div>
                     </div>
                     <div className="bg-amber-500/10 p-4 rounded-xl border border-amber-500/20 text-center">
                       <div className="text-2xl font-bold text-amber-700 dark:text-amber-400">{importResult.skipped_count}</div>

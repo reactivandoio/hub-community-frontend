@@ -15,10 +15,12 @@ import { ADMIN_USER_EMAILS } from '@/lib/queries';
 import type { AdminUserEmail, AdminUserEmailPage } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 const PAGE_SIZE = 20;
 
 const TONE: Record<EmailOutcomeTone, string> = {
-  good: 'bg-primary/10 text-primary-text',
+  good: 'bg-green-500/10 text-green-700 dark:text-green-400',
   neutral: 'bg-muted text-muted-foreground',
   warn: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
   bad: 'bg-destructive/15 text-destructive',

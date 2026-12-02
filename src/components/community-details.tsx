@@ -34,6 +34,8 @@ import {
   getPastEvents,
 } from '../utils/event';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 interface CommunityDetailsProps {
   slugOrId: string;
 }
@@ -337,12 +339,12 @@ function EventCardGrid({
 
   const hoverTitleClass =
     variant === 'ongoing'
-      ? 'group-hover:text-green-600'
+      ? 'group-hover:text-green-700 dark:group-hover:text-green-400'
       : 'group-hover:text-primary-text';
 
   const badgeEl =
     variant === 'ongoing' ? (
-      <Badge className="absolute top-3 left-3 bg-green-600 text-white text-xs">
+      <Badge className="absolute top-3 left-3 bg-green-700 text-white text-xs">
         Ao Vivo
       </Badge>
     ) : variant === 'past' ? (

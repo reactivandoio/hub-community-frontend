@@ -39,6 +39,8 @@ import { richTextToMarkdown } from '@/lib/rich-text';
 import { GET_AGENDA_BY_EVENT_ID, GET_EVENT_BY_SLUG_OR_ID, IS_USER_SIGNED_UP } from '@/lib/queries';
 import { adjustToBrazilTimezone } from '@/utils/event';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 interface EventDetailsProps {
   slugOrId: string;
 }
@@ -373,7 +375,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
                   <Wifi className="h-4 w-4 text-primary-text" />
                   <div>
                     <p className="text-xs text-muted-foreground">Local</p>
-                    <p className="text-sm font-medium text-green-400">
+                    <p className="text-sm font-medium text-green-700 dark:text-green-400">
                       Online
                     </p>
                   </div>
@@ -505,7 +507,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
             />
             <Button
               size="lg"
-              className="rounded-full w-full font-semibold bg-green-600 hover:bg-green-700 text-white"
+              className="rounded-full w-full font-semibold bg-green-700 hover:bg-green-800 text-white"
               onClick={() => router.push(`/events/${event?.slug || slugOrId}/signup`)}
             >
               <CheckCircle2 className="h-4 w-4 mr-2" />

@@ -23,6 +23,8 @@ import { couponLink } from '@/lib/coupon-link';
 import { EVENT_COUPONS } from '@/lib/queries';
 import type { Coupon, Product } from '@/lib/types';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 interface CouponsTabProps {
   eventId: string;
   /** Slug of the public event page, for the ready-made coupon link. */
@@ -110,7 +112,7 @@ export function CouponsTab({ eventId, eventSlug, products }: CouponsTabProps) {
           </div>
           <Button variant="outline" size="sm" onClick={() => copyLink(justCreated)}>
             {copied === justCreated ? (
-              <Check className="mr-2 h-4 w-4 text-green-600" />
+              <Check className="mr-2 h-4 w-4 text-green-700 dark:text-green-400" />
             ) : (
               <Copy className="mr-2 h-4 w-4" />
             )}
@@ -172,7 +174,7 @@ export function CouponsTab({ eventId, eventSlug, products }: CouponsTabProps) {
                       aria-label={`Copiar link do cupom ${coupon.code}`}
                     >
                       {copied === coupon.code ? (
-                        <Check className="mr-2 h-4 w-4 text-green-600" />
+                        <Check className="mr-2 h-4 w-4 text-green-700 dark:text-green-400" />
                       ) : (
                         <Copy className="mr-2 h-4 w-4" />
                       )}
