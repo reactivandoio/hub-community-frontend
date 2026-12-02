@@ -122,4 +122,11 @@ zip.file('hub-cores.css', readFileSync(path.join(root, 'src/app/globals.css'), '
 zip.file('LEIA-ME.txt', readFileSync(path.join(root, 'scripts/brand/LEIA-ME.txt'), 'utf8'));
 zip.file('OFL-Sora.txt', readFileSync(require.resolve('@fontsource/sora/LICENSE'), 'utf8'));
 out('public/brand/hub-community-marca.zip', await zip.generateAsync({ type: 'nodebuffer' }));
+const wm = wordmark('currentColor');
+out('src/components/brand/symbol-paths.ts', `// Gerado por scripts/brand/export.mjs — não edite à mão (REA-101).
+export const SYMBOL_ARCS = ${JSON.stringify(sym.arcs)} as const;
+export const SYMBOL_DOT = ${JSON.stringify(sym.dot)} as const;
+export const WORDMARK_PATH = ${JSON.stringify(wm.d)};
+export const WORDMARK_BOX = ${JSON.stringify({ x1: f2(wm.x1), y1: f2(wm.y1), width: f2(wm.width), height: f2(wm.height) })} as const;
+`);
 console.log('assets da marca gerados');
