@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation } from '@apollo/client';
-import { BookmarkMinus, BookmarkPlus, MapPin, Mic } from 'lucide-react';
+import { BookmarkMinus, BookmarkPlus, MapPin, Mic, User } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -154,18 +154,32 @@ export function TalkCard({
       {/* Speaker Avatar — hero element */}
       {primarySpeaker ? (
         <div className="relative shrink-0">
-          <Image
-            src={primarySpeaker.avatar || '/placeholder-user.jpg'}
-            alt={
-              typeof primarySpeaker.name === 'string'
-                ? primarySpeaker.name
-                : 'Speaker'
-            }
-            width={56}
-            height={56}
-            className="w-14 h-14 rounded-full object-cover ring-2 ring-border/40 group-hover:ring-primary/40 transition-all"
-            unoptimized
-          />
+          {primarySpeaker.avatar ? (
+            <Image
+              src={primarySpeaker.avatar}
+              alt={
+                typeof primarySpeaker.name === 'string'
+                  ? primarySpeaker.name
+                  : 'Speaker'
+              }
+              width={56}
+              height={56}
+              className="w-14 h-14 rounded-full object-cover ring-2 ring-border/40 group-hover:ring-primary/40 transition-all"
+              unoptimized
+            />
+          ) : (
+            <div
+              role="img"
+              aria-label={
+                typeof primarySpeaker.name === 'string'
+                  ? primarySpeaker.name
+                  : 'Speaker'
+              }
+              className="w-14 h-14 rounded-full bg-muted flex items-center justify-center ring-2 ring-border/40 group-hover:ring-primary/40 transition-all"
+            >
+              <User className="h-6 w-6 text-muted-foreground" />
+            </div>
+          )}
           {speakers.length > 1 && (
             <span className="absolute -bottom-1 -right-1 w-5 h-5 bg-primary text-primary-foreground text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-background">
               +{speakers.length - 1}
@@ -199,7 +213,7 @@ export function TalkCard({
               )}
               {talk.room_description &&
                 typeof talk.room_description === 'string' && (
-                  <span className="flex items-center gap-1 text-xs text-muted-foreground/70">
+                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
                     <MapPin className="h-3 w-3" />
                     {talk.room_description}
                   </span>

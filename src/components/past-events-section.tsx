@@ -54,7 +54,7 @@ export function PastEventsSection() {
       {pastEvents.map((event: Event) => (
         <StaggerItem key={event.id} className="h-full">
           <Link href={`/events/${event.slug || event.id}`} className="block group h-full">
-            <Card className="overflow-hidden hover:shadow-lg transition-all duration-300 border-border/60 hover:border-primary/30 h-full flex flex-col opacity-80 hover:opacity-100">
+            <Card className="overflow-hidden hover:shadow-lg transition-all duration-300 border-border/60 hover:border-primary/30 h-full flex flex-col">
               <div className="relative overflow-hidden">
                 <Image
                   src={
@@ -65,7 +65,7 @@ export function PastEventsSection() {
                   alt={typeof event.title === 'string' ? event.title : 'Event'}
                   width={400}
                   height={300}
-                  className="aspect-[4/3] w-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  className="aspect-[4/3] w-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.02] transition-transform duration-300"
                   unoptimized
                 />
                 <Badge className="absolute top-3 left-3 bg-zinc-600 text-white text-xs">

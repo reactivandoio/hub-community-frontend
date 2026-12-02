@@ -59,7 +59,7 @@ export function CommunityGrid({
             : 'Nenhuma comunidade disponível'}
         </p>
         {debouncedSearchTerm && (
-          <p className="text-muted-foreground/60 text-sm mt-1">
+          <p className="text-muted-foreground text-sm mt-1">
             Tente buscar com outros termos
           </p>
         )}
@@ -70,7 +70,7 @@ export function CommunityGrid({
   return (
     <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {communities?.map((community: Community) => {
-        const imageSrc = community.images?.[0] || '/placeholder.svg';
+        const imageSrc = community.images?.[0];
         const communityNextEvents = getNextFutureEvents(community.events || []);
 
         return (
@@ -79,19 +79,25 @@ export function CommunityGrid({
               <div className="relative flex flex-col h-full rounded-2xl border border-border/50 bg-card overflow-hidden hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300">
                 {/* Image with overlay gradient */}
                 <div className="relative h-44 overflow-hidden bg-muted">
-                  <Image
-                    src={imageSrc}
-                    alt={
-                      typeof community.title === 'string'
-                        ? community.title
-                        : 'Community'
-                    }
-                    width={400}
-                    height={176}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                    unoptimized
-                    suppressHydrationWarning
-                  />
+                  {imageSrc ? (
+                    <Image
+                      src={imageSrc}
+                      alt={
+                        typeof community.title === 'string'
+                          ? community.title
+                          : 'Community'
+                      }
+                      width={400}
+                      height={176}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                      unoptimized
+                      suppressHydrationWarning
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-muted">
+                      <Users className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
+                    </div>
+                  )}
                   {/* Subtle bottom gradient for image-to-content transition */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
 
@@ -151,7 +157,7 @@ export function CommunityGrid({
                         </span>
                       </div>
                     ) : (
-                      <span className="text-xs text-muted-foreground/50">
+                      <span className="text-xs text-muted-foreground">
                         Sem eventos próximos
                       </span>
                     )}

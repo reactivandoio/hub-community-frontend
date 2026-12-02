@@ -334,7 +334,7 @@ function EventCardGrid({
     variant === 'ongoing'
       ? 'border-green-500/50 hover:border-green-500'
       : variant === 'past'
-        ? 'border-border/60 hover:border-primary/30 opacity-80 hover:opacity-100'
+        ? 'border-border/60 hover:border-primary/30'
         : 'border-border/60 hover:border-primary/30';
 
   const hoverTitleClass =
@@ -374,7 +374,7 @@ function EventCardGrid({
                 alt={typeof event.title === 'string' ? event.title : 'Event'}
                 width={400}
                 height={300}
-                className="aspect-[4/3] w-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                className={`aspect-[4/3] w-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ${variant === 'past' ? 'opacity-80 group-hover:opacity-100' : ''}`}
                 unoptimized
               />
               {badgeEl}
