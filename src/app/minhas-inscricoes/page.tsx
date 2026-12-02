@@ -61,7 +61,8 @@ function MySignups() {
   const { isAuthenticated, isHydrated, isLoading } = useAuth();
   const { data, loading, error, refetch } = useQuery<{ mySignups: MySignup[] }>(MY_SIGNUPS_LIST, {
     skip: !isAuthenticated,
-    fetchPolicy: 'cache-and-network',
+    // Shallow `event`: never written to the normalized cache (Apollo lesson 2026-12-02).
+    fetchPolicy: 'no-cache',
   });
   const [tab, setTab] = useState<Tab>('upcoming');
   const groups = useMemo(() => groupMySignups(data?.mySignups ?? [], new Date()), [data]);

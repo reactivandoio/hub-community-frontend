@@ -5,7 +5,7 @@ import { SignupRow } from '@/components/my-signups/signup-row';
 import type { MySignup } from '@/lib/my-signups';
 
 const signup: MySignup = {
-  id: '1', code: 'ABC123', product_name: 'Ingresso', payment_status: 'CONFIRMED', holds_place: true, certificate_code: null,
+  id: '1', product_name: 'Ingresso', payment_status: 'CONFIRMED', holds_place: true, certificate_code: null,
   event: { id: 'e', slug: 'react-go', title: 'React Goiânia', start_date: '2099-01-10T12:00:00Z', end_date: '2099-01-10T15:00:00Z' },
 };
 
@@ -35,11 +35,35 @@ describe('SignupRow', () => {
     expect(screen.queryByRole('link', { name: 'Certificado' })).toBeNull();
   });
 
-  it('pagamento pendente: selo de destaque, sem QR, com link para a inscrição', () => {
-    render(<SignupRow signup={{ ...signup, payment_status: 'PEDING_PAYMENT', holds_place: false }} past={false} />);
+  it('pagamento pendente com payment_id: "Pagar agora" retoma o Pix pelo ?pagamento=', () => {
+    render(<SignupRow signup={{ ...signup, payment_status: 'PEDING_PAYMENT', holds_place: false, payment_id: 'pay 7' }} past={false} />);
     expect(screen.getByText('Pagamento pendente')).toHaveClass('bg-highlight', 'text-highlight-foreground');
     expect(screen.queryByRole('button', { name: 'Ver QR' })).toBeNull();
-    expect(screen.getByRole('link', { name: 'Ver inscrição' })).toHaveAttribute('href', '/events/react-go/signup');
+    expect(screen.getByRole('link', { name: 'Pagar agora' })).toHaveAttribute('href', '/events/react-go/signup?pagamento=pay%207');
+  });
+
+  it('pagamento pendente sem payment_id: "Ver evento", nunca o /signup puro (evita inscrição ou cobrança dupla)', () => {
+    const { container } = render(<SignupRow signup={{ ...signup, payment_status: 'PEDING_PAYMENT', holds_place: null }} past={false} />);
+    expect(screen.queryByRole('link', { name: 'Pagar agora' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Ver evento' })).toHaveAttribute('href', '/events/react-go');
+    expect(container.querySelector('a[href$="/signup"]')).toBeNull();
+  });
+
+  it('confirmada só com holds_place === true: sem isso, nada de QR', () => {
+    render(<SignupRow signup={{ ...signup, holds_place: null }} past={false} />);
+    expect(screen.queryByText('Confirmada')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Ver QR' })).toBeNull();
+  });
+
+  it.each(['EXPIRED', 'CANCELED', 'CANCELLED', 'REFUND', 'REFUNDED'])('%s: nunca mostra "Ver QR"', (st) => {
+    render(<SignupRow signup={{ ...signup, payment_status: st, holds_place: true }} past={false} />);
+    expect(screen.queryByRole('button', { name: 'Ver QR' })).toBeNull();
+    expect(screen.queryByText('Confirmada')).toBeNull();
+  });
+
+  it('sem datas: não quebra e não oferece agenda', () => {
+    render(<SignupRow signup={{ ...signup, event: { ...signup.event, start_date: null, end_date: null } }} past={false} />);
+    expect(screen.queryByRole('button', { name: /Adicionar ao Calendário/ })).toBeNull();
   });
 
   it('sem slug, os links usam o id do evento', () => {

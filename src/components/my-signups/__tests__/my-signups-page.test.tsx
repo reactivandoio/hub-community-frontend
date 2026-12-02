@@ -22,7 +22,7 @@ const ev = (id: string, start: string, end: string) => ({
   images: [], is_online: true, location: null,
 });
 const row = (id: string, start: string, end: string, extra: Record<string, unknown> = {}) => ({
-  __typename: 'Signup', id, code: `C${id}`, product_name: 'Ingresso', payment_status: 'CONFIRMED', holds_place: true,
+  __typename: 'Signup', id, payment_id: null, product_name: 'Ingresso', payment_status: 'CONFIRMED', holds_place: true,
   certificate_code: null, event: ev(id, start, end), ...extra,
 });
 

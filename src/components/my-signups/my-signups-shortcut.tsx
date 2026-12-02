@@ -16,7 +16,8 @@ export function MySignupsShortcut() {
 }
 
 function Shortcut() {
-  const { data } = useQuery<{ mySignups: MySignup[] }>(MY_SIGNUPS_LIST, { fetchPolicy: 'cache-and-network' });
+  // Shallow `event`: never written to the normalized cache (Apollo lesson 2026-12-02).
+  const { data } = useQuery<{ mySignups: MySignup[] }>(MY_SIGNUPS_LIST, { fetchPolicy: 'no-cache' });
   const count = useMemo(() => (data?.mySignups ? groupMySignups(data.mySignups, new Date()).upcoming.length : null), [data]);
 
   return (

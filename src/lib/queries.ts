@@ -642,17 +642,19 @@ export const MY_SIGNUPS = gql`
 `;
 
 // REA-101 Etapa 6: the "/minhas-inscricoes" list. Kept apart from MY_SIGNUPS (used by account
-// deletion). `code` and `certificate_code` are what the BFF card must deliver; every sub-object
-// selects `id` so Apollo normalizes it (docs/lessons/2026-12-02-apollo-relacao-rasa-sobrescreve-evento.md).
+// deletion). `certificate_code` and `payment_id` are what the BFF card must deliver, and `id` must be
+// the ticket id (BFF signupIdOf): the QR is built from it. Every sub-object selects `id`, and callers
+// run it with fetchPolicy 'no-cache': `event` comes shallow and must never overwrite Event:<id>
+// (docs/lessons/2026-12-02-apollo-relacao-rasa-sobrescreve-evento.md).
 export const MY_SIGNUPS_LIST = gql`
   query MySignupsList {
     mySignups {
       id
-      code
       product_name
       payment_status
       holds_place
       certificate_code
+      payment_id
       event {
         id
         slug

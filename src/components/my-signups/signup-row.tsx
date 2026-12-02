@@ -15,11 +15,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { isPendingPayment, type MySignup } from '@/lib/my-signups';
+import { signupStatus, type MySignup, type SignupStatus } from '@/lib/my-signups';
 import { paymentStatusLabel } from '@/lib/payment-status';
 import { cn } from '@/lib/utils';
-
-const INACTIVE = new Set(['EXPIRED', 'CANCELED', 'REFUND']);
 
 const fmt = new Intl.DateTimeFormat('pt-BR', {
   timeZone: 'America/Sao_Paulo',
@@ -31,25 +29,28 @@ const fmt = new Intl.DateTimeFormat('pt-BR', {
 const fmtTime = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
 
 /** "sáb, 10 jan 2099 · 09:00" in Brasília time. */
-function formatWhen(iso: string): string {
+function formatWhen(iso: string | null | undefined): string {
+  if (!iso) return 'Data a confirmar';
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
+  if (Number.isNaN(d.getTime())) return 'Data a confirmar';
   return `${fmt.format(d).replace(/\./g, '').replace(/ de /g, ' ')} · ${fmtTime.format(d)}`;
 }
 
-type Status = 'confirmed' | 'pending' | 'inactive';
-
-function statusOf(signup: MySignup): Status {
-  if (isPendingPayment(signup)) return 'pending';
-  if (signup.holds_place === false && INACTIVE.has(String(signup.payment_status))) return 'inactive';
-  return 'confirmed';
-}
-
-const BADGE: Record<Status, string> = {
+const BADGE: Record<SignupStatus, string> = {
   confirmed: 'bg-secondary text-secondary-foreground',
   pending: 'bg-highlight text-highlight-foreground',
   inactive: 'bg-muted text-foreground',
+  unconfirmed: 'bg-muted text-foreground',
 };
+
+const INACTIVE_LABELS: Record<string, string> = { CANCELLED: 'Cancelado', REFUNDED: 'Reembolsado' };
+
+function badgeLabel(status: SignupStatus, paymentStatus: MySignup['payment_status']): string {
+  if (status === 'confirmed') return 'Confirmada';
+  if (status === 'pending') return 'Pagamento pendente';
+  if (status === 'inactive') return INACTIVE_LABELS[String(paymentStatus)] ?? paymentStatusLabel(paymentStatus);
+  return 'Aguardando confirmação';
+}
 
 const ACTION = 'rounded-full';
 
@@ -58,10 +59,9 @@ export function SignupRow({ signup, past }: { signup: MySignup; past: boolean })
   const { event } = signup;
   const slug = event.slug || event.id;
   const eventHref = `/events/${slug}`;
-  const status = statusOf(signup);
+  const status = signupStatus(signup);
   const cover = event.images?.[0];
-  const label =
-    status === 'pending' ? 'Pagamento pendente' : status === 'inactive' ? paymentStatusLabel(signup.payment_status) : 'Confirmada';
+  const label = badgeLabel(status, signup.payment_status);
   const place = event.is_online ? 'Online' : event.location?.city || undefined;
 
   return (
@@ -88,7 +88,11 @@ export function SignupRow({ signup, past }: { signup: MySignup; past: boolean })
           </span>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          <time dateTime={event.start_date}>{formatWhen(event.start_date)}</time>
+          {event.start_date ? (
+            <time dateTime={event.start_date}>{formatWhen(event.start_date)}</time>
+          ) : (
+            formatWhen(null)
+          )}
           {place && <> · {place}</>}
         </p>
         {signup.product_name && (
@@ -116,15 +120,17 @@ export function SignupRow({ signup, past }: { signup: MySignup; past: boolean })
                   <SignupTicketQr eventSlug={slug} signupId={signup.id} />
                 </DialogContent>
               </Dialog>
-              <AddToCalendarButton
-                title={event.title}
-                startDate={event.start_date}
-                endDate={event.end_date}
-                location={place}
-                isOnline={event.is_online ?? undefined}
-                size="sm"
-                className={ACTION}
-              />
+              {event.start_date && (
+                <AddToCalendarButton
+                  title={event.title}
+                  startDate={event.start_date}
+                  endDate={event.end_date ?? undefined}
+                  location={place}
+                  isOnline={event.is_online ?? undefined}
+                  size="sm"
+                  className={ACTION}
+                />
+              )}
               <Button asChild size="sm" variant="outline" className={ACTION}>
                 <Link href={`/events/${slug}/arte`}>
                   <ImageIcon className="mr-1.5 h-4 w-4" aria-hidden />
@@ -133,9 +139,17 @@ export function SignupRow({ signup, past }: { signup: MySignup; past: boolean })
               </Button>
             </>
           )}
+          {/*
+            Pending: resume the charge through ?pagamento= (the signup page's way back to the Pix).
+            Without the payment id, only the event page: a bare /signup could create a second signup or charge.
+          */}
           {!past && status === 'pending' && (
             <Button asChild size="sm" className={ACTION}>
-              <Link href={`/events/${slug}/signup`}>Ver inscrição</Link>
+              {signup.payment_id ? (
+                <Link href={`/events/${slug}/signup?pagamento=${encodeURIComponent(signup.payment_id)}`}>Pagar agora</Link>
+              ) : (
+                <Link href={eventHref}>Ver evento</Link>
+              )}
             </Button>
           )}
           {past && signup.certificate_code && (

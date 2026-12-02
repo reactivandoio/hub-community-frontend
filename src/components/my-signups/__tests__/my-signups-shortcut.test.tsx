@@ -13,7 +13,7 @@ import { MySignupsShortcut } from '@/components/my-signups/my-signups-shortcut';
 import { MY_SIGNUPS_LIST } from '@/lib/queries';
 
 const row = (id: string, start: string, end: string) => ({
-  __typename: 'Signup', id, code: null, product_name: null, payment_status: 'CONFIRMED', holds_place: true, certificate_code: null,
+  __typename: 'Signup', id, payment_id: null, product_name: null, payment_status: 'CONFIRMED', holds_place: true, certificate_code: null,
   event: { __typename: 'Event', id: `e${id}`, slug: null, title: id, start_date: start, end_date: end, images: [], is_online: true, location: null },
 });
 const mocks: MockedResponse[] = [
