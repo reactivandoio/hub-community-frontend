@@ -666,7 +666,8 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
       {/* Uses the first community on purpose: the event's main organizer comes first. */}
       {event.communities?.[0] && (
         <MoreFromCommunity
-          communitySlug={event.communities[0].slug || String(event.communities[0].id)}
+          communityId={String(event.communities[0].id)}
+          communityTitle={typeof event.communities[0].title === 'string' ? event.communities[0].title : 'Comunidade'}
           excludeId={String(event.id)}
         />
       )}

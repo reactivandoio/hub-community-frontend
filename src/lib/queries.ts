@@ -70,30 +70,6 @@ export const GET_COMMUNITY_BY_ID = gql`
   }
 `;
 
-// REA-101: "Mais eventos de <comunidade>" on the event page. The BFF's EventFilter
-// has no filter on the `communities` relation, so we read the community's own events.
-export const GET_COMMUNITY_MORE_EVENTS = gql`
-  query GetCommunityMoreEvents($slugOrId: String!) {
-    communityBySlugOrId(slugOrId: $slugOrId) {
-      id
-      title
-      events {
-        id
-        slug
-        title
-        start_date
-        end_date
-        images
-        unlisted
-        location {
-          title
-          city
-        }
-      }
-    }
-  }
-`;
-
 export const GET_COMMUNITY_BY_SLUG_OR_ID = gql`
   query GetCommunityBySlugOrId($slugOrId: String!) {
     communityBySlugOrId(slugOrId: $slugOrId) {
