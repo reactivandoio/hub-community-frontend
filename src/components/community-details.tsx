@@ -22,8 +22,10 @@ import { Button } from '@/components/ui/button';
 import { ExpandableRichText } from '@/components/ui/expandable-rich-text';
 import { useAuth } from '@/contexts/auth-context';
 import { useLoginPrompt } from '@/contexts/login-prompt-context';
-import { GET_COMMUNITY_BY_SLUG_OR_ID, GET_EVENTS, PUBLIC_EVENTS_PAGE } from '@/lib/queries';
-import { CommunityResponse, Event, EventsResponse } from '@/lib/types';
+import { usePublicEvents } from '@/hooks/use-public-events';
+import { communityEvents } from '@/lib/event-communities';
+import { GET_COMMUNITY_BY_SLUG_OR_ID } from '@/lib/queries';
+import { CommunityResponse, Event } from '@/lib/types';
 
 import {
   getNextFutureEvents,
@@ -48,12 +50,11 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
     }
   );
 
-  // Supplementary query to get full event data with images
-  const { data: eventsData } = useQuery<EventsResponse>(GET_EVENTS, {
-    variables: { pagination: PUBLIC_EVENTS_PAGE },
-  });
+  // The events come from the public list (same cache entry as the home), filtered by community:
+  // `community.events` is shallow in the BFF and only carries ids.
+  const { events: publicEvents, loading: eventsLoading } = usePublicEvents();
 
-  if (loading) {
+  if (loading || (eventsLoading && !publicEvents)) {
     return <CommunityDetailsSkeleton />;
   }
 
@@ -98,12 +99,7 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
     );
   }
 
-  // Enrich community events with full data (images, location, talks) from the events query
-  const allEvents = eventsData?.events?.data || [];
-  const communityEventIds = new Set((community.events || []).map(e => e.id));
-  const enrichedEvents = allEvents.filter(e => communityEventIds.has(e.id));
-  // Fall back to community events if enriched data isn't available yet
-  const eventsToUse = enrichedEvents.length > 0 ? enrichedEvents : (community.events || []);
+  const eventsToUse = communityEvents(publicEvents, community);
 
   const pastEvents = getPastEvents(eventsToUse);
   const nextFutureEvents = getNextFutureEvents(eventsToUse);

@@ -65,6 +65,23 @@ describe('DiscoveryBar', () => {
     fireEvent.click(option);
     expect(onChange).toHaveBeenCalledWith({ formato: 'online', cidade: '' });
   });
+  it.each([
+    ['Todas as cidades', { cidade: '', formato: 'todos' }],
+    ['Goiânia', { cidade: 'Goiânia', formato: 'todos' }],
+  ] as const)('depois de "Online", escolher "%s" sai do formato online', async (name, patch) => {
+    const onChange = vi.fn();
+    render(<DiscoveryBar cities={['Goiânia']} value={{ ...DEFAULT_FILTERS, formato: 'online' }} onChange={onChange} />);
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' });
+    fireEvent.click(await screen.findByRole('option', { name }));
+    expect(onChange).toHaveBeenCalledWith(patch);
+  });
+  it('escolher uma cidade com formato presencial mantém o formato', async () => {
+    const onChange = vi.fn();
+    render(<DiscoveryBar cities={['Goiânia']} value={{ ...DEFAULT_FILTERS, formato: 'presencial' }} onChange={onChange} />);
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' });
+    fireEvent.click(await screen.findByRole('option', { name: 'Goiânia' }));
+    expect(onChange).toHaveBeenCalledWith({ cidade: 'Goiânia' });
+  });
   it.each([['hoje', 'Hoje'], ['mes', 'Este mês']] as const)('quando=%s da URL aparece como atalho marcado e limpa ao clicar', (quando, label) => {
     const onChange = vi.fn();
     render(<DiscoveryBar cities={[]} value={{ ...DEFAULT_FILTERS, quando }} onChange={onChange} />);

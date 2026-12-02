@@ -81,7 +81,11 @@ export function DiscoveryBar({ cities, value, onChange }: DiscoveryBarProps) {
           value={value.cidade || (value.formato === 'online' ? ONLINE : ALL_CITIES)}
           onValueChange={(v) => {
             if (v === ONLINE) onChange({ formato: 'online', cidade: '' });
-            else onChange({ cidade: v === ALL_CITIES ? '' : v });
+            else {
+              // Leaving "Online" for a city (or all of them) also leaves the online format.
+              const cidade = v === ALL_CITIES ? '' : v;
+              onChange(value.formato === 'online' ? { cidade, formato: 'todos' } : { cidade });
+            }
           }}
         >
           {/* aria-label would replace the content: labelledby keeps "Cidade" plus the chosen value. */}

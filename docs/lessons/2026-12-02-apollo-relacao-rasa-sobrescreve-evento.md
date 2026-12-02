@@ -37,3 +37,5 @@ precisa incluir `id` neles. Sem `id`, o Apollo não normaliza, grava objetos inl
 apaga as referências que outra query escreveu ("Can't find field 'id' on Product"). `GET_EVENTS` e
 `GET_EVENT_BY_SLUG_OR_ID` têm de cobrir os mesmos campos nesses sub-objetos; o teste
 `src/lib/__tests__/events-cache.test.ts` confere nas duas ordens de escrita.
+
+**Segunda ocorrência (2026-12-02):** `GET_COMMUNITY_BY_SLUG_OR_ID` pedia `events { images location talks }`, que o BFF devolve raso e apagava o `Event:<id>` da home; a query passou a pedir só `events { id }` e a página da comunidade lê os eventos de `GET_EVENTS` (`communityEvents`), conferido em `src/lib/__tests__/community-cache.test.ts`.

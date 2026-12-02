@@ -94,21 +94,11 @@ export const GET_COMMUNITY_BY_SLUG_OR_ID = gql`
           avatar
         }
       }
+      # Only the id: the BFF fills this relation shallowly (images: [], location: null, talks: null) and
+      # any of those fields would overwrite the full Event:<id> in the cache. The page reads the events
+      # from GET_EVENTS (docs/lessons/2026-12-02-apollo-relacao-rasa-sobrescreve-evento.md).
       events {
         id
-        documentId
-        slug
-        title
-        start_date
-        end_date
-        images
-        location {
-          title
-          city
-        }
-        talks {
-          id
-        }
       }
       tags {
         id

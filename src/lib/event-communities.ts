@@ -38,3 +38,18 @@ export const addableEventCommunities = <T extends { id: string }>(
 /** Ids of the event's communities, in order, without repeats. */
 export const eventCommunityIds = (communities: { id?: string | null }[] | null | undefined) =>
   [...new Set((communities || []).map(c => c?.id).filter((id): id is string => Boolean(id)))];
+
+/**
+ * A community's events, taken from the public event list (GET_EVENTS), never from the shallow
+ * `community.events` relation. An event belongs when it names the community, or when the community
+ * lists its id.
+ */
+export const communityEvents = <T extends { id: string; communities?: { id?: string | null }[] | null }>(
+  events: T[] | null | undefined,
+  community: { id: string; events?: { id: string }[] | null },
+): T[] => {
+  const listed = new Set((community.events || []).map(e => e.id));
+  return (events || []).filter(
+    e => listed.has(e.id) || (e.communities || []).some(c => c?.id === community.id),
+  );
+};
