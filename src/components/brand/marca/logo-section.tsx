@@ -9,16 +9,21 @@ const PIECES = [
   { id: 'hub-icone-app', label: 'Ícone do app', variant: 'symbol' },
 ] as const;
 
+const nameOf = (asset: BrandAsset, ext: 'SVG' | 'PNG') => {
+  const v = asset.variant === 'claro' ? 'clara' : asset.variant === 'escuro' ? 'escura' : asset.variant;
+  return `Baixar ${asset.label}, versão ${v}, em ${ext}`;
+};
+
 function Downloads({ asset }: { asset: BrandAsset }) {
   const png = asset.png[asset.png.length - 1];
   return (
     <div className="flex gap-2">
       {asset.svg && (
-        <a href={asset.svg} download className="rounded-full border border-border px-3 py-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <a href={asset.svg} download aria-label={nameOf(asset, 'SVG')} className="rounded-full border border-border px-3 py-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           SVG
         </a>
       )}
-      <a href={png} download className="rounded-full border border-border px-3 py-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <a href={png} download aria-label={nameOf(asset, 'PNG')} className="rounded-full border border-border px-3 py-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         PNG
       </a>
     </div>
@@ -33,9 +38,9 @@ export function LogoSection() {
         {PIECES.map((piece) => {
           const find = (v: 'claro' | 'escuro') => BRAND_ASSETS.find((a) => a.id === piece.id && a.variant === v)!;
           return (
-            <article key={piece.id} data-testid={`logo-${piece.id}`} className="overflow-hidden rounded-2xl border border-border">
+            <article key={piece.id} data-testid={`logo-${piece.id}`} className="flex flex-col overflow-hidden rounded-2xl border border-border">
               <h3 className="px-4 pt-4 font-semibold">{piece.label}</h3>
-              <div className="mt-3 grid grid-cols-2">
+              <div className="mt-3 grid flex-1 grid-cols-2">
                 {/* Não coloque componente com classes dark: dentro de uma metade: com darkMode: 'class',
                     `dark:` casa com qualquer descendente de html.dark, inclusive dentro de .light (REA-101). */}
                 {(['claro', 'escuro'] as const).map((v) => (
@@ -46,9 +51,9 @@ export function LogoSection() {
                   >
                     {piece.id === 'hub-icone-app' ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={find(v).svg!} alt={`Ícone do app, versão ${v}`} className="h-20 w-20" />
+                      <img src={find(v).svg!} alt={`Ícone do app, versão ${v === 'claro' ? 'clara' : 'escura'}`} className="h-20 w-20" />
                     ) : (
-                      <HubLogo variant={piece.variant} tone={v === 'claro' ? 'light' : 'dark'} className="h-12" />
+                      <HubLogo variant={piece.variant} tone={v === 'claro' ? 'light' : 'dark'} className="h-12 w-auto max-w-full" />
                     )}
                     <span className="text-sm text-muted-foreground">Para fundo {v}</span>
                     <Downloads asset={find(v)} />
@@ -64,10 +69,10 @@ export function LogoSection() {
         {BRAND_ASSETS.filter((a) => a.variant.startsWith('mono')).map((a) => (
           <span key={a.svg} className="mr-3 inline-block">
             {a.label} {a.variant.replace('mono-', '')}:{' '}
-            <a href={a.svg!} download className="text-primary-text underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
+            <a href={a.svg!} download aria-label={nameOf(a, 'SVG')} className="text-primary-text underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
               SVG
             </a>{' '}
-            <a href={a.png[a.png.length - 1]} download className="text-primary-text underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
+            <a href={a.png[a.png.length - 1]} download aria-label={nameOf(a, 'PNG')} className="text-primary-text underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
               PNG
             </a>
           </span>

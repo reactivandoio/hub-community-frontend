@@ -1,7 +1,9 @@
 import { CopyValue } from '@/components/brand/marca/copy-value';
-import { BRAND_COLORS, CONTRAST_PAIRS, THEME_TOKENS, TOKEN_NAMES, hslToHex, tokenContrast } from '@/lib/brand';
+import { BRAND_COLORS, CONTRAST_PAIRS, THEME_TOKENS, TOKEN_NAMES, hexToRgb, hslToHex, tokenContrast } from '@/lib/brand';
 
-const grade = (r: number) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA grande' : 'reprova');
+// Texto: 4,5 é AA e 7 é AAA. Não texto (anel de foco, ícones): o critério é 3:1 (WCAG 1.4.11).
+const grade = (r: number, min: number) =>
+  min === 3 ? (r >= 3 ? 'AA (não texto)' : 'reprova') : r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'reprova';
 
 export function ColorsSection() {
   return (
@@ -11,10 +13,11 @@ export function ColorsSection() {
         {BRAND_COLORS.map((c) => (
           <li key={c.key} className="overflow-hidden rounded-2xl border border-border">
             {/* amostra de cor: valor dinâmico (REA-101) */}
-            <div className="h-24" style={{ background: c.hex }} />
+            <div className="h-24 border-b border-border" style={{ background: c.hex }} />
             <div className="space-y-1 p-4">
               <p className="font-semibold">{c.name}</p>
               <CopyValue value={c.hex} />
+              <CopyValue value={`rgb(${hexToRgb(c.hex).join(', ')})`} />
               <CopyValue value={`hsl(${c.hsl})`} />
               <p className="text-sm text-muted-foreground">{c.use}</p>
             </div>
@@ -71,7 +74,7 @@ export function ColorsSection() {
                   const r = tokenContrast(theme, p.fg, p.bg);
                   return (
                     <td key={theme} className="py-2 tabular-nums">
-                      {r.toFixed(1).replace('.', ',')}:1 · {grade(r)}
+                      {r.toFixed(1).replace('.', ',')}:1 · {grade(r, p.min)}
                     </td>
                   );
                 })}

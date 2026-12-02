@@ -64,11 +64,11 @@ describe('isolamento de tema nas metades', () => {
 
   it('dentro das metades não há variantes dark: (casariam com html.dark mesmo no bloco .light)', () => {
     render(<MarcaPage />);
-    const halves = document.querySelectorAll('#aplicacoes .light, #aplicacoes .dark, #logo .light, #logo .dark');
+    const halves = document.querySelectorAll('main .light, main .dark');
     expect(halves.length).toBeGreaterThanOrEqual(10);
     halves.forEach((h) => {
       [h, ...h.querySelectorAll('*')].forEach((el) => {
-        expect(el.getAttribute('class') ?? '').not.toMatch(/(^|\s)dark:/);
+        expect(el.getAttribute('class') ?? '').not.toMatch(/(^|[\s:])dark:/);
       });
     });
   });

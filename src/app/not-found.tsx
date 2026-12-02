@@ -56,7 +56,7 @@ export default function NotFound() {
             </div>
           </div>
 
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Código do erro: <span className="font-mono">404</span>
           </p>
         </div>
