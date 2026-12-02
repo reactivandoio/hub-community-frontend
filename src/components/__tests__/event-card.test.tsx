@@ -60,6 +60,36 @@ describe('EventCard', () => {
   });
 });
 
+describe('EventCard capa (REA-112)', () => {
+  it('mostra a capa inteira, no aspecto 1200×630, com fundo desfocado da própria imagem', () => {
+    const { container } = render(<EventCard event={{ ...base, images: ['/capa.jpg'] } as unknown as Event} />);
+    const cover = container.querySelector('[data-event-cover]');
+    expect(cover).toHaveClass('aspect-[1200/630]');
+    const [backdrop, art] = Array.from(cover!.querySelectorAll('img'));
+    expect(art).toHaveClass('object-contain');
+    expect(art.className).not.toMatch(/object-cover/);
+    expect(backdrop).toHaveClass('object-cover', 'blur-2xl');
+    expect(backdrop.closest('[aria-hidden]')).not.toBeNull();
+    expect(backdrop.getAttribute('src')).toBe(art.getAttribute('src'));
+  });
+
+  it('sem capa, o placeholder preenche a caixa, sem fundo desfocado', () => {
+    const { container } = render(<EventCard event={base} />);
+    const imgs = container.querySelectorAll('[data-event-cover] img');
+    expect(imgs).toHaveLength(1);
+    expect(imgs[0]).toHaveClass('object-cover');
+  });
+
+  it('o selo de data e o de estado ficam fora da arte', () => {
+    const { container } = render(<EventCard event={base} status="past" />);
+    const cover = container.querySelector('[data-event-cover]')!;
+    expect(cover).not.toHaveTextContent('13');
+    expect(cover).not.toHaveTextContent('Finalizado');
+    expect(screen.getByText('13')).toBeInTheDocument();
+    expect(screen.getByText('Finalizado')).toBeInTheDocument();
+  });
+});
+
 describe('EventCard preview', () => {
   it('não é link nem entra na ordem de tab, mas mostra o mesmo conteúdo', () => {
     const { container } = render(<EventCard event={base} preview />);
