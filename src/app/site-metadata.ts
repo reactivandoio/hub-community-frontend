@@ -8,6 +8,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://hubcommunity.io'),
   title: 'Hub Community',
   description: 'A casa open source da sua comunidade',
   keywords: 'tecnologia, comunidades, eventos, programação, desenvolvimento',

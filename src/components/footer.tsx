@@ -69,7 +69,7 @@ export function Footer() {
                   <li>
                     <a href="mailto:contato@8020digital.com.br" className="hover:text-white transition-colors">
                       Fale com a gente
-                      <span className="block text-zinc-500">contato@8020digital.com.br</span>
+                      <span className="block text-zinc-400">contato@8020digital.com.br</span>
                     </a>
                   </li>
                   <li>
@@ -99,7 +99,7 @@ export function Footer() {
 
           {/* Copyright */}
           <div className="border-t border-zinc-800 px-8 py-5">
-            <p className="text-center text-zinc-500 text-sm">
+            <p className="text-center text-zinc-400 text-sm">
               &copy; {new Date().getFullYear()} Hub Community. Todos os direitos reservados.
             </p>
           </div>

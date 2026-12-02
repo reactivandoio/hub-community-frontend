@@ -52,12 +52,12 @@ function vertical(t) {
   return svg(f2(w), f2(84 + 21 + wm.height), `<g transform="translate(${f2(sx)} 0)">${symbolG(t)}</g><path fill="${t.text}" transform="translate(${f2((w - wm.width) / 2 - wm.x1)} ${f2(84 + 21 - wm.y1)})" d="${wm.d}"/>`);
 }
 
-function appIcon(variant, { maskable = false } = {}) {
+function appIcon(variant, { maskable = false, fullBleed = false } = {}) {
   const bg = variant === 'escuro' ? C['noite'] : C['jade'];
   const t = variant === 'escuro' ? TONES.escuro : { arcs: '#FFFFFF', dot: C['sol'] };
   const scale = maskable ? 0.6 : 0.72; // maskable: símbolo ≤ 60% do lado (zona segura)
   const off = (84 - 84 * scale) / 2;
-  const radius = maskable ? 0 : 84 * 0.225;
+  const radius = maskable || fullBleed ? 0 : 84 * 0.225;
   return svg(84, 84, `<rect width="84" height="84" rx="${f2(radius)}" fill="${bg}"/><g transform="translate(${f2(off)} ${f2(off)}) scale(${scale})">${symbolG(t)}</g>`);
 }
 
@@ -86,9 +86,12 @@ const out = (rel, data) => {
 };
 
 const zip = new JSZip();
+// Data e opções fixas: o .zip precisa sair idêntico a cada execução (sem diff espúrio no git).
+const ZIP_DATE = new Date('2026-01-01T00:00:00Z');
+const zipFile = (name, data) => zip.file(name, data, { date: ZIP_DATE, createFolders: false, unixPermissions: 0o644, dir: false });
 const put = (rel, data) => {
   out(rel, data);
-  if (rel.startsWith('public/brand/')) zip.file(rel.replace('public/brand/', ''), data);
+  if (rel.startsWith('public/brand/')) zipFile(rel.replace('public/brand/', ''), data);
 };
 const dir = (v) => (v.startsWith('mono') ? 'mono' : v);
 
@@ -111,17 +114,17 @@ for (const v of ['claro', 'escuro']) {
 }
 
 out('src/app/icon.svg', favicon);
-out('src/app/apple-icon.png', png(appIcon('claro'), 180));
+out('src/app/apple-icon.png', png(appIcon('claro', { fullBleed: true }), 180));
 for (const w of [192, 512]) {
   out(`public/icons/icon-${w}.png`, png(appIcon('claro'), w));
   out(`public/icons/icon-maskable-${w}.png`, png(appIcon('claro', { maskable: true }), w));
 }
 
-zip.file('hub-cores.json', JSON.stringify(C, null, 2));
-zip.file('hub-cores.css', readFileSync(path.join(root, 'src/app/globals.css'), 'utf8').match(/:root \{[\s\S]*?\n {2}\}|\.dark \{[\s\S]*?\n {2}\}/g).join('\n\n'));
-zip.file('LEIA-ME.txt', readFileSync(path.join(root, 'scripts/brand/LEIA-ME.txt'), 'utf8'));
-zip.file('OFL-Sora.txt', readFileSync(require.resolve('@fontsource/sora/LICENSE'), 'utf8'));
-out('public/brand/hub-community-marca.zip', await zip.generateAsync({ type: 'nodebuffer' }));
+zipFile('hub-cores.json', JSON.stringify(C, null, 2));
+zipFile('hub-cores.css', readFileSync(path.join(root, 'src/app/globals.css'), 'utf8').match(/:root \{[\s\S]*?\n {2}\}|\.dark \{[\s\S]*?\n {2}\}/g).join('\n\n'));
+zipFile('LEIA-ME.txt', readFileSync(path.join(root, 'scripts/brand/LEIA-ME.txt'), 'utf8'));
+zipFile('OFL-Sora.txt', readFileSync(require.resolve('@fontsource/sora/LICENSE'), 'utf8'));
+out('public/brand/hub-community-marca.zip', await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', compressionOptions: { level: 9 }, platform: 'UNIX' }));
 const wm = wordmark('currentColor');
 out('src/components/brand/symbol-paths.ts', `// Gerado por scripts/brand/export.mjs — não edite à mão (REA-101).
 export const SYMBOL_ARCS = ${JSON.stringify(sym.arcs)} as const;

@@ -1,6 +1,7 @@
 // src/lib/__tests__/brand-assets.test.ts
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 
 import { BRAND_ASSETS, BRAND_COLORS, BRAND_KIT_PATH } from '@/lib/brand';
@@ -54,4 +55,47 @@ describe('assets da marca', () => {
     const og = '/brand/escuro/hub-og-padrao-escuro-1200x630.png';
     expect(existsSync(pub(og))).toBe(true);
   });
+
+  it('apple-icon é full-bleed: nenhum pixel transparente (iOS preenche alfa com preto)', () => {
+    const buf = readFileSync(path.resolve(__dirname, '../../app/apple-icon.png'));
+    const { width, height, alpha } = decodeAlpha(buf);
+    expect([width, height]).toEqual([180, 180]);
+    expect(alpha.length).toBe(180 * 180);
+    expect(alpha.every((a) => a === 255)).toBe(true);
+  });
 });
+
+/** Decodifica um PNG 8 bits RGB/RGBA (não entrelaçado) e devolve o alfa de cada pixel (255 se RGB). */
+function decodeAlpha(buf: Buffer) {
+  const width = buf.readUInt32BE(16);
+  const height = buf.readUInt32BE(20);
+  const colorType = buf[25];
+  expect(buf[24], 'profundidade').toBe(8);
+  expect([2, 6]).toContain(colorType);
+  const bpp = colorType === 6 ? 4 : 3;
+  const idat: Buffer[] = [];
+  for (let o = 8; o < buf.length; ) {
+    const len = buf.readUInt32BE(o);
+    if (buf.subarray(o + 4, o + 8).toString() === 'IDAT') idat.push(buf.subarray(o + 8, o + 8 + len));
+    o += 12 + len;
+  }
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = width * bpp;
+  const px = Buffer.alloc(stride * height);
+  for (let y = 0; y < height; y++) {
+    const f = raw[y * (stride + 1)];
+    for (let x = 0; x < stride; x++) {
+      const v = raw[y * (stride + 1) + 1 + x];
+      const a = x >= bpp ? px[y * stride + x - bpp] : 0;
+      const b = y > 0 ? px[(y - 1) * stride + x] : 0;
+      const c = x >= bpp && y > 0 ? px[(y - 1) * stride + x - bpp] : 0;
+      const p = a + b - c;
+      const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+      const paeth = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+      px[y * stride + x] = (v + [0, a, b, (a + b) >> 1, paeth][f]) & 255;
+    }
+  }
+  const alpha: number[] = [];
+  for (let i = 0; i < width * height; i++) alpha.push(bpp === 4 ? px[i * 4 + 3] : 255);
+  return { width, height, alpha };
+}
