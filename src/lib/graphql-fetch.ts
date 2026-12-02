@@ -4,6 +4,8 @@
  * direct fetch requests to the GraphQL BFF.
  */
 
+import type { ShareArtConfig } from '@/lib/share-art-config';
+
 const GRAPHQL_URL =
   process.env.NEXT_PUBLIC_GRAPHQL_URL || 'http://localhost:4000/graphql';
 
@@ -132,3 +134,45 @@ export interface CommunityMetadataResponse {
     tags: Array<{ value: string }>;
   } | null;
 }
+
+// ── REA-100: event + custom art, for the preview of /events/[id]/arte ──
+export const EVENT_ART_OG_QUERY = `
+  query GetEventArtOg($slugOrId: String!) {
+    eventBySlugOrId(slugOrId: $slugOrId) {
+      id
+      slug
+      title
+      images
+    }
+    shareArtConfig(eventId: $slugOrId) {
+      story {
+        background
+        background_id
+        background_width
+        background_height
+        photo_area { x y width height radius }
+      }
+      feed {
+        background
+        background_id
+        background_width
+        background_height
+        photo_area { x y width height radius }
+      }
+      retired_formats
+    }
+  }
+`;
+
+export interface EventArtOgResponse {
+  eventBySlugOrId: {
+    id: string;
+    slug: string | null;
+    title: string;
+    images: string[] | null;
+  } | null;
+  shareArtConfig: ShareArtConfig | null;
+}
+
+/** Absolute base URL of the site (no trailing slash), for metadata and preview images. */
+export const siteUrl = (): string => SITE_URL.replace(/\/+$/, '');
