@@ -3,6 +3,7 @@
 import {
   ArrowUpRight,
   Calendar,
+  Download,
   Github,
   Globe,
   Heart,
@@ -11,6 +12,7 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  Palette,
   Sparkles,
   Target,
   Twitter,
@@ -339,6 +341,63 @@ export default function AboutPage() {
           </section>
         </AnimateOnScroll>
 
+        {/* Brand Section */}
+        <AnimateOnScroll>
+          <section className="mb-20" aria-labelledby="sobre-marca">
+            <div className="flex items-center gap-2 mb-2">
+              <Palette className="h-5 w-5 text-primary-text" />
+              <span className="text-sm font-semibold text-primary-text uppercase tracking-wider">
+                Marca
+              </span>
+            </div>
+            <div className="rounded-2xl border border-border/50 bg-card p-6 md:p-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+              <div className="shrink-0 w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-muted flex items-center justify-center">
+                <Image
+                  src="/brand/claro/hub-simbolo-claro.svg"
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="dark:hidden"
+                  unoptimized
+                />
+                <Image
+                  src="/brand/escuro/hub-simbolo-escuro.svg"
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="hidden dark:block"
+                  unoptimized
+                />
+              </div>
+              <div className="flex-1">
+                <h2
+                  id="sobre-marca"
+                  className="text-2xl md:text-3xl font-bold text-foreground mb-3"
+                >
+                  Use a marca do Hub
+                </h2>
+                <p className="text-muted-foreground leading-relaxed mb-6">
+                  Vai falar do Hub Community no seu evento, post ou material? Na
+                  página da marca você encontra o logo em SVG e PNG, nas versões
+                  clara, escura e mono, além das cores, da tipografia, do tom de
+                  voz e das regras de uso.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Button asChild className="rounded-full">
+                    <Link href="/marca">Ver a página da marca</Link>
+                  </Button>
+                  <Button asChild variant="outline" className="rounded-full">
+                    <a href="/brand/hub-community-marca.zip" download>
+                      <Download className="h-4 w-4" />
+                      Baixar kit completo (.zip)
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </AnimateOnScroll>
+
         {/* Contact CTA */}
         <AnimateOnScroll>
           <section>
@@ -394,11 +453,6 @@ export default function AboutPage() {
           </section>
         </AnimateOnScroll>
 
-        <p className="mt-8 text-center text-sm">
-          <Link href="/marca" className="text-primary-text underline underline-offset-4">
-            Usar a marca do Hub
-          </Link>
-        </p>
       </div>
     </div>
   );
