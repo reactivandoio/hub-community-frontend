@@ -25,6 +25,7 @@ import { useEffect, useState } from 'react';
 
 import { FadeIn } from '@/components/animations';
 import { InstallAppRow } from '@/components/install-banner';
+import { MySignupsShortcut } from '@/components/my-signups/my-signups-shortcut';
 import { ProfileSkeleton } from '@/components/profile-skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LoginRequired } from '@/components/login-required';
@@ -33,6 +34,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAgenda } from '@/contexts/agenda-context';
 import { useAuth } from '@/contexts/auth-context';
+import { PROFILE_ERRORS } from '@/lib/profile-errors';
 import { GET_USER_BY_USERNAME } from '@/lib/queries';
 
 export default function ProfilePage() {
@@ -91,8 +93,9 @@ export default function ProfilePage() {
       await updatePhone(cleaned);
       setPhoneSuccess(true);
       setTimeout(() => setPhoneSuccess(false), 3000);
-    } catch (err: any) {
-      setPhoneError(err.message || 'Erro ao atualizar telefone.');
+    } catch (err) {
+      console.error('Update phone error:', err);
+      setPhoneError(PROFILE_ERRORS.phone);
     } finally {
       setIsUpdatingPhone(false);
     }
@@ -163,7 +166,7 @@ export default function ProfilePage() {
               </p>
               <Badge
                 variant="secondary"
-                className="mt-3 bg-white/15 text-white border-0 backdrop-blur-sm hover:bg-white/25 transition-colors"
+                className="mt-3 bg-white/15 text-[13px] text-white border-0 backdrop-blur-sm hover:bg-white/25 transition-colors"
               >
                 <Shield className="h-3 w-3 mr-1.5" />
                 Membro Ativo
@@ -176,6 +179,9 @@ export default function ProfilePage() {
       {/* Content */}
       <div className="container mx-auto px-4 sm:px-6 -mt-8 pb-12 relative z-10">
         <div className="max-w-2xl mx-auto space-y-8">
+
+          {/* REA-101 Etapa 6: the signups first; hidden until the BFF has `mySignups`. */}
+          <MySignupsShortcut />
 
           {/* Contact Info Section */}
           <FadeIn direction="up" duration={0.35}>
@@ -192,7 +198,7 @@ export default function ProfilePage() {
                   <Mail className="h-5 w-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs text-muted-foreground">Email</p>
+                  <p className="text-[13px] text-muted-foreground">Email</p>
                   <p className="text-sm font-medium text-foreground truncate">
                     {user?.email}
                   </p>
@@ -209,7 +215,7 @@ export default function ProfilePage() {
                   <Phone className="h-5 w-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs text-muted-foreground">WhatsApp</p>
+                  <p className="text-[13px] text-muted-foreground">WhatsApp</p>
                   <p className="text-sm font-medium text-foreground">
                     {user?.phone || 'Não informado'}
                   </p>
@@ -222,7 +228,7 @@ export default function ProfilePage() {
                   <User className="h-5 w-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs text-muted-foreground">Username</p>
+                  <p className="text-[13px] text-muted-foreground">Username</p>
                   <p className="text-sm font-medium text-foreground">
                     @{user?.username}
                   </p>
@@ -243,7 +249,7 @@ export default function ProfilePage() {
                     <h3 className="text-sm font-semibold text-foreground">
                       Adicionar WhatsApp
                     </h3>
-                    <p className="text-xs text-muted-foreground mt-0.5">
+                    <p className="text-[13px] text-muted-foreground mt-0.5">
                       Receba informações sobre os eventos. Aceita números internacionais.
                     </p>
                   </div>
@@ -270,10 +276,10 @@ export default function ProfilePage() {
                   </Button>
                 </div>
                 {phoneError && (
-                  <p className="text-xs text-red-500 mt-2">{phoneError}</p>
+                  <p role="alert" className="text-[13px] text-red-700 dark:text-red-400 mt-2">{phoneError}</p>
                 )}
                 {phoneSuccess && (
-                  <p className="text-xs text-primary-text mt-2 flex items-center gap-1">
+                  <p className="text-[13px] text-primary-text mt-2 flex items-center gap-1">
                     <Check className="h-3.5 w-3.5" />
                     Telefone atualizado com sucesso!
                   </p>
@@ -282,15 +288,15 @@ export default function ProfilePage() {
             </FadeIn>
           )}
 
-          {/* My Events / Agendas */}
+          {/* Saved agenda (was "Meus Eventos": these are saved events, not signups) */}
           <FadeIn direction="up" duration={0.45}>
             <div>
               <div className="flex items-center justify-between mb-4 px-1">
                 <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-                  Meus Eventos
+                  Agenda salva
                 </h2>
                 {agendas.length > 0 && (
-                  <span className="text-xs text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
+                  <span className="text-[13px] text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
                     {agendas.length}
                   </span>
                 )}
@@ -314,13 +320,13 @@ export default function ProfilePage() {
               ) : agendas.length === 0 ? (
                 <div className="text-center py-12 px-4">
                   <div className="flex items-center justify-center h-16 w-16 rounded-2xl bg-muted/60 mx-auto mb-4">
-                    <Calendar className="h-8 w-8 text-muted-foreground/40" />
+                    <Calendar className="h-8 w-8 text-muted-foreground" />
                   </div>
                   <p className="text-sm font-medium text-muted-foreground">
-                    Nenhuma agenda encontrada
+                    Sua agenda ainda está vazia
                   </p>
-                  <p className="text-xs text-muted-foreground/70 mt-1">
-                    Adicione eventos à sua agenda para visualizá-los aqui
+                  <p className="text-[13px] text-muted-foreground mt-1">
+                    Salve eventos na sua agenda e você encontra todos aqui.
                   </p>
                 </div>
               ) : (
@@ -343,7 +349,7 @@ export default function ProfilePage() {
                           />
                         ) : (
                           <div className="h-full w-full bg-secondary flex items-center justify-center">
-                            <Calendar className="h-6 w-6 text-muted-foreground/60" />
+                            <Calendar className="h-6 w-6 text-muted-foreground" />
                           </div>
                         )}
                       </div>
@@ -351,16 +357,16 @@ export default function ProfilePage() {
                         <h4 className="text-sm font-medium text-foreground truncate group-hover:text-primary-text transition-colors">
                           {agenda?.event?.title}
                         </h4>
-                        <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
+                        <p className="text-[13px] text-muted-foreground mt-0.5 flex items-center gap-1">
                           <ExternalLink className="h-3 w-3" />
                           Ver detalhes
                         </p>
                       </div>
-                      <ChevronRight className="h-4 w-4 text-muted-foreground/40 group-hover:text-muted-foreground transition-colors flex-shrink-0" />
+                      <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-muted-foreground transition-colors flex-shrink-0" />
                     </Link>
                   ))}
                   {agendas.filter(a => a?.event).length > 5 && (
-                    <p className="text-xs text-muted-foreground text-center pt-2">
+                    <p className="text-[13px] text-muted-foreground text-center pt-2">
                       E mais {agendas.filter(a => a?.event).length - 5} evento
                       {agendas.filter(a => a?.event).length - 5 > 1 ? 's' : ''}...
                     </p>
@@ -386,7 +392,7 @@ export default function ProfilePage() {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-foreground">Aparência</p>
-                    <p className="text-xs text-muted-foreground">Escolha o tema da interface</p>
+                    <p className="text-[13px] text-muted-foreground">Escolha o tema da interface</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-1.5 p-1 bg-muted/40 rounded-xl">
@@ -428,9 +434,9 @@ export default function ProfilePage() {
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium text-foreground">Editar Perfil</p>
-                  <p className="text-xs text-muted-foreground">Alterar nome, foto e informações</p>
+                  <p className="text-[13px] text-muted-foreground">Alterar nome, foto e informações</p>
                 </div>
-                <ChevronRight className="h-4 w-4 text-muted-foreground/40 flex-shrink-0" />
+                <ChevronRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />
               </button>
 
               {/* View Public Profile */}
@@ -443,9 +449,9 @@ export default function ProfilePage() {
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium text-foreground">Ver Perfil Público</p>
-                  <p className="text-xs text-muted-foreground">Veja como outros usuários veem você</p>
+                  <p className="text-[13px] text-muted-foreground">Veja como outros usuários veem você</p>
                 </div>
-                <ChevronRight className="h-4 w-4 text-muted-foreground/40 flex-shrink-0" />
+                <ChevronRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />
               </Link>
 
               {/* Add to Home Screen */}
@@ -461,9 +467,9 @@ export default function ProfilePage() {
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium text-red-600 dark:text-red-400">Sair da Conta</p>
-                  <p className="text-xs text-muted-foreground">Encerrar sessão atual</p>
+                  <p className="text-[13px] text-muted-foreground">Encerrar sessão atual</p>
                 </div>
-                <ChevronRight className="h-4 w-4 text-muted-foreground/40 flex-shrink-0" />
+                <ChevronRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />
               </button>
             </div>
           </FadeIn>

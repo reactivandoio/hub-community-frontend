@@ -32,6 +32,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/contexts/auth-context';
+import { PROFILE_ERRORS } from '@/lib/profile-errors';
 import { GET_USER_BY_USERNAME, UPDATE_PROFILE } from '@/lib/queries';
 
 const BFF_URL = (process.env.NEXT_PUBLIC_GRAPHQL_URL || 'http://localhost:4001/graphql').replace('/graphql', '');
@@ -46,8 +47,8 @@ async function uploadFile(file: File): Promise<string> {
   });
 
   if (!response.ok) {
-    const err = await response.json();
-    throw new Error(err.error || 'Erro ao fazer upload.');
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.error || `Upload failed (${response.status})`);
   }
 
   const data = await response.json();
@@ -112,8 +113,9 @@ export default function EditProfilePage() {
     try {
       const url = await uploadFile(file);
       setAvatarUrl(url);
-    } catch (err: any) {
-      setError(err.message || 'Erro ao enviar foto de perfil.');
+    } catch (err) {
+      console.error('Profile avatar error:', err);
+      setError(PROFILE_ERRORS.avatar);
     } finally {
       setUploadingAvatar(false);
     }
@@ -127,8 +129,9 @@ export default function EditProfilePage() {
     try {
       const url = await uploadFile(file);
       setCoverPhotoUrl(url);
-    } catch (err: any) {
-      setError(err.message || 'Erro ao enviar foto de capa.');
+    } catch (err) {
+      console.error('Profile cover error:', err);
+      setError(PROFILE_ERRORS.cover);
     } finally {
       setUploadingCover(false);
     }
@@ -166,8 +169,9 @@ export default function EditProfilePage() {
 
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
-    } catch (err: any) {
-      setError(err.message || 'Erro ao salvar perfil.');
+    } catch (err) {
+      console.error('Profile profile error:', err);
+      setError(PROFILE_ERRORS.profile);
     } finally {
       setSaving(false);
     }
