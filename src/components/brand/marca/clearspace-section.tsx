@@ -1,7 +1,9 @@
+import { BRAND_COLORS } from '@/lib/brand';
 import { SYMBOL_ARCS, SYMBOL_DOT, WORDMARK_BOX, WORDMARK_PATH } from '@/components/brand/symbol-paths';
 
 // Ilustração com as medidas da spec §4.3: o desenho usa o próprio contorno do logo
 // e cotas tracejadas (stroke aqui é desenho técnico, não logo).
+const SUN = BRAND_COLORS.find((c) => c.key === 'sol')!.hex;
 const SYMBOL = 84;
 const GAP = SYMBOL / 4;
 const DOT_D = SYMBOL_DOT.r * 2;
@@ -17,6 +19,9 @@ export function ClearspaceSection() {
         Área de proteção e tamanho mínimo
       </h2>
       <div className="grid gap-6 md:grid-cols-[2fr_1fr]">
+        {/* O SVG encolhe com a largura da coluna (viewBox ~500 de largura, ~340px no celular), então
+            texto SVG de 11 renderizaria perto de 7px. O rótulo "2×" é HTML (text-sm = 14px), posicionado em %. */}
+        <div className="relative">
         <svg
           role="img"
           aria-label="Logo horizontal com a área de proteção tracejada, igual a duas vezes o diâmetro do ponto"
@@ -29,7 +34,7 @@ export function ClearspaceSection() {
             {SYMBOL_ARCS.map((d) => (
               <path key={d} d={d} className="fill-primary" />
             ))}
-            <circle cx={SYMBOL_DOT.cx} cy={SYMBOL_DOT.cy} r={SYMBOL_DOT.r} fill="#FFB800" />
+            <circle cx={SYMBOL_DOT.cx} cy={SYMBOL_DOT.cy} r={SYMBOL_DOT.r} fill={SUN} />
             <path
               d={WORDMARK_PATH}
               fill="currentColor"
@@ -38,11 +43,16 @@ export function ClearspaceSection() {
           </g>
           {/* cota: 2 × diâmetro do ponto */}
           <line x1="1" y1={h / 2} x2={PAD} y2={h / 2} className="stroke-primary-text" strokeWidth="1.5" />
-          <text x={PAD / 2} y={h / 2 - 5} textAnchor="middle" fontSize="11" className="fill-primary-text">
-            2×
-          </text>
           <circle cx={PAD + SYMBOL_DOT.cx} cy={PAD + SYMBOL_DOT.cy} r={SYMBOL_DOT.r} fill="none" className="stroke-primary-text" strokeWidth="1" strokeDasharray="2 2" />
         </svg>
+        <span
+          aria-hidden
+          className="absolute -translate-x-1/2 -translate-y-full text-sm font-semibold text-primary-text"
+          style={{ left: `${((PAD / 2) / w) * 100}%`, top: `${((h / 2 - 2) / h) * 100}%` }}
+        >
+          2×
+        </span>
+        </div>
         <div className="space-y-3 text-sm">
           <p>
             <strong>Área de proteção:</strong> em volta da assinatura, deixe livre um espaço igual ao diâmetro do

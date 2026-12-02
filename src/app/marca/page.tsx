@@ -10,10 +10,16 @@ import { TypographySection } from '@/components/brand/marca/typography-section';
 import { UsageSection } from '@/components/brand/marca/usage-section';
 import { VoiceSection } from '@/components/brand/marca/voice-section';
 
+const TITLE = 'Marca Hub Community';
+const DESCRIPTION = 'Logo, cores, tipografia e regras para falar do Hub Community nos seus eventos, posts e materiais.';
+const OG_IMAGES = ['/brand/escuro/hub-og-padrao-escuro-1200x630.png'];
+
+// openGraph da página substitui o do layout inteiro, então repete título, descrição e url.
 export const metadata: Metadata = {
-  title: 'Marca Hub Community',
-  description: 'Logo, cores, tipografia e regras para falar do Hub Community nos seus eventos, posts e materiais.',
-  openGraph: { images: ['/brand/escuro/hub-og-padrao-escuro-1200x630.png'] },
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: { title: TITLE, description: DESCRIPTION, url: '/marca', type: 'website', images: OG_IMAGES },
+  twitter: { card: 'summary_large_image', images: OG_IMAGES },
 };
 
 export default function MarcaPage() {

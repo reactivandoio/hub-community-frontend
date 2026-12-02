@@ -14,6 +14,15 @@ describe('/marca', () => {
     expect(ids).toEqual(['topo', 'logo', 'protecao', 'usos', 'cores', 'tipografia', 'tom', 'aplicacoes', 'citar']);
   });
 
+  it('o openGraph da página repete título, descrição, url e imagem', () => {
+    const og = metadata.openGraph!;
+    expect(og.title).toBe('Marca Hub Community');
+    expect(og.description).toBeTruthy();
+    expect(og.url).toBe('/marca');
+    expect(og.images).toEqual(['/brand/escuro/hub-og-padrao-escuro-1200x630.png']);
+    expect((metadata.twitter as { card: string }).card).toBe('summary_large_image');
+  });
+
   it('baixa o kit completo', () => {
     render(<MarcaPage />);
     const link = screen.getByRole('link', { name: 'Baixar kit completo (.zip)' });
