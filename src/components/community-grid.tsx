@@ -10,6 +10,7 @@ import { StaggerContainer, StaggerItem } from '@/components/animations';
 import { LoadError } from '@/components/load-error';
 import { Badge } from '@/components/ui/badge';
 import { useFilters } from '@/contexts/filter-context';
+import { filterCommunities } from '@/lib/community-filters';
 import { GET_COMMUNITIES } from '@/lib/queries';
 import { CommunitiesResponse, Community, Tag } from '@/lib/types';
 
@@ -20,16 +21,18 @@ export function CommunityGrid({
 }: {
   onCountChange?: (count: number) => void;
 }) {
-  const { debouncedSearchTerm } = useFilters();
+  const { debouncedSearchTerm, selectedTags } = useFilters();
 
   const { data, error, refetch } = useQuery<CommunitiesResponse>(GET_COMMUNITIES, {
-    variables: {
-      filters: debouncedSearchTerm ? { title: { contains: 'over' } } : {},
-    },
+    variables: {},
     fetchPolicy: 'network-only',
   });
 
-  const communities = data?.communities?.data || [];
+  const communities = filterCommunities(
+    data?.communities?.data || [],
+    debouncedSearchTerm,
+    selectedTags,
+  );
 
   // Call the onCountChange callback if provided
   React.useEffect(() => {
