@@ -61,7 +61,7 @@ describe('pickArtOgSource', () => {
     });
   });
 
-  it('the logo last', () => {
+  it('the default preview last', () => {
     expect(pickArtOgSource({ ...event, images: [] }, null)).toEqual({ kind: 'logo' });
     expect(pickArtOgSource({ ...event, images: [''] }, null)).toEqual({ kind: 'logo' });
     expect(pickArtOgSource(null, null)).toEqual({ kind: 'logo' });
@@ -142,11 +142,16 @@ describe('artPageMetadata', () => {
     expect((meta.twitter as { card: string }).card).toBe('summary_large_image');
   });
 
-  it('without art nor cover: the logo', () => {
+  it('without art nor cover: the brand default preview', () => {
     const meta = artPageMetadata(site, 'sw-goiania', { ...event, images: null }, null);
     const og = meta.openGraph as { images: Array<{ url: string }> };
-    expect(og.images[0]).toEqual({ url: 'https://hubcommunity.io/images/logo-square.png', alt: 'Hub Community' });
-    expect((meta.twitter as { card: string }).card).toBe('summary');
+    expect(og.images[0]).toEqual({
+      url: 'https://hubcommunity.io/brand/escuro/hub-og-padrao-escuro-1200x630.png',
+      width: 1200,
+      height: 630,
+      alt: 'Hub Community',
+    });
+    expect((meta.twitter as { card: string }).card).toBe('summary_large_image');
   });
 
   it('unknown event: generic title, still noindex', () => {

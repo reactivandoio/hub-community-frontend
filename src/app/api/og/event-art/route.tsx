@@ -12,6 +12,7 @@ import {
   ART_OG_WIDTH,
   artOgImage,
   artOgLayout,
+  LOGO_OG_PATH,
   pickOgArt,
 } from '@/lib/share-art-og';
 
@@ -21,7 +22,7 @@ import {
  * name on the right. `?event=<slug or id>&v=<version>`; `v` only busts the crawlers' cache.
  *
  * When the event has no custom art (or its image cannot be read) it redirects to the cover or the
- * logo, the same fallback the page's metadata uses.
+ * brand's default preview, the same fallback the page's metadata uses.
  */
 export const runtime = 'nodejs';
 
@@ -42,7 +43,7 @@ export async function GET(request: NextRequest) {
   const site = siteUrl();
 
   if (!event) {
-    return redirectTo(`${site}/images/logo-square.png`);
+    return redirectTo(`${site}${LOGO_OG_PATH}`);
   }
 
   const art = pickOgArt(config);
@@ -63,7 +64,7 @@ export async function GET(request: NextRequest) {
           width: '100%',
           height: '100%',
           display: 'flex',
-          background: '#0b1120',
+          background: '#0B1220',
           color: '#ffffff',
         }}
       >
@@ -117,7 +118,7 @@ export async function GET(request: NextRequest) {
               display: 'flex',
               fontSize: 26,
               letterSpacing: 2,
-              color: '#10b981',
+              color: '#00C27C',
               textTransform: 'uppercase',
             }}
           >
@@ -140,13 +141,13 @@ export async function GET(request: NextRequest) {
                 marginTop: 24,
                 fontSize: 28,
                 lineHeight: 1.3,
-                color: '#cbd5e1',
+                color: '#C9D3E0',
               }}
             >
               Escolha uma foto e o seu papel e compartilhe que você vai.
             </div>
           </div>
-          <div style={{ display: 'flex', fontSize: 24, color: '#8b5cf6' }}>
+          <div style={{ display: 'flex', fontSize: 24, color: '#FFB800' }}>
             hubcommunity.io
           </div>
         </div>

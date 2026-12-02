@@ -8,7 +8,7 @@
  *    empty "Sua foto" area on the left and the event's name on the right (the raw art is 4:5 or 9:16
  *    and mostly the empty photo area, which WhatsApp would crop to the middle);
  * 2. the event's cover, through `/api/og-image`;
- * 3. the Hub's logo.
+ * 3. the Hub's default preview image (the brand's 1200×630, REA-101).
  */
 import type { Metadata } from 'next';
 
@@ -126,7 +126,8 @@ export function coverOgImageUrl(siteUrl: string, imageUrl: string): string {
   return `${base}/api/og-image?url=${encodeURIComponent(full)}`;
 }
 
-export const LOGO_OG_PATH = '/images/logo-square.png';
+/** REA-101: the brand's default preview (same as the root layout and `getOgImageUrl`). */
+export const LOGO_OG_PATH = '/brand/escuro/hub-og-padrao-escuro-1200x630.png';
 
 /** The preview image: URL, size when known, and alt text. */
 export function artOgImage(
@@ -134,7 +135,7 @@ export function artOgImage(
   slugOrId: string,
   event: ArtOgEvent,
   config: ShareArtConfig | null | undefined
-): { url: string; width?: number; height?: number; alt: string; isLogo?: boolean } {
+): { url: string; width?: number; height?: number; alt: string } {
   const source = pickArtOgSource(event, config);
   const name = event.title.trim();
   if (source.kind === 'art') {
@@ -150,7 +151,12 @@ export function artOgImage(
   if (source.kind === 'cover') {
     return { url: coverOgImageUrl(siteUrl, source.url), alt: `Capa do evento ${name}` };
   }
-  return { url: `${trimSlash(siteUrl)}${LOGO_OG_PATH}`, alt: 'Hub Community', isLogo: true };
+  return {
+    url: `${trimSlash(siteUrl)}${LOGO_OG_PATH}`,
+    width: ART_OG_WIDTH,
+    height: ART_OG_HEIGHT,
+    alt: 'Hub Community',
+  };
 }
 
 /**
@@ -168,7 +174,7 @@ export function artPageMetadata(
     return { title: 'Gerar arte | Hub Community', robots };
   }
   const { title, description } = artOgTexts(event.title);
-  const { isLogo, ...image } = artOgImage(siteUrl, slugOrId, event, config);
+  const image = artOgImage(siteUrl, slugOrId, event, config);
   const url = `${trimSlash(siteUrl)}/events/${encodeURIComponent(event.slug || slugOrId)}/arte`;
   return {
     title,
@@ -184,8 +190,7 @@ export function artPageMetadata(
       images: [image],
     },
     twitter: {
-      // The square logo would be cropped in the large card.
-      card: isLogo ? 'summary' : 'summary_large_image',
+      card: 'summary_large_image',
       title,
       description,
       images: [{ url: image.url, alt: image.alt }],
