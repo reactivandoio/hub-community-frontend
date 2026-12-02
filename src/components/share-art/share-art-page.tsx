@@ -125,7 +125,7 @@ export function ShareArtPage({ slugOrId }: { slugOrId: string }) {
             </span>
             <Link
               href={eventPath}
-              className="font-semibold text-primary underline-offset-4 hover:underline"
+              className="font-semibold text-primary-text underline-offset-4 hover:underline"
             >
               Ver evento
             </Link>

@@ -97,7 +97,7 @@ export default function VencedoresPage() {
       {/* Background Orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/20 blur-[120px] rounded-full animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-600/20 blur-[120px] rounded-full animate-pulse delay-1000" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary blur-[120px] rounded-full animate-pulse delay-1000" />
       </div>
 
       {/* Floating Controls (No-Print) */}
@@ -156,10 +156,10 @@ export default function VencedoresPage() {
         {/* Decorative Internal Elements */}
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
            <Star className="absolute top-12 left-12 text-blue-500/20 w-8 h-8 opacity-50" />
-           <Star className="absolute bottom-12 right-12 text-purple-500/20 w-12 h-12 opacity-50" />
+           <Star className="absolute bottom-12 right-12 text-foreground/20 w-12 h-12 opacity-50" />
            <Sparkles className="absolute top-24 right-24 text-blue-400/20 w-6 h-6 animate-bounce" />
            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 blur-[80px] rounded-full" />
-           <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 blur-[80px] rounded-full" />
+           <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary blur-[80px] rounded-full" />
         </div>
 
         <div className="relative z-10 w-full flex flex-col items-center">
@@ -174,7 +174,7 @@ export default function VencedoresPage() {
               <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-white mb-8">
                 Grandes Ganhadores
               </h1>
-              <div className="h-1.5 w-40 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full shadow-[0_0_20px_rgba(59,130,246,0.3)]" />
+              <div className="h-1.5 w-40 bg-primary rounded-full shadow-[0_0_20px_rgba(59,130,246,0.3)]" />
             </header>
 
             {/* Next Winner Button */}
@@ -187,7 +187,7 @@ export default function VencedoresPage() {
               >
                  <Button 
                    onClick={() => setVisibleCount(prev => prev + 1)}
-                   className="rounded-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 shadow-lg shadow-purple-500/25 border-0 gap-3 px-8 py-6 text-lg font-bold text-white transition-all hover:scale-105"
+                   className="rounded-full bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25 border-0 gap-3 px-8 py-6 text-lg font-bold text-primary-foreground transition-all hover:scale-105"
                  >
                    <Sparkles className="w-6 h-6" />
                    {visibleCount === 0 ? "Revelar 1º Ganhador" : "Revelar Próximo Ganhador"}
@@ -206,7 +206,7 @@ export default function VencedoresPage() {
                     key={`${name}-${index}`}
                     className="relative group pr-4"
                   >
-                    <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-[32px] blur opacity-20" />
+                    <div className="absolute -inset-1 bg-primary rounded-[32px] blur opacity-20" />
                     <div className="relative flex items-center gap-5 p-7 bg-slate-900 border border-slate-800 rounded-[32px] shadow-2xl min-h-[110px]">
                       <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg shadow-blue-500/20 grid place-items-center">
                         <span className="font-black text-2xl text-white leading-none tabular-nums">

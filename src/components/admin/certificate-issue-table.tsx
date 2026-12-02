@@ -269,7 +269,7 @@ export function CertificateIssueTable({ eventId, eventSlug }: Props) {
     XLSX.writeFile(wb, `certificados-${eventSlug}-${categoryKey(category)}.xlsx`);
   };
 
-  if (loading) return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>;
+  if (loading) return <div className="flex justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary-text" /></div>;
   if (error) return <div className="text-red-500 bg-red-500/10 p-4 rounded-lg">{errorMessage(error)}</div>;
 
   const selectedCount = selected.size;

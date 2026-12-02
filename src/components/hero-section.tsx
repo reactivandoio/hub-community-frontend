@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 
 export function HeroSection() {
   return (
-    <section className="relative bg-gradient-to-r from-blue-600 to-purple-700 text-white py-20">
+    <section className="relative bg-brand-noite text-white py-20">
       <div
         className="absolute inset-0 bg-cover bg-center opacity-20"
         style={{ backgroundImage: 'url(/images/hero-background.png)' }}

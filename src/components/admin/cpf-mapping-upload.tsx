@@ -119,7 +119,7 @@ export function CpfMappingUpload() {
     <Card className="border-border/50">
       <CardHeader>
         <CardTitle className="text-base font-semibold flex items-center gap-2">
-          <IdCard className="w-4 h-4 text-primary" />
+          <IdCard className="w-4 h-4 text-primary-text" />
           Atualizar CPFs
         </CardTitle>
         <CardDescription>

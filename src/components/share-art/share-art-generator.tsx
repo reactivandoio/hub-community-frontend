@@ -104,7 +104,7 @@ function Step({
   return (
     <section className="space-y-4 rounded-2xl border border-border bg-card p-5">
       <h2 className="flex items-center gap-2.5 font-semibold text-foreground">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary-text">
           {index}
         </span>
         {title}
@@ -407,7 +407,7 @@ export function ShareArtGenerator({
             </>
           ) : source ? (
             <div className="space-y-4">
-              <p className="flex items-center gap-2 text-sm text-primary">
+              <p className="flex items-center gap-2 text-sm text-primary-text">
                 <CheckCircle2 className="h-4 w-4" />
                 Foto posicionada. Veja a prévia ao lado.
               </p>
@@ -454,9 +454,9 @@ export function ShareArtGenerator({
               className="flex h-40 w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary/40 bg-primary/5 text-sm text-muted-foreground transition-colors hover:bg-primary/10 disabled:opacity-60"
             >
               {isPreparingPhoto ? (
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <Loader2 className="h-8 w-8 animate-spin text-primary-text" />
               ) : (
-                <ImagePlus className="h-8 w-8 text-primary" />
+                <ImagePlus className="h-8 w-8 text-primary-text" />
               )}
               <span className="font-semibold text-foreground">
                 Escolher foto
@@ -625,7 +625,7 @@ export function ShareArtGenerator({
                 href={upload.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 text-sm text-primary hover:underline"
+                className="flex items-center justify-center gap-1.5 text-sm text-primary-text hover:underline"
               >
                 Cópia salva — abrir link público
                 <ExternalLink className="h-3.5 w-3.5" />

@@ -45,7 +45,7 @@ const Explanation = () => (
     <p className="text-sm text-muted-foreground">
       Inscrições em eventos que ainda não aconteceram deixam de valer, e não há reembolso automático
       de ingressos pagos. A exclusão não pode ser desfeita. Saiba mais na{' '}
-      <Link href="/privacy" className="font-medium text-primary hover:underline">
+      <Link href="/privacy" className="font-medium text-primary-text hover:underline">
         Política de Privacidade
       </Link>
       .
@@ -165,7 +165,7 @@ export function DeleteAccountView() {
   if (deleted) {
     body = (
       <div className="py-8 text-center" role="status">
-        <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-primary" aria-hidden="true" />
+        <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-primary-text" aria-hidden="true" />
         <h2 className="mb-2 text-2xl font-bold text-foreground">Conta excluída</h2>
         <p className="mb-6 text-sm text-muted-foreground">
           Seus dados pessoais foram apagados e você saiu da conta. Obrigado por ter feito parte do Hub.
@@ -178,7 +178,7 @@ export function DeleteAccountView() {
   } else if (!isHydrated) {
     body = (
       <div className="flex justify-center py-12">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" aria-label="Carregando" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary-text" aria-label="Carregando" />
       </div>
     );
   } else if (!isAuthenticated) {

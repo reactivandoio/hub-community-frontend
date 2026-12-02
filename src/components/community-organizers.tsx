@@ -39,7 +39,7 @@ function OrganizerAvatar({ organizer }: { organizer: Organizer }) {
   return (
     <div
       aria-hidden="true"
-      className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm shrink-0"
+      className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary-text font-bold text-sm shrink-0"
     >
       {name.charAt(0).toUpperCase()}
     </div>

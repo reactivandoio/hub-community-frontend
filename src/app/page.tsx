@@ -150,7 +150,7 @@ export default function HomePage() {
             <div className="max-w-2xl mx-auto text-center mb-16 px-4">
               <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4 leading-tight">
                 A plataforma para{' '}
-                <span className="inline-flex items-center"><Users className="h-7 w-7 md:h-8 md:w-8 text-primary mx-1" /></span>{' '}
+                <span className="inline-flex items-center"><Users className="h-7 w-7 md:h-8 md:w-8 text-primary-text mx-1" /></span>{' '}
                 comunidades.{' '}
                 <br className="hidden sm:block" />
                 Onde{' '}

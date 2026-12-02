@@ -81,7 +81,7 @@ function InviteContent() {
   if (!isHydrated || (loading && !data)) {
     return (
       <Centered>
-        <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" aria-label="Carregando" />
+        <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary-text" aria-label="Carregando" />
       </Centered>
     );
   }
@@ -141,7 +141,7 @@ function InviteContent() {
     <Centered>
       {accepted ? (
         <>
-          <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-primary" aria-hidden="true" />
+          <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-primary-text" aria-hidden="true" />
           <h1 className="mb-2 text-2xl font-bold">Convite aceito</h1>
           <p className="mb-6 text-sm text-muted-foreground">Abrindo o admin…</p>
           <Button asChild className="rounded-full">
@@ -149,7 +149,7 @@ function InviteContent() {
           </Button>
         </>
       ) : (
-        <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" aria-label="Aceitando o convite" />
+        <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary-text" aria-label="Aceitando o convite" />
       )}
     </Centered>
   );

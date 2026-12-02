@@ -58,7 +58,7 @@ export const ExpandableRichText: React.FC<ExpandableRichTextProps> = ({
           <button
             type="button"
             aria-expanded={expanded}
-            className="text-sm font-medium text-primary hover:text-primary/80 transition-colors px-4 py-1.5 rounded-full bg-primary/5 hover:bg-primary/10"
+            className="text-sm font-medium text-primary-text hover:text-primary-text/80 transition-colors px-4 py-1.5 rounded-full bg-primary/5 hover:bg-primary/10"
             onClick={() => setExpanded(e => !e)}
           >
             {expanded ? 'Ver menos' : 'Ver mais'}

@@ -267,7 +267,7 @@ export function AuthModal({ isOpen, onClose, onSignedIn, reason }: AuthModalProp
                   type="button"
                   onClick={handleResend}
                   disabled={sending || resendIn > 0}
-                  className="text-primary hover:underline disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline"
+                  className="text-primary-text hover:underline disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline"
                 >
                   {resendIn > 0 ? `Reenviar em ${resendIn}s` : 'Reenviar código'}
                 </button>

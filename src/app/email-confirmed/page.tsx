@@ -40,10 +40,10 @@ function EmailConfirmedContent() {
           {/* Success Icon */}
           <div className="flex items-center justify-center">
             <div className="relative">
-              <div className="h-24 w-24 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                <CheckCircle className="h-12 w-12 text-emerald-500" />
+              <div className="h-24 w-24 rounded-full bg-primary/10 flex items-center justify-center">
+                <CheckCircle className="h-12 w-12 text-primary-text" />
               </div>
-              <div className="absolute inset-0 rounded-full bg-emerald-500/5 animate-ping" />
+              <div className="absolute inset-0 rounded-full bg-primary/10 animate-ping" />
             </div>
           </div>
 
@@ -81,7 +81,7 @@ export default function EmailConfirmedPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-background flex items-center justify-center">
-          <div className="h-12 w-12 rounded-full border-4 border-muted border-t-emerald-500 animate-spin" />
+          <div className="h-12 w-12 rounded-full border-4 border-muted border-t-primary animate-spin" />
         </div>
       }
     >

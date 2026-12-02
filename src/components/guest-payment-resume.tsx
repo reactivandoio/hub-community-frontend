@@ -31,7 +31,7 @@ export function GuestPaymentResume({ signupId, onStartOver }: GuestPaymentResume
   if (loading) {
     return (
       <div className="bg-card border border-border rounded-2xl p-12 flex justify-center" data-testid="payment-resume-loading">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary-text" />
       </div>
     );
   }

@@ -182,7 +182,7 @@ export function TalkCard({
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <h4 className="font-semibold text-sm leading-snug text-foreground group-hover:text-primary transition-colors line-clamp-2">
+            <h4 className="font-semibold text-sm leading-snug text-foreground group-hover:text-primary-text transition-colors line-clamp-2">
               {typeof talk.title === 'string'
                 ? talk.title
                 : 'Título não disponível'}
@@ -228,8 +228,8 @@ export function TalkCard({
                 disabled={isLoading}
                 className={`p-1.5 rounded-lg transition-all duration-200 ${
                   isInAgenda
-                    ? 'text-primary bg-primary/10 hover:bg-primary/20'
-                    : 'text-muted-foreground hover:text-primary hover:bg-primary/10'
+                    ? 'text-primary-text bg-primary/10 hover:bg-primary/20'
+                    : 'text-muted-foreground hover:text-primary-text hover:bg-primary/10'
                 } disabled:opacity-50`}
                 title={isInAgenda ? 'Remover da agenda' : 'Adicionar à agenda'}
               >

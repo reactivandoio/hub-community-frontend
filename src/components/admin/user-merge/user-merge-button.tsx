@@ -43,7 +43,7 @@ function AccountButton({ account, note, onPick }: { account: UserRow; note?: str
         {account.email || 'sem e-mail'} · #{account.id}
         {account.blocked ? ' · desativada' : ''}
       </span>
-      {note ? <span className="block text-xs text-primary">{note}</span> : null}
+      {note ? <span className="block text-xs text-primary-text">{note}</span> : null}
     </button>
   );
 }

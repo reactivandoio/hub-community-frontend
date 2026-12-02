@@ -123,7 +123,7 @@ export function CommunityGrid({
 
                 {/* Content */}
                 <div className="flex flex-col flex-1 p-4">
-                  <h3 className="text-base font-semibold text-foreground mb-1 group-hover:text-primary transition-colors line-clamp-1">
+                  <h3 className="text-base font-semibold text-foreground mb-1 group-hover:text-primary-text transition-colors line-clamp-1">
                     {typeof community.title === 'string'
                       ? community.title
                       : 'Título não disponível'}
@@ -154,7 +154,7 @@ export function CommunityGrid({
                   <div className="mt-auto flex items-center justify-between pt-3 border-t border-border/40">
                     {!!communityNextEvents?.length ? (
                       <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <Calendar className="h-3.5 w-3.5 text-primary" />
+                        <Calendar className="h-3.5 w-3.5 text-primary-text" />
                         <span>
                           Próximo:{' '}
                           {adjustToBrazilTimezone(
@@ -170,7 +170,7 @@ export function CommunityGrid({
                         Sem eventos próximos
                       </span>
                     )}
-                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all duration-200" />
+                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary-text group-hover:translate-x-0.5 transition-all duration-200" />
                   </div>
                 </div>
               </div>

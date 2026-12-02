@@ -268,7 +268,7 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm text-primary hover:underline"
+                    className="flex items-center gap-1.5 text-sm text-primary-text hover:underline"
                   >
                     <link.Icon className="h-4 w-4" />
                     {link.media.charAt(0).toUpperCase() + link.media.slice(1)}
@@ -338,7 +338,7 @@ function EventCardGrid({
   const hoverTitleClass =
     variant === 'ongoing'
       ? 'group-hover:text-green-600'
-      : 'group-hover:text-primary';
+      : 'group-hover:text-primary-text';
 
   const badgeEl =
     variant === 'ongoing' ? (

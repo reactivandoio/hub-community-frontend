@@ -570,7 +570,7 @@ export default function CSVBadgePrinterPage() {
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <HistoryIcon className="w-4 h-4 text-primary" />
+                      <HistoryIcon className="w-4 h-4 text-primary-text" />
                       <CardTitle className="text-sm">
                         Histórico Recente
                       </CardTitle>
@@ -598,10 +598,10 @@ export default function CSVBadgePrinterPage() {
                       >
                         <div className="flex items-center gap-2 overflow-hidden">
                           <FileText
-                            className={`w-4 h-4 flex-shrink-0 ${fileName === item.fileName ? 'text-primary' : 'text-muted-foreground'}`}
+                            className={`w-4 h-4 flex-shrink-0 ${fileName === item.fileName ? 'text-primary-text' : 'text-muted-foreground'}`}
                           />
                           <span
-                            className={`truncate font-medium ${fileName === item.fileName ? 'text-primary' : 'text-foreground'}`}
+                            className={`truncate font-medium ${fileName === item.fileName ? 'text-primary-text' : 'text-foreground'}`}
                           >
                             {item.fileName}
                           </span>
@@ -611,7 +611,7 @@ export default function CSVBadgePrinterPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-muted-foreground hover:text-primary"
+                              className="h-8 w-8 text-muted-foreground hover:text-primary-text"
                               onClick={e => e.stopPropagation()}
                             >
                               <BarChart3 className="w-4 h-4" />

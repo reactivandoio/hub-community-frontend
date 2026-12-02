@@ -427,7 +427,7 @@ export default function EventBadgePrinterPage() {
                         <TableCell>
                           {s.checked_in ? (
                             <Badge variant="secondary" className="gap-1">
-                              <Check className="w-3 h-3 text-emerald-600" /> Credenciado
+                              <Check className="w-3 h-3 text-primary-text" /> Credenciado
                             </Badge>
                           ) : (
                             <span className="text-xs text-muted-foreground">Pendente</span>
@@ -445,7 +445,7 @@ export default function EventBadgePrinterPage() {
                             {printingId === s.id ? (
                               <Loader2 className="w-4 h-4 animate-spin" />
                             ) : (
-                              <Printer className={`w-4 h-4 ${s.checked_in ? 'text-emerald-600' : ''}`} />
+                              <Printer className={`w-4 h-4 ${s.checked_in ? 'text-primary-text' : ''}`} />
                             )}
                           </Button>
                         </TableCell>

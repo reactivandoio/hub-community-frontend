@@ -249,7 +249,7 @@ export default function AttendanceAdminPage() {
                   title="Copiar link"
                 >
                   {copied ? (
-                    <Check className="w-4 h-4 text-emerald-500" />
+                    <Check className="w-4 h-4 text-primary-text" />
                   ) : (
                     <Copy className="w-4 h-4" />
                   )}

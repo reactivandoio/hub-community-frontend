@@ -282,14 +282,14 @@ function CommunitiesContent() {
                         />
                       ) : (
                         <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                          <Building2 className="h-4 w-4 text-primary" />
+                          <Building2 className="h-4 w-4 text-primary-text" />
                         </div>
                       )}
                     </TableCell>
                     <TableCell className="font-medium">
                       <Link
                         href={`/communities/${community.slug || community.id}`}
-                        className="hover:text-primary transition-colors"
+                        className="hover:text-primary-text transition-colors"
                       >
                         {community.title}
                       </Link>

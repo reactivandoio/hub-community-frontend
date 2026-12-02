@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils';
 const PAGE_SIZE = 20;
 
 const TONE: Record<EmailOutcomeTone, string> = {
-  good: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+  good: 'bg-primary/10 text-primary-text',
   neutral: 'bg-muted text-muted-foreground',
   warn: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
   bad: 'bg-destructive/15 text-destructive',

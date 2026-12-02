@@ -10,17 +10,17 @@ import { cn } from '@/lib/utils';
 
 /**
  * Fixed colors on purpose: the PNG must look the same in light and dark theme.
- * Hub palette — emerald #10B981 / purple #8B5CF6 on a deep navy.
+ * Hub palette — Jade, Sol and Tinta from the brand palette on a deep navy.
  */
 const ROLE_BADGE: Record<string, string> = {
-  Participante: 'bg-emerald-500 text-white',
+  Participante: 'bg-brand-jade text-white',
   Líder: 'bg-amber-400 text-slate-950',
-  Mentor: 'bg-violet-500 text-white',
+  Mentor: 'bg-brand-sol text-brand-tinta',
   Voluntário: 'bg-pink-500 text-white',
   Palestrante: 'bg-sky-500 text-white',
   Organizador: 'bg-white text-slate-950',
   // REA-99: the feminine forms wear their role's color.
-  Mentora: 'bg-violet-500 text-white',
+  Mentora: 'bg-brand-sol text-brand-tinta',
   Voluntária: 'bg-pink-500 text-white',
   Organizadora: 'bg-white text-slate-950',
 };
@@ -55,7 +55,7 @@ function PhotoFrame({
 }) {
   return (
     <div
-      className="relative shrink-0 overflow-hidden rounded-2xl bg-slate-800 ring-2 ring-emerald-400/70"
+      className="relative shrink-0 overflow-hidden rounded-2xl bg-slate-800 ring-2 ring-brand-jade-vivo/70"
       style={{ width, height }}
     >
       {photoUrl ? (
@@ -119,7 +119,7 @@ function EventInfo({
 }) {
   const details = (
     <div className={cn('flex min-w-0 flex-col', compact ? 'gap-1' : 'gap-0.5')}>
-      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-300">
+      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-jade-vivo">
         {event.headline ?? 'Me inscrevi no'}
       </span>
       <span
@@ -139,13 +139,13 @@ function EventInfo({
         >
           {event.dateLabel && (
             <span className="flex items-center gap-1">
-              <CalendarDays className="h-3 w-3 text-violet-300" />
+              <CalendarDays className="h-3 w-3 text-brand-jade-vivo" />
               {event.dateLabel}
             </span>
           )}
           {event.placeLabel && (
             <span className="flex items-center gap-1">
-              <MapPin className="h-3 w-3 text-violet-300" />
+              <MapPin className="h-3 w-3 text-brand-jade-vivo" />
               {event.placeLabel}
             </span>
           )}
@@ -226,7 +226,7 @@ export const ShareArtTemplate = forwardRef<
             Hub Community
           </span>
         )}
-        <span className="rounded-full bg-gradient-to-r from-emerald-500 to-violet-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+        <span className="rounded-full bg-brand-jade px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
           Eu vou!
         </span>
       </div>

@@ -269,7 +269,7 @@ export function VotingSessionForm({
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                          <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary-text text-xs font-semibold">
                             {option.pitch_order}
                           </span>
                           <h4 className="font-semibold text-sm">{option.name}</h4>

@@ -207,7 +207,7 @@ export default function AttendanceFormPage() {
   if (eventLoading) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -239,7 +239,7 @@ export default function AttendanceFormPage() {
     if (!isHydrated) {
       return (
         <div className="min-h-[80vh] flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary-text" />
         </div>
       );
     }
@@ -291,7 +291,7 @@ export default function AttendanceFormPage() {
       <Card className="w-full shadow-lg border-primary/10">
         <CardHeader className="text-center space-y-2 pb-8">
           <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-2">
-            <ClipboardCheck className="w-8 h-8 text-primary" />
+            <ClipboardCheck className="w-8 h-8 text-primary-text" />
           </div>
           <CardTitle className="text-3xl font-bold tracking-tight">
             Lista de Presença

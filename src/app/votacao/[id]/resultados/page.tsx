@@ -98,7 +98,7 @@ export default function VotacaoResultadosPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
-        <Loader2 className="h-8 w-8 animate-spin text-primary mb-4" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary-text mb-4" />
         <p className="text-muted-foreground">Apuração dos votos em andamento...</p>
       </div>
     );
@@ -121,7 +121,7 @@ export default function VotacaoResultadosPage() {
       <FadeIn direction="up">
         <div className="container mx-auto py-20 px-4 max-w-2xl text-center">
           <div className="bg-primary/10 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Trophy className="h-12 w-12 text-primary" />
+            <Trophy className="h-12 w-12 text-primary-text" />
           </div>
           <h1 className="text-3xl font-bold mb-4">Votação em Andamento!</h1>
           <p className="text-muted-foreground text-lg mb-8">

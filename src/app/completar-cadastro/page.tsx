@@ -20,7 +20,7 @@ export default function CompletarCadastroPage() {
   if (!isHydrated) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" aria-label="Carregando" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary-text" aria-label="Carregando" />
       </div>
     );
   }
@@ -42,7 +42,7 @@ export default function CompletarCadastroPage() {
       <div className="w-full max-w-sm text-center">
         {complete ? (
           <>
-            <CheckCircle2 className="h-12 w-12 text-primary mx-auto mb-4" aria-hidden="true" />
+            <CheckCircle2 className="h-12 w-12 text-primary-text mx-auto mb-4" aria-hidden="true" />
             <h1 className="text-2xl font-bold text-foreground mb-2">Seus dados estão completos</h1>
             <p className="text-sm text-muted-foreground mb-8">Obrigado! Sua conta continua ativa.</p>
             <Button asChild className="rounded-full">

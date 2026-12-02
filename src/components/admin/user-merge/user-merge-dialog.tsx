@@ -108,7 +108,7 @@ export function UserMergeDialog({ accounts, defaultKeepId, open, onOpenChange, o
                 <RadioGroupItem value={account.id} id={`keep-${account.id}`} />
                 <Label htmlFor={`keep-${account.id}`} className="font-normal break-all">
                   {accountLabel(account)}
-                  {account.id === defaultKeepId ? <span className="ml-2 text-xs text-primary">sugerida</span> : null}
+                  {account.id === defaultKeepId ? <span className="ml-2 text-xs text-primary-text">sugerida</span> : null}
                 </Label>
               </div>
             ))}

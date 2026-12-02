@@ -173,7 +173,7 @@ export default function HistoryDetailPage() {
             </Link>
             <div className="space-y-1">
               <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
-                <FileText className="w-8 h-8 text-primary" />
+                <FileText className="w-8 h-8 text-primary-text" />
                 Relatório: {item.fileName}
               </h1>
               <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -181,7 +181,7 @@ export default function HistoryDetailPage() {
                   <Calendar className="w-4 h-4" />
                   {new Date(item.timestamp).toLocaleString('pt-BR')}
                 </span>
-                <span className="font-bold text-primary">{item.eventName}</span>
+                <span className="font-bold text-primary-text">{item.eventName}</span>
               </div>
             </div>
           </div>

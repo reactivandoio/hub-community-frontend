@@ -154,7 +154,7 @@ export function EventsSection({
               {/* Event Info */}
               <CardContent className="p-4 flex flex-col flex-1">
                 {/* Title */}
-                <h3 className="font-bold text-foreground text-lg leading-snug mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                <h3 className="font-bold text-foreground text-lg leading-snug mb-2 line-clamp-2 group-hover:text-primary-text transition-colors">
                   {typeof event.title === 'string' ? event.title : 'Evento'}
                 </h3>
 

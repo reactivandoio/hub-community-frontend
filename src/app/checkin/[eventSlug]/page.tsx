@@ -120,7 +120,7 @@ export default function CheckinPage() {
         <div className="max-w-lg mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-              <Smartphone className="w-5 h-5 text-primary" />
+              <Smartphone className="w-5 h-5 text-primary-text" />
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight">Credenciamento</h1>
@@ -135,8 +135,8 @@ export default function CheckinPage() {
       {/* Success Toast */}
       {successMessage && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[90vw] max-w-md animate-in fade-in slide-in-from-top-2">
-          <div className="bg-emerald-500/95 backdrop-blur text-white rounded-2xl px-5 py-4 shadow-2xl shadow-emerald-500/25 flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+          <div className="bg-primary/95 backdrop-blur text-primary-foreground rounded-2xl px-5 py-4 shadow-2xl shadow-primary/25 flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-primary-foreground/20 flex items-center justify-center flex-shrink-0">
               <Check className="w-5 h-5" />
             </div>
             <p className="text-sm font-medium">{successMessage}</p>
@@ -159,7 +159,7 @@ export default function CheckinPage() {
             autoComplete="off"
           />
           {loadingSignups && (
-            <Loader2 className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary animate-spin" />
+            <Loader2 className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary-text animate-spin" />
           )}
         </div>
 
@@ -189,7 +189,7 @@ export default function CheckinPage() {
                   key={signup.id}
                   className={`group relative overflow-hidden rounded-2xl border transition-all duration-300 ${
                     checked
-                      ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200/50 dark:border-emerald-800/30'
+                      ? 'bg-primary/10 border-primary/20'
                       : 'bg-card border-border/50 hover:border-primary/30 hover:shadow-md hover:shadow-primary/5'
                   }`}
                 >
@@ -198,12 +198,12 @@ export default function CheckinPage() {
                     <div
                       className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${
                         checked
-                          ? 'bg-emerald-500/15 dark:bg-emerald-500/20'
+                          ? 'bg-primary/10'
                           : 'bg-muted/50'
                       }`}
                     >
                       {checked ? (
-                        <UserCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                        <UserCheck className="w-5 h-5 text-primary-text" />
                       ) : (
                         <span className="text-lg font-bold text-muted-foreground uppercase">
                           {signup.name.charAt(0)}
@@ -215,7 +215,7 @@ export default function CheckinPage() {
                     <div className="flex-1 min-w-0">
                       <p
                         className={`font-semibold truncate ${
-                          checked ? 'text-emerald-700 dark:text-emerald-300' : ''
+                          checked ? 'text-primary-text' : ''
                         }`}
                       >
                         {signup.name}
@@ -230,7 +230,7 @@ export default function CheckinPage() {
 
                     {/* Action */}
                     {checked ? (
-                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary-text">
                         <Check className="w-4 h-4" />
                         <span className="text-xs font-semibold">Check-in feito</span>
                       </div>
@@ -274,7 +274,7 @@ export default function CheckinPage() {
         {!hasSearched && signups.length === 0 && (
           <div className="text-center py-20">
             <div className="w-20 h-20 rounded-3xl bg-primary/5 flex items-center justify-center mx-auto mb-6">
-              <Search className="w-9 h-9 text-primary/40" />
+              <Search className="w-9 h-9 text-primary-text/40" />
             </div>
             <p className="text-base font-medium text-muted-foreground">
               Digite seu nome acima

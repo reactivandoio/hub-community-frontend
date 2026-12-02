@@ -184,7 +184,7 @@ export default function VotacaoPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
-        <Loader2 className="h-8 w-8 animate-spin text-primary mb-4" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary-text mb-4" />
         <p className="text-muted-foreground">Carregando votação...</p>
       </div>
     );
@@ -202,7 +202,7 @@ export default function VotacaoPage() {
   if (session.status === 'closed' || session.status === 'archived') {
     return (
       <div className="container mx-auto py-20 px-4 max-w-2xl text-center">
-        <Trophy className="h-16 w-16 mx-auto text-primary mb-6" />
+        <Trophy className="h-16 w-16 mx-auto text-primary-text mb-6" />
         <h1 className="text-3xl font-bold mb-4">Votação Encerrada</h1>
         <p className="text-muted-foreground">Esta sessão de votação já foi finalizada. Obrigado pela participação!</p>
       </div>
@@ -214,7 +214,7 @@ export default function VotacaoPage() {
       <FadeIn direction="up">
         <div className="container mx-auto py-20 px-4 max-w-2xl text-center">
           <div className="bg-primary/10 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Check className="h-12 w-12 text-primary" />
+            <Check className="h-12 w-12 text-primary-text" />
           </div>
           <h1 className="text-3xl font-bold mb-4">Voto Computado!</h1>
           <p className="text-muted-foreground text-lg">

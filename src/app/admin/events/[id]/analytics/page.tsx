@@ -216,7 +216,7 @@ function CustomTooltip({ active, payload, label }: any) {
 const REFRESH_MS = 30_000;
 
 const PAYMENT_TONE: Record<SignupPaymentTone, string> = {
-  paid: 'text-primary',
+  paid: 'text-primary-text',
   free: 'text-muted-foreground',
   pending: 'text-amber-600 dark:text-amber-400',
   lost: 'text-destructive',
@@ -545,7 +545,7 @@ export default function EventAnalyticsPage() {
         {/* ─── Check-in ────────────────────────────────────────── */}
         <div className="space-y-4">
           <h2 className="text-lg font-semibold flex items-center gap-2">
-            <UserCheck className="w-4 h-4 text-primary" />
+            <UserCheck className="w-4 h-4 text-primary-text" />
             Check-in
             <span className="text-xs font-normal text-muted-foreground">
               atualiza a cada 30s
@@ -737,7 +737,7 @@ export default function EventAnalyticsPage() {
           <Card className="lg:col-span-2 border-border/50">
             <CardHeader className="pb-2">
               <CardTitle className="text-base font-semibold flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-primary" />
+                <TrendingUp className="w-4 h-4 text-primary-text" />
                 Inscrições ao Longo do Tempo
               </CardTitle>
               <CardDescription>
@@ -906,7 +906,7 @@ export default function EventAnalyticsPage() {
             <CardHeader className="flex flex-row items-start justify-between space-y-0">
               <div>
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <UserPlus className="w-4 h-4 text-primary" />
+                  <UserPlus className="w-4 h-4 text-primary-text" />
                   Participantes
                 </CardTitle>
                 <CardDescription className="mt-1.5">
@@ -974,7 +974,7 @@ export default function EventAnalyticsPage() {
                         <TableRow key={index} className="hover:bg-muted/30">
                           <TableCell className="font-medium whitespace-nowrap">
                             <div className="flex items-center gap-2">
-                              <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary shrink-0">
+                              <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary-text shrink-0">
                                 {(signup.name || 'A').charAt(0).toUpperCase()}
                               </div>
                               {signup.name || '—'}
@@ -1025,7 +1025,7 @@ export default function EventAnalyticsPage() {
                           </TableCell>
                           <TableCell className="text-sm whitespace-nowrap">
                             {signup.checked_in ? (
-                              <span className="text-primary font-medium">
+                              <span className="text-primary-text font-medium">
                                 {signup.checked_in_at
                                   ? new Date(signup.checked_in_at).toLocaleTimeString('pt-BR', {
                                       hour: '2-digit',

@@ -32,7 +32,7 @@ export function CookieSettingsModal({
         <DialogHeader>
           <div className="flex items-center gap-3 mb-1">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-              <Cookie className="h-5 w-5 text-primary" />
+              <Cookie className="h-5 w-5 text-primary-text" />
             </div>
             <DialogTitle className="text-xl">
               Configurações de Cookies
@@ -49,14 +49,14 @@ export function CookieSettingsModal({
           <div className="rounded-xl border border-border/50 bg-card p-4">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                  <Lock className="h-4 w-4 text-emerald-500" />
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Lock className="h-4 w-4 text-primary-text" />
                 </div>
                 <h4 className="font-semibold text-sm">Cookies Essenciais</h4>
               </div>
               <Badge
                 variant="secondary"
-                className="text-xs bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                className="text-xs bg-primary/10 text-primary-text border-primary/20"
               >
                 Sempre Ativos
               </Badge>
@@ -133,21 +133,21 @@ export function CookieSettingsModal({
                 mais detalhes, consulte nossa{' '}
                 <Link
                   href="/cookies"
-                  className="text-primary hover:underline font-medium"
+                  className="text-primary-text hover:underline font-medium"
                 >
                   Política de Cookies
                 </Link>
                 ,{' '}
                 <Link
                   href="/privacy"
-                  className="text-primary hover:underline font-medium"
+                  className="text-primary-text hover:underline font-medium"
                 >
                   Política de Privacidade
                 </Link>{' '}
                 e{' '}
                 <Link
                   href="/terms"
-                  className="text-primary hover:underline font-medium"
+                  className="text-primary-text hover:underline font-medium"
                 >
                   Termos de Uso
                 </Link>

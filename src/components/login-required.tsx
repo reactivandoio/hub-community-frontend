@@ -43,7 +43,7 @@ export function LoginRequired({
       <div className="w-full max-w-sm text-center" role="region" aria-labelledby="login-required-title">
         <div className="flex justify-center mb-6">
           <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-            <LogIn className="h-8 w-8 text-primary" aria-hidden="true" />
+            <LogIn className="h-8 w-8 text-primary-text" aria-hidden="true" />
           </div>
         </div>
         <h1 id="login-required-title" className="text-2xl font-bold text-foreground mb-2">

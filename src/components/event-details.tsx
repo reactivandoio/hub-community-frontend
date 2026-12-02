@@ -319,7 +319,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
         <div className="bg-card/80 backdrop-blur-md border border-border/50 rounded-2xl shadow-lg px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-6">
             <div className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-primary" />
+              <Calendar className="h-4 w-4 text-primary-text" />
               <div>
                 <p className="text-xs text-muted-foreground">Data</p>
                 <p className="text-sm font-medium text-foreground">
@@ -344,7 +344,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
             </div>
             <div className="w-px h-8 bg-border/50 hidden sm:block" />
             <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-primary" />
+              <Clock className="h-4 w-4 text-primary-text" />
               <div>
                 <p className="text-xs text-muted-foreground">Horário</p>
                 <p className="text-sm font-medium text-foreground">
@@ -370,7 +370,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
               <>
                 <div className="w-px h-8 bg-border/50 hidden sm:block" />
                 <div className="flex items-center gap-2">
-                  <Wifi className="h-4 w-4 text-primary" />
+                  <Wifi className="h-4 w-4 text-primary-text" />
                   <div>
                     <p className="text-xs text-muted-foreground">Local</p>
                     <p className="text-sm font-medium text-green-400">
@@ -383,7 +383,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
               <>
                 <div className="w-px h-8 bg-border/50 hidden sm:block" />
                 <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-primary" />
+                  <MapPin className="h-4 w-4 text-primary-text" />
                   <div>
                     <p className="text-xs text-muted-foreground">Local</p>
                     <p className="text-sm font-medium text-foreground">
@@ -514,7 +514,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
             <Button
               size="lg"
               variant="outline"
-              className="rounded-full w-full font-semibold border-primary/40 text-primary hover:bg-primary/10"
+              className="rounded-full w-full font-semibold border-primary/40 text-primary-text hover:bg-primary/10"
               onClick={() => router.push(`/events/${event?.slug || slugOrId}/arte`)}
             >
               <ImagePlus className="h-4 w-4 mr-2" />
@@ -528,7 +528,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
                 className="flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 py-2 text-sm text-foreground"
                 data-testid="link-coupon-notice"
               >
-                <Tag className="h-4 w-4 text-primary" />
+                <Tag className="h-4 w-4 text-primary-text" />
                 <span>
                   Cupom <strong className="font-mono">{linkCoupon}</strong> será aplicado na inscrição.
                 </span>
@@ -548,7 +548,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
               <Button
                 size="lg"
                 variant="outline"
-                className="rounded-full w-full font-semibold border-primary/40 text-primary hover:bg-primary/10"
+                className="rounded-full w-full font-semibold border-primary/40 text-primary-text hover:bg-primary/10"
                 onClick={() => router.push(`/events/${event?.slug || slugOrId}/arte`)}
               >
                 <ImagePlus className="h-4 w-4 mr-2" />
@@ -567,7 +567,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-5 flex items-center gap-2.5">
               <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-primary/10">
-                <Calendar className="h-4 w-4 text-primary" />
+                <Calendar className="h-4 w-4 text-primary-text" />
               </div>
               Sobre o Evento
             </h2>
@@ -586,7 +586,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
             <div className="border-t border-border/40" />
             <section>
               <h2 className="text-xl font-semibold text-foreground mb-4 flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
+                <MapPin className="h-5 w-5 text-primary-text" />
                 Localização
               </h2>
               <div className="bg-card/50 border border-border/30 rounded-2xl p-6 max-w-2xl">
@@ -614,7 +614,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="rounded-full border-primary text-primary hover:bg-primary/10"
+                      className="rounded-full border-primary text-primary-text hover:bg-primary/10"
                     >
                       <MapPin className="h-4 w-4 mr-2" />
                       Ver no Google Maps
@@ -630,7 +630,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
         <div className="border-t border-border/40" />
         <section>
           <h2 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2">
-            <Video className="h-5 w-5 text-primary" />
+            <Video className="h-5 w-5 text-primary-text" />
             Programação
           </h2>
           {event.talks &&
@@ -723,7 +723,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
         <div className="border-t border-border/40" />
         <section>
           <h2 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2">
-            <Users className="h-5 w-5 text-primary" />
+            <Users className="h-5 w-5 text-primary-text" />
             Comunidades Organizadoras
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -748,7 +748,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
                       />
                     )}
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors truncate">
+                      <h4 className="font-semibold text-foreground group-hover:text-primary-text transition-colors truncate">
                         {typeof community.title === 'string'
                           ? community.title
                           : 'Comunidade'}
@@ -780,7 +780,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
           <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                <Video className="h-5 w-5 text-primary" />
+                <Video className="h-5 w-5 text-primary-text" />
               </div>
               <div>
                 <h3 className="font-semibold text-foreground">Evento Online</h3>

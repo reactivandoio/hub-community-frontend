@@ -94,7 +94,7 @@ function Person({ user }: { user: AgeReviewUser }) {
   return (
     <>
       {/* REA-52: the user's page (profile and e-mails). */}
-      <GuardedLink href={adminUserHref(user.id)} className="font-medium text-primary hover:underline">
+      <GuardedLink href={adminUserHref(user.id)} className="font-medium text-primary-text hover:underline">
         {user.name || user.username || user.email || '—'}
       </GuardedLink>
       <div className="text-sm text-muted-foreground">{user.email}</div>

@@ -5,7 +5,7 @@ export function EventDetailsSkeleton() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Skeleton */}
-      <div className="relative min-h-64 md:min-h-80 lg:min-h-96 bg-gradient-to-r from-blue-600 to-purple-700">
+      <div className="relative min-h-64 md:min-h-80 lg:min-h-96 bg-brand-noite">
         <div className="relative container mx-auto px-4 sm:px-6 lg:px-4 h-full flex items-center py-8 md:py-12">
           <div className="max-w-4xl w-full">
             <Skeleton className="h-10 w-3/4 mb-4 bg-white/20" />

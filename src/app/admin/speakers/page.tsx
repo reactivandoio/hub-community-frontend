@@ -267,7 +267,7 @@ export default function SpeakersAdminPage() {
                         />
                       ) : (
                         <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                          <Mic className="h-4 w-4 text-primary" />
+                          <Mic className="h-4 w-4 text-primary-text" />
                         </div>
                       )}
                     </TableCell>

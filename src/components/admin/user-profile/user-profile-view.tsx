@@ -23,7 +23,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 function EventLink({ event }: { event?: AdminEventRef | null }) {
   if (!event) return <span className="text-muted-foreground">—</span>;
   return (
-    <GuardedLink href={`/admin/events/${encodeURIComponent(event.id)}`} className="text-primary hover:underline">
+    <GuardedLink href={`/admin/events/${encodeURIComponent(event.id)}`} className="text-primary-text hover:underline">
       {event.title || event.slug || event.id}
     </GuardedLink>
   );

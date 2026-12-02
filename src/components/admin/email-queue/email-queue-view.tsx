@@ -134,7 +134,7 @@ export function EmailQueueView({ queue, onChanged, now = new Date() }: { queue: 
                     <TableRow key={campaign.id}>
                       <TableCell>
                         {campaign.event_slug ? (
-                          <GuardedLink href={`/admin/events/${encodeURIComponent(campaign.event_slug)}/email`} className="font-medium text-primary hover:underline">
+                          <GuardedLink href={`/admin/events/${encodeURIComponent(campaign.event_slug)}/email`} className="font-medium text-primary-text hover:underline">
                             {campaign.event_title || campaign.event_slug}
                           </GuardedLink>
                         ) : (campaign.event_title || '—')}
@@ -215,7 +215,7 @@ export function EmailQueueView({ queue, onChanged, now = new Date() }: { queue: 
             <ul className="space-y-1 text-sm">
               {dob.items.map((user) => (
                 <li key={user.id} className="flex flex-wrap gap-x-2">
-                  <GuardedLink href={adminUserHref(user.id)} className="font-medium text-primary hover:underline">
+                  <GuardedLink href={adminUserHref(user.id)} className="font-medium text-primary-text hover:underline">
                     {user.name || user.username || user.email}
                   </GuardedLink>
                   <span className="text-muted-foreground">

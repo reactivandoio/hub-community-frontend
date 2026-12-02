@@ -35,8 +35,8 @@ export function InstallBanner() {
     <div
       className="w-full animate-in slide-in-from-top-2 fade-in duration-500"
     >
-      <div className="bg-gradient-to-r from-violet-600/10 via-indigo-600/10 to-blue-600/10 border border-violet-500/20 rounded-2xl p-4 flex items-start gap-3 backdrop-blur-sm">
-        <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-violet-500/15 text-violet-500 flex-shrink-0 mt-0.5">
+      <div className="bg-secondary border border-border rounded-2xl p-4 flex items-start gap-3 backdrop-blur-sm">
+        <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary-text flex-shrink-0 mt-0.5">
           <Smartphone className="h-5 w-5" />
         </div>
 
@@ -108,7 +108,7 @@ export function InstallAppRow({ onClick }: { onClick?: () => void }) {
       className="w-full px-5 sm:px-6 py-4 flex items-center gap-4 border-t border-border/40 hover:bg-accent/50 transition-colors duration-200 text-left"
       onClick={handleClick}
     >
-      <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-violet-500/10 text-violet-500 flex-shrink-0">
+      <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-secondary text-foreground flex-shrink-0">
         <Smartphone className="h-5 w-5" />
       </div>
       <div className="flex-1 min-w-0">

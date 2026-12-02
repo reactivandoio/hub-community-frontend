@@ -73,7 +73,7 @@ export function PastEventsSection() {
                 </Badge>
               </div>
               <CardContent className="p-4 flex flex-col flex-1">
-                <h3 className="font-bold text-foreground text-lg leading-snug mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                <h3 className="font-bold text-foreground text-lg leading-snug mb-2 line-clamp-2 group-hover:text-primary-text transition-colors">
                   {typeof event.title === 'string' ? event.title : 'Evento'}
                 </h3>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground mb-3">

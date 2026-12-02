@@ -350,7 +350,7 @@ export default function UsersAdminPage() {
                           <TableRow key={row.id}>
                             <TableCell>
                               {/* REA-52: the user's page (profile and e-mails). */}
-                              <GuardedLink href={adminUserHref(row.id)} className="font-medium text-primary hover:underline">
+                              <GuardedLink href={adminUserHref(row.id)} className="font-medium text-primary-text hover:underline">
                                 {row.name || row.username || row.email || '—'}
                               </GuardedLink>
                               <div className="text-sm text-muted-foreground">{row.email}</div>

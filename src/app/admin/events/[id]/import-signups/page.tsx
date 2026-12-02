@@ -399,8 +399,8 @@ export default function ImportSignupsPage() {
               onClick={() => setMode('manual')}
               className="text-left bg-card border border-border rounded-2xl p-8 hover:border-primary/50 hover:shadow-md transition-all group"
             >
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-5 group-hover:bg-emerald-500/15 transition-colors">
-                <UserPlus className="w-7 h-7 text-emerald-600" />
+              <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors">
+                <UserPlus className="w-7 h-7 text-primary-text" />
               </div>
               <h2 className="text-lg font-semibold mb-2">Inscrição Manual</h2>
               <p className="text-sm text-muted-foreground">
@@ -413,8 +413,8 @@ export default function ImportSignupsPage() {
               onClick={() => setMode('cpf')}
               className="text-left bg-card border border-border rounded-2xl p-8 hover:border-primary/50 hover:shadow-md transition-all group"
             >
-              <div className="w-14 h-14 rounded-2xl bg-violet-500/10 flex items-center justify-center mb-5 group-hover:bg-violet-500/15 transition-colors">
-                <IdCard className="w-7 h-7 text-violet-600" />
+              <div className="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center mb-5 group-hover:bg-secondary transition-colors">
+                <IdCard className="w-7 h-7 text-foreground" />
               </div>
               <h2 className="text-lg font-semibold mb-2">Atualizar CPFs</h2>
               <p className="text-sm text-muted-foreground">
@@ -437,7 +437,7 @@ export default function ImportSignupsPage() {
               <Card>
                 <CardHeader className="pb-3">
                   <CardTitle className="text-base flex items-center gap-2">
-                    <Package className="w-4 h-4 text-primary" />
+                    <Package className="w-4 h-4 text-primary-text" />
                     Produto/Lote
                   </CardTitle>
                 </CardHeader>
@@ -478,7 +478,7 @@ export default function ImportSignupsPage() {
               <Card>
                 <CardHeader className="pb-3">
                   <CardTitle className="text-base flex items-center gap-2">
-                    <UserPlus className="w-4 h-4 text-primary" />
+                    <UserPlus className="w-4 h-4 text-primary-text" />
                     Dados do Participante
                   </CardTitle>
                   <CardDescription>
@@ -591,13 +591,13 @@ export default function ImportSignupsPage() {
                           key={index}
                           className={`p-3 rounded-xl border text-sm ${
                             signup.success
-                              ? 'bg-emerald-50/50 border-emerald-200/50 dark:bg-emerald-950/10 dark:border-emerald-800/30'
+                              ? 'bg-primary/10 border-primary/20'
                               : 'bg-destructive/5 border-destructive/20'
                           }`}
                         >
                           <div className="flex items-start gap-2">
                             {signup.success ? (
-                              <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-primary-text mt-0.5 shrink-0" />
                             ) : (
                               <XCircle className="w-4 h-4 text-destructive mt-0.5 shrink-0" />
                             )}
@@ -648,7 +648,7 @@ export default function ImportSignupsPage() {
                         isActive
                           ? 'bg-primary text-primary-foreground'
                           : isDone
-                          ? 'bg-emerald-500/10 text-emerald-600'
+                          ? 'bg-primary/10 text-primary-text'
                           : 'bg-muted text-muted-foreground'
                       }`}
                     >
@@ -665,7 +665,7 @@ export default function ImportSignupsPage() {
               <Card className="border-dashed border-2">
                 <CardContent className="flex flex-col items-center justify-center py-16">
                   <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
-                    <Upload className="w-8 h-8 text-primary" />
+                    <Upload className="w-8 h-8 text-primary-text" />
                   </div>
                   <h2 className="text-lg font-semibold mb-2">Upload do CSV</h2>
                   <p className="text-sm text-muted-foreground text-center max-w-md mb-6">
@@ -691,7 +691,7 @@ export default function ImportSignupsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-base flex items-center gap-2">
-                    <Package className="w-4 h-4 text-primary" />
+                    <Package className="w-4 h-4 text-primary-text" />
                     Selecionar Produto/Lote
                   </CardTitle>
                   <CardDescription>
@@ -775,7 +775,7 @@ export default function ImportSignupsPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-base flex items-center gap-2">
-                    <FileSpreadsheet className="w-4 h-4 text-primary" />
+                    <FileSpreadsheet className="w-4 h-4 text-primary-text" />
                     Mapeamento de Colunas
                   </CardTitle>
                   <CardDescription>
@@ -798,7 +798,7 @@ export default function ImportSignupsPage() {
                         </SelectContent>
                       </Select>
                       {mapping.name && (
-                        <p className="text-xs text-emerald-600 flex items-center gap-1"><Check className="w-3 h-3" /> Auto-detectado</p>
+                        <p className="text-xs text-primary-text flex items-center gap-1"><Check className="w-3 h-3" /> Auto-detectado</p>
                       )}
                     </div>
                     <div className="space-y-2">
@@ -856,9 +856,9 @@ export default function ImportSignupsPage() {
                     <div className="text-2xl font-bold text-blue-700">{mappedData.filter((d) => d.email).length}</div>
                     <div className="text-[10px] uppercase font-bold text-blue-600 tracking-wider mt-1">Com e-mail</div>
                   </div>
-                  <div className="bg-purple-500/10 p-4 rounded-xl border border-purple-500/20 text-center">
-                    <div className="text-2xl font-bold text-purple-700">{mappedData.filter((d) => d.phone_number).length}</div>
-                    <div className="text-[10px] uppercase font-bold text-purple-600 tracking-wider mt-1">Com telefone</div>
+                  <div className="bg-secondary p-4 rounded-xl border border-border text-center">
+                    <div className="text-2xl font-bold text-foreground">{mappedData.filter((d) => d.phone_number).length}</div>
+                    <div className="text-[10px] uppercase font-bold text-foreground tracking-wider mt-1">Com telefone</div>
                   </div>
                   <div className="bg-amber-500/10 p-4 rounded-xl border border-amber-500/20 text-center">
                     <div className="text-2xl font-bold text-amber-700">{selectedBatch?.product.name || '—'}</div>
@@ -909,7 +909,7 @@ export default function ImportSignupsPage() {
                       <Button variant="outline" onClick={() => setStep('map')} className="gap-2">
                         <ArrowLeft className="w-4 h-4" /> Voltar
                       </Button>
-                      <Button onClick={handleImport} className="gap-2 bg-emerald-600 hover:bg-emerald-700">
+                      <Button onClick={handleImport} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground">
                         <Download className="w-4 h-4" /> Importar {mappedData.length} Inscrições
                       </Button>
                     </div>
@@ -924,7 +924,7 @@ export default function ImportSignupsPage() {
                 <CardContent className="flex flex-col items-center justify-center py-20">
                   <div className="relative mb-6">
                     <div className="absolute inset-0 rounded-full bg-primary/20 blur-xl animate-pulse" />
-                    <Loader2 className="w-12 h-12 animate-spin text-primary relative" />
+                    <Loader2 className="w-12 h-12 animate-spin text-primary-text relative" />
                   </div>
                   <h2 className="text-lg font-semibold mb-2">Importando inscrições...</h2>
                   <p className="text-sm text-muted-foreground">
@@ -939,14 +939,14 @@ export default function ImportSignupsPage() {
               <Card
                 className={
                   importResult.success
-                    ? 'border-emerald-200/50 bg-emerald-50/30 dark:border-emerald-800/30 dark:bg-emerald-950/10'
+                    ? 'border-primary/20 bg-primary/10'
                     : 'border-destructive/30 bg-destructive/5'
                 }
               >
                 <CardContent className="flex flex-col items-center justify-center py-12">
                   {importResult.success ? (
-                    <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 flex items-center justify-center mb-6">
-                      <CheckCircle2 className="w-8 h-8 text-emerald-600" />
+                    <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
+                      <CheckCircle2 className="w-8 h-8 text-primary-text" />
                     </div>
                   ) : (
                     <div className="w-16 h-16 rounded-2xl bg-destructive/15 flex items-center justify-center mb-6">
@@ -960,9 +960,9 @@ export default function ImportSignupsPage() {
                     {importResult.message}
                   </p>
                   <div className="grid grid-cols-2 gap-4 mb-6 w-full max-w-sm">
-                    <div className="bg-emerald-500/10 p-4 rounded-xl border border-emerald-500/20 text-center">
-                      <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">{importResult.imported_count}</div>
-                      <div className="text-[10px] uppercase font-bold text-emerald-600 dark:text-emerald-400 tracking-wider mt-1">Importados</div>
+                    <div className="bg-primary/10 p-4 rounded-xl border border-primary/20 text-center">
+                      <div className="text-2xl font-bold text-primary-text">{importResult.imported_count}</div>
+                      <div className="text-[10px] uppercase font-bold text-primary-text tracking-wider mt-1">Importados</div>
                     </div>
                     <div className="bg-amber-500/10 p-4 rounded-xl border border-amber-500/20 text-center">
                       <div className="text-2xl font-bold text-amber-700 dark:text-amber-400">{importResult.skipped_count}</div>

@@ -137,7 +137,7 @@ export function SignupPixPayment({
         href={refund.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 text-primary underline underline-offset-2"
+        className="inline-flex items-center gap-1 text-primary-text underline underline-offset-2"
       >
         <MessageCircle className="h-3 w-3" />
         WhatsApp do suporte
@@ -185,7 +185,7 @@ export function SignupPixPayment({
       <div className="space-y-2">
         <h2 className="text-xl font-bold text-foreground">Pagamento pendente</h2>
         {value ? (
-          <p className="text-2xl font-bold text-primary" data-testid="payment-value">
+          <p className="text-2xl font-bold text-primary-text" data-testid="payment-value">
             {formatCents(value)}
           </p>
         ) : null}
