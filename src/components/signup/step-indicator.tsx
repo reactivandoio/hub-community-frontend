@@ -17,7 +17,7 @@ export function StepIndicator({ step, paid }: { step: IndicatorStep; paid: boole
   const index = Math.max(0, steps.indexOf(step));
   const text = `Etapa ${index + 1} de ${steps.length}`;
   return (
-    <div className="space-y-2" data-testid="step-indicator">
+    <div className="mb-4 space-y-2" data-testid="step-indicator">
       <p className="text-sm text-muted-foreground">{text}</p>
       <div
         role="progressbar"

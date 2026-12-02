@@ -11,6 +11,8 @@ import { createPortal } from 'react-dom';
 export const BOTTOM_SLOT_BODY_CLASS = 'has-bottom-slot';
 
 let slotElement: HTMLElement | null = null;
+/** Mounted portals that reserve room; the body class stays while there is at least one. */
+let activePortals = 0;
 const listeners = new Set<() => void>();
 
 function setSlotElement(el: HTMLElement | null) {
@@ -39,8 +41,11 @@ export function BottomSlotPortal({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!target) return;
-    document.body.classList.add(BOTTOM_SLOT_BODY_CLASS);
-    return () => document.body.classList.remove(BOTTOM_SLOT_BODY_CLASS);
+    // Counted, so one portal unmounting does not remove the room another one still needs.
+    if (activePortals++ === 0) document.body.classList.add(BOTTOM_SLOT_BODY_CLASS);
+    return () => {
+      if (--activePortals === 0) document.body.classList.remove(BOTTOM_SLOT_BODY_CLASS);
+    };
   }, [target]);
 
   return target ? createPortal(children, target) : null;

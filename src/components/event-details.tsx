@@ -239,10 +239,12 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
     slotsLeft: slotsLeft(event.max_slots, event.signups_count),
     cta,
     ended: eventHasPassed,
+    start_date: event.start_date,
     onNavigate: onCtaNavigate,
   };
-  // A past event keeps the top button only: no bar, no side card (and no empty column), no repeat.
-  const showAside = signupBarVisible(cta, eventHasPassed, 'aside');
+  // A past event, or one with no signup at all, keeps the top button only: no bar, no side card
+  // (and no empty column), no repeat after the description.
+  const showSignupExtras = signupBarVisible(cta, eventHasPassed);
 
   // Talk occur_date is stored as local Brazil time but incorrectly tagged as UTC — strip Z
   const parseTalkDate = (isoStr: string) =>
@@ -419,7 +421,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
       </div>
 
       {/* Phones and tablets: price + "Quero ir" fixed above the bottom navigation (same container). */}
-      {signupBarVisible(cta, eventHasPassed, 'mobile') && (
+      {showSignupExtras && (
         <BottomSlotPortal>
           <SignupBar {...signupBarProps} variant="mobile" />
         </BottomSlotPortal>
@@ -429,7 +431,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
       <div
         className={cn(
           'container mx-auto px-4 pb-16',
-          showAside && 'lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8',
+          showSignupExtras && 'lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8',
         )}
       >
       <div className="min-w-0 space-y-12">
@@ -450,7 +452,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
               </div>
             </div>
             {/* The signup button again, for whoever read all the way down. */}
-            {!eventHasPassed && (
+            {showSignupExtras && (
               <div className="mt-6 max-w-4xl">
                 <SignupCtaButton cta={cta} onNavigate={onCtaNavigate} className="w-full sm:w-auto sm:px-8" />
               </div>
@@ -636,7 +638,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
           </div>
         </section>
       </div>
-      {showAside && <SignupBar {...signupBarProps} variant="aside" />}
+      {showSignupExtras && <SignupBar {...signupBarProps} variant="aside" />}
       </div>
 
       {/* Online Event Call Link for signed-up users */}

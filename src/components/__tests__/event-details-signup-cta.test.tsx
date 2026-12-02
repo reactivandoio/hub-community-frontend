@@ -162,4 +162,22 @@ describe('EventDetails (REA-101 botões de inscrição)', () => {
       expect(link).toHaveAttribute('target', '_blank');
     }
   });
+
+  it('sem inscrição interna nem link: só um botão desabilitado "Inscrição indisponível" no topo', () => {
+    Object.assign(event, { products: [], subscription_link: null, description: 'Um encontro sobre React.' });
+    renderPage();
+    const buttons = screen.getAllByRole('button', { name: 'Inscrição indisponível' });
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]).toBeDisabled();
+    expect(queroIr()).toHaveLength(0);
+    // No mobile bar, no side card, no repeated button, no empty column.
+    expect(document.getElementById('bottom-slot')).toBeEmptyDOMElement();
+    expect(document.body).not.toHaveClass('has-bottom-slot');
+    expect(screen.queryByRole('complementary', { name: 'Inscrição' })).toBeNull();
+    const about = screen.getByRole('heading', { name: 'Sobre o Evento' }).closest('section')!;
+    expect(within(about).queryByRole('button', { name: 'Inscrição indisponível' })).toBeNull();
+    expect(signupGrid()).toBeNull();
+    // It never had a signup, so it was never "closed".
+    expect(screen.queryByText(/encerrad/i)).toBeNull();
+  });
 });

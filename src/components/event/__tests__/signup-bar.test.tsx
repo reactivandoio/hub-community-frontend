@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { SignupBar, SignupCtaButton } from '@/components/event/signup-bar';
+import { SignupBar, SignupCtaButton, signupBarVisible } from '@/components/event/signup-bar';
 import { signupCta } from '@/lib/signup-cta';
 
 const ctaInput = {
@@ -12,7 +12,12 @@ const ctaInput = {
   summary: { kind: 'free' } as const,
   coupon: null,
 };
-const base = { summary: { kind: 'free' } as const, cta: signupCta(ctaInput), ended: false };
+const base = {
+  summary: { kind: 'free' } as const,
+  cta: signupCta(ctaInput),
+  ended: false,
+  start_date: '2027-01-25T21:30:00.000Z',
+};
 
 describe('SignupBar', () => {
   it('mostra preço, vagas e "Quero ir"', () => {
@@ -45,21 +50,25 @@ describe('SignupBar', () => {
     rerender(<SignupBar {...base} variant="aside" />);
     expect(container.firstChild).toHaveClass('hidden', 'lg:block', 'sticky');
   });
-  it('sem inscrição nenhuma: a barra do celular some e o card só traz o botão desabilitado', () => {
+  it('sem inscrição nenhuma: nem barra do celular nem card lateral', () => {
     const closed = signupCta({ ...ctaInput, hasInternalRegistration: false, summary: null });
     const { container, rerender } = render(<SignupBar {...base} summary={null} cta={closed} variant="mobile" />);
     expect(container).toBeEmptyDOMElement();
     rerender(<SignupBar {...base} summary={null} cta={closed} variant="aside" />);
-    expect(screen.queryByRole('link')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Inscrições encerradas' })).toBeDisabled();
-    // The label is the button's; the card does not repeat it as a price line.
-    expect(screen.getAllByText('Inscrições encerradas')).toHaveLength(1);
+    expect(container).toBeEmptyDOMElement();
+    expect(signupBarVisible(closed, false)).toBe(false);
   });
   it('resumo "closed" com inscrição interna: botão ativo e nenhuma linha "encerradas"', () => {
     const cta = signupCta({ ...ctaInput, summary: { kind: 'closed' } });
     render(<SignupBar {...base} summary={{ kind: 'closed' }} cta={cta} variant="aside" />);
     expect(screen.getByRole('link', { name: /Quero ir/ })).toHaveAttribute('href', '/events/x/signup');
     expect(screen.queryByText(/encerradas/)).toBeNull();
+  });
+  it('sem linha de preço, a barra do celular mostra a data e a hora curtas (horário de São Paulo)', () => {
+    const cta = signupCta({ ...ctaInput, summary: { kind: 'closed' } });
+    render(<SignupBar {...base} summary={{ kind: 'closed' }} cta={cta} variant="mobile" />);
+    const date = screen.getByText('Seg, 25 jan · 18:30');
+    expect(date).toHaveClass('font-display', 'text-base', 'font-semibold', 'text-foreground');
   });
   it('sem resumo de preço mostra "Inscrições abertas"', () => {
     const external = signupCta({ ...ctaInput, hasInternalRegistration: false, summary: null, subscriptionLink: 'https://sympla.com/e' });
@@ -82,6 +91,6 @@ describe('SignupCtaButton', () => {
   });
   it('sem destino fica desabilitado', () => {
     render(<SignupCtaButton cta={signupCta({ ...ctaInput, hasInternalRegistration: false, summary: null })} />);
-    expect(screen.getByRole('button', { name: 'Inscrições encerradas' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Inscrição indisponível' })).toBeDisabled();
   });
 });

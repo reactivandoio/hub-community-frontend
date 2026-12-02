@@ -30,11 +30,9 @@ interface EventHeroProps {
   children?: ReactNode;
 }
 
-function formatBadge(event: HeroEvent): string | null {
-  if (event.is_online && event.location) return 'Híbrido';
-  if (event.is_online) return 'Online';
-  if (event.location) return 'Presencial';
-  return null;
+// The page's rule before REA-101: is_online decides, nothing is inferred from the location.
+function formatBadge(event: HeroEvent): string {
+  return event.is_online ? 'Online' : 'Presencial';
 }
 
 export function EventHero({ event, onOpenImage, price: priceOverride, children }: EventHeroProps) {
@@ -72,11 +70,9 @@ export function EventHero({ event, onOpenImage, price: priceOverride, children }
 
       <div className="mt-6 max-w-4xl space-y-4">
         <h1 className="font-display text-3xl font-bold text-foreground md:text-4xl">{title}</h1>
-        {badge && (
-          <span className="inline-block rounded-full bg-secondary px-3 py-1 text-[13px] font-semibold text-secondary-foreground">
-            {badge}
-          </span>
-        )}
+        <span className="inline-block rounded-full bg-secondary px-3 py-1 text-[13px] font-semibold text-secondary-foreground">
+          {badge}
+        </span>
         <ul className="space-y-1.5 text-sm text-foreground">
           <li className="flex items-center gap-2">
             <Calendar className="h-4 w-4 shrink-0 text-primary-text" aria-hidden />

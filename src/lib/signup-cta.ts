@@ -33,7 +33,8 @@ export interface SignupCtaInput {
  *   (and the BFF fills them with defaults), so internal registration always means "open";
  * - a past event stays open too (late signups, guests resuming at /signup). `ended` only hides
  *   the bar, the side card and the repeated button (see signupBarVisible).
- * Only "no internal registration and no external link" is disabled, as before.
+ * Only "no internal registration and no external link" is disabled, as before. That event never had
+ * a signup, so it is "indisponível", never "encerradas", and only the top button shows it.
  */
 export function signupCta(i: SignupCtaInput): SignupCta {
   if (i.signedUp) {
@@ -45,7 +46,7 @@ export function signupCta(i: SignupCtaInput): SignupCta {
   if (i.subscriptionLink) {
     return { kind: 'external', label: 'Quero ir', href: i.subscriptionLink, external: true };
   }
-  return { kind: 'closed', label: 'Inscrições encerradas', href: null, external: false };
+  return { kind: 'closed', label: 'Inscrição indisponível', href: null, external: false };
 }
 
 /** The signup click is the move toward signing up; "Ver minha inscrição" is not one. */

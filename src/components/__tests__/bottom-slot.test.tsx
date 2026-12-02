@@ -23,6 +23,32 @@ describe('BottomSlot', () => {
     expect(document.body).not.toHaveClass(BOTTOM_SLOT_BODY_CLASS);
   });
 
+  it('com dois portais, o espaço só sai quando o último desmonta', () => {
+    const { rerender, unmount } = render(
+      <>
+        <BottomSlotTarget />
+        <BottomSlotPortal>
+          <p>a</p>
+        </BottomSlotPortal>
+        <BottomSlotPortal>
+          <p>b</p>
+        </BottomSlotPortal>
+      </>,
+    );
+    expect(document.body).toHaveClass(BOTTOM_SLOT_BODY_CLASS);
+    rerender(
+      <>
+        <BottomSlotTarget />
+        <BottomSlotPortal>
+          <p>a</p>
+        </BottomSlotPortal>
+      </>,
+    );
+    expect(document.body).toHaveClass(BOTTOM_SLOT_BODY_CLASS);
+    unmount();
+    expect(document.body).not.toHaveClass(BOTTOM_SLOT_BODY_CLASS);
+  });
+
   it('não renderiza nada sem o slot (ex.: no admin, sem a navegação pública)', () => {
     render(
       <BottomSlotPortal>

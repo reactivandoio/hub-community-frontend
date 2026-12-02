@@ -28,9 +28,9 @@ describe('signupCta', () => {
       signupCta({ ...base, hasInternalRegistration: false, summary: null, subscriptionLink: 'https://sympla.com/e' }),
     ).toEqual({ kind: 'external', label: 'Quero ir', href: 'https://sympla.com/e', external: true });
   });
-  it('sem inscrição interna nem link: encerrado, sem destino', () => {
+  it('sem inscrição interna nem link: indisponível (nunca "encerradas"), sem destino', () => {
     expect(signupCta({ ...base, hasInternalRegistration: false, summary: null })).toEqual({
-      kind: 'closed', label: 'Inscrições encerradas', href: null, external: false,
+      kind: 'closed', label: 'Inscrição indisponível', href: null, external: false,
     });
   });
   it('lotes com datas vencidas não bloqueiam: a inscrição interna decide (o BFF ignora as datas)', () => {

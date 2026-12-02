@@ -58,6 +58,10 @@ describe('HostedBy', () => {
     render(<HostedBy communities={[{ id: '42', title: 'Sem Slug' }]} />);
     expect(screen.getByRole('link', { name: 'Sem Slug' })).toHaveAttribute('href', '/communities/42');
   });
+  it('comunidade com slug vazio linka pelo id', () => {
+    render(<HostedBy communities={[{ id: '7', slug: '', title: 'Slug Vazio' }]} />);
+    expect(screen.getByRole('link', { name: 'Slug Vazio' })).toHaveAttribute('href', '/communities/7');
+  });
   it('não renderiza sem comunidades', () => {
     const { container } = render(<HostedBy communities={[]} />);
     expect(container).toBeEmptyDOMElement();
@@ -107,11 +111,14 @@ describe('EventHero', () => {
     expect(screen.getByText('Gratuito')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'acao' })).toBeInTheDocument();
   });
-  it('selo Híbrido e Online', () => {
+  it('selo segue a regra antiga: is_online → Online, senão Presencial (sem "Híbrido")', () => {
     const { rerender } = render(<EventHero event={{ ...base, is_online: true, location: { title: 'X' } }} onOpenImage={() => {}} />);
-    expect(screen.getByText('Híbrido')).toBeInTheDocument();
+    expect(screen.getByText('Online')).toBeInTheDocument();
+    expect(screen.queryByText('Híbrido')).toBeNull();
     rerender(<EventHero event={{ ...base, is_online: true }} onOpenImage={() => {}} />);
     expect(screen.getByText('Online')).toBeInTheDocument();
+    rerender(<EventHero event={{ ...base, is_online: false, location: null }} onOpenImage={() => {}} />);
+    expect(screen.getByText('Presencial')).toBeInTheDocument();
   });
   it('"Quem vai" só com signups_count >= 10', () => {
     const { rerender } = render(<EventHero event={{ ...base, signups_count: 9 }} onOpenImage={() => {}} />);

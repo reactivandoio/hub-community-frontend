@@ -17,6 +17,11 @@ describe('StepIndicator', () => {
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', text);
   });
 
+  it('deixa espaço antes do título da etapa', () => {
+    render(<StepIndicator step="select" paid={false} />);
+    expect(screen.getByTestId('step-indicator')).toHaveClass('mb-4');
+  });
+
   it('etapa de pagamento num evento gratuito não passa do fim', () => {
     render(<StepIndicator step="payment" paid={false} />);
     expect(screen.getByText('Etapa 1 de 3')).toBeInTheDocument();

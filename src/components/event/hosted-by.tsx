@@ -8,7 +8,7 @@ export function HostedBy({ communities }: { communities: { id: string; title: st
       <ul className="mt-1 space-y-1">
         {communities.map((c) => (
           <li key={c.id}>
-            <Link href={`/communities/${c.slug ?? c.id}`} className="font-semibold text-secondary-foreground hover:underline">
+            <Link href={`/communities/${c.slug || c.id}`} className="font-semibold text-secondary-foreground hover:underline">
               {c.title}
             </Link>
           </li>

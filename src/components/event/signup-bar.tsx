@@ -56,15 +56,29 @@ interface SignupBarProps {
   slotsLeft?: number | null;
   cta: SignupCta;
   ended: boolean;
+  /** Event start; the mobile bar shows it when there is no price line. */
+  start_date: string;
   variant: 'mobile' | 'aside';
   onNavigate?: () => void;
 }
 
-/** Whether `SignupBar` renders anything; the page uses it to reserve room only when the bar is there. */
-export function signupBarVisible(cta: SignupCta, ended: boolean, variant: SignupBarProps['variant']): boolean {
-  if (ended) return false;
-  // A fixed bar that can only say "closed" just eats the screen; the side card still says it.
-  return !(variant === 'mobile' && cta.kind === 'closed');
+/**
+ * Whether the bar, the side card and the repeated button after the description exist. Not once the
+ * event is over, and not when there is no signup at all: the top button alone says "indisponível".
+ */
+export function signupBarVisible(cta: SignupCta, ended: boolean): boolean {
+  return !ended && cta.kind !== 'closed';
+}
+
+const TZ = 'America/Sao_Paulo';
+
+/** "Seg, 25 jan · 18:30", in São Paulo time. */
+export function shortDateTime(iso: string): string {
+  const d = new Date(iso);
+  const part = (o: Intl.DateTimeFormatOptions) => d.toLocaleString('pt-BR', { timeZone: TZ, ...o }).replace('.', '');
+  const weekday = part({ weekday: 'short' });
+  const time = d.toLocaleTimeString('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+  return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)}, ${part({ day: 'numeric' })} ${part({ month: 'short' })} · ${time}`;
 }
 
 /**
@@ -72,14 +86,16 @@ export function signupBarVisible(cta: SignupCta, ended: boolean, variant: Signup
  * `BottomSlotPortal`, stacked above the navigation) and a sticky side card from `lg` up.
  * Nothing once the event is over. Not animated: it must never delay the action.
  */
-export function SignupBar({ summary, slotsLeft, cta, ended, variant, onNavigate }: SignupBarProps) {
-  if (!signupBarVisible(cta, ended, variant)) return null;
+export function SignupBar({ summary, slotsLeft, cta, ended, start_date, variant, onNavigate }: SignupBarProps) {
+  if (!signupBarVisible(cta, ended)) return null;
 
   // Never the button's own label again, and never "encerradas" beside an active button.
   const price = signupPriceLine(summary) ?? (summary === null && cta.href ? 'Inscrições abertas' : null);
-  const info = (price || slotsLeft != null) && (
+  // On a phone the left side is never blank: without a price, the date and time.
+  const headline = price ?? (variant === 'mobile' && slotsLeft == null ? shortDateTime(start_date) : null);
+  const info = (headline || slotsLeft != null) && (
     <div className="min-w-0 leading-tight">
-      {price && <p className="font-display text-base font-semibold text-foreground">{price}</p>}
+      {headline && <p className="font-display text-base font-semibold text-foreground">{headline}</p>}
       {slotsLeft != null && (
         <p className="mt-0.5 text-sm text-muted-foreground">
           {slotsLeft} {slotsLeft === 1 ? 'vaga' : 'vagas'}
