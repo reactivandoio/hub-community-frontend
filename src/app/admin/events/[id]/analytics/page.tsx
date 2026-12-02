@@ -222,14 +222,14 @@ const PAYMENT_TONE: Record<SignupPaymentTone, string> = {
   free: 'text-muted-foreground',
   pending: 'text-amber-600 dark:text-amber-400',
   lost: 'text-destructive',
-  manual: 'text-secondary',
+  manual: 'text-primary-text',
 };
 
 /** "Aprovada manualmente" plus who and when (REA-34), small, under the label. */
 function ManualApprovalBadge({ label, note }: { label: string; note: string }) {
   return (
     <div title={note ? `Aprovada manualmente ${note}` : undefined}>
-      <span className="inline-flex items-center rounded-full bg-secondary/15 px-2 py-0.5 text-xs font-medium text-secondary">
+      <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary-text">
         {label}
       </span>
       {note && <span className="block text-[11px] font-normal text-muted-foreground mt-0.5">{note}</span>}

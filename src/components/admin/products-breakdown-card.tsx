@@ -35,7 +35,7 @@ export function ProductsBreakdownCard({ products }: { products: ProductAnalytics
     <Card className="border-border/50">
       <CardHeader>
         <CardTitle className="text-base font-semibold flex items-center gap-2">
-          <Ticket className="w-4 h-4 text-secondary" />
+          <Ticket className="w-4 h-4 text-primary-text" />
           Produtos e Lotes
         </CardTitle>
         <CardDescription>Vendas e receita por produto/lote</CardDescription>

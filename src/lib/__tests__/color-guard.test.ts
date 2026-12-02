@@ -25,4 +25,9 @@ describe('guarda de cores (REA-101)', () => {
     const offenders = all.filter((f) => /\btext-primary(?![-\w])/.test(readFileSync(f, 'utf8')));
     expect(offenders.map((f) => path.relative(SRC, f))).toEqual([]);
   });
+
+  it('sem text/fill/stroke-secondary (Névoa não tem contraste como cor de texto)', () => {
+    const offenders = all.filter((f) => /\b(text|fill|stroke)-secondary(?![-\w])/.test(readFileSync(f, 'utf8')));
+    expect(offenders.map((f) => path.relative(SRC, f))).toEqual([]);
+  });
 });

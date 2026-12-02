@@ -125,7 +125,7 @@ export default function AboutPage() {
             <div className="max-w-3xl">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center">
-                  <Info className="h-5 w-5 text-secondary" />
+                  <Info className="h-5 w-5 text-primary-text" />
                 </div>
                 <h1 className="text-3xl font-bold text-foreground">
                   Sobre o Hub Community
@@ -255,8 +255,8 @@ export default function AboutPage() {
         <AnimateOnScroll>
           <section className="mb-20">
             <div className="flex items-center gap-2 mb-2">
-              <Users className="h-5 w-5 text-secondary" />
-              <span className="text-sm font-semibold text-secondary uppercase tracking-wider">
+              <Users className="h-5 w-5 text-primary-text" />
+              <span className="text-sm font-semibold text-primary-text uppercase tracking-wider">
                 Equipe
               </span>
             </div>

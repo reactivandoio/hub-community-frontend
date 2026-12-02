@@ -64,7 +64,7 @@ export default function CommunitiesPage() {
             <div className="max-w-3xl">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center">
-                  <Users className="h-5 w-5 text-secondary" />
+                  <Users className="h-5 w-5 text-primary-text" />
                 </div>
                 <h1 className="text-3xl font-bold text-foreground">
                   Comunidades
