@@ -1,0 +1,55 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+
+import { EventCard } from '@/components/event-card';
+import type { Event } from '@/lib/types';
+
+const base = {
+  id: '1', slug: 'react-go', title: 'React Goiânia', start_date: '2026-12-13T12:00:00Z', end_date: '2026-12-13T15:00:00Z',
+  communities: [{ id: 'c', title: 'GoJS' }], talks: [], location: { city: 'Goiânia' },
+} as unknown as Event;
+const now = new Date('2026-12-01T00:00:00Z');
+
+describe('EventCard', () => {
+  it('título, data, cidade, comunidade e link pelo slug', () => {
+    render(<EventCard event={base} now={now} />);
+    expect(screen.getByRole('link', { name: /React Goiânia/ })).toHaveAttribute('href', '/events/react-go');
+    expect(screen.getByText('13')).toBeInTheDocument();
+    expect(screen.getByText(/· Goiânia/)).toBeInTheDocument();
+    expect(screen.getByText('por GoJS')).toBeInTheDocument();
+    expect(screen.getByText('Presencial')).toBeInTheDocument();
+  });
+
+  it('selos Online e Gratuito', () => {
+    const free = [{ enabled: true, name: 'I', batches: [{ batch_number: 1, value: 0, enabled: true, half_price_eligible: false, valid_from: '2026-11-01T00:00:00Z', valid_until: '2026-12-31T00:00:00Z' }] }];
+    render(<EventCard event={{ ...base, is_online: true, products: free } as unknown as Event} now={now} />);
+    expect(screen.getByText('Online')).toBeInTheDocument();
+    expect(screen.getByText('Gratuito')).toHaveClass('bg-highlight');
+  });
+
+  it('"N vão" só com o campo e a partir de 10', () => {
+    const { rerender } = render(<EventCard event={{ ...base, signups_count: 12 }} />);
+    expect(screen.getByText('12 vão')).toBeInTheDocument();
+    rerender(<EventCard event={{ ...base, signups_count: 9 }} />);
+    expect(screen.queryByText(/vão/)).toBeNull();
+  });
+
+  it('cai no slug, documentId ou id e usa /placeholder.svg sem imagem', () => {
+    const { container } = render(<EventCard event={{ ...base, slug: undefined, documentId: 'doc1' }} />);
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/events/doc1');
+    expect(container.querySelector('img')?.getAttribute('src')).toContain('placeholder.svg');
+  });
+
+  it('selo de estado para evento ao vivo ou encerrado', () => {
+    const { rerender } = render(<EventCard event={base} status="ongoing" />);
+    expect(screen.getByText('Ao Vivo')).toBeInTheDocument();
+    rerender(<EventCard event={base} status="past" />);
+    expect(screen.getByText('Finalizado')).toBeInTheDocument();
+  });
+
+  it('o movimento do hover só vale sem prefers-reduced-motion', () => {
+    const { container } = render(<EventCard event={base} />);
+    expect(container.innerHTML).not.toMatch(/(^|[\s"])group-hover:scale/);
+    expect(container.innerHTML).toMatch(/motion-safe:group-hover:scale/);
+  });
+});

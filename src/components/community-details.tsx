@@ -11,16 +11,14 @@ import {
   MessageCircle,
   Users,
 } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
 
 import { FadeIn } from '@/components/animations';
 import { CommunityDetailsSkeleton } from '@/components/community-details-skeleton';
+import { EventCard } from '@/components/event-card';
 import { CommunityOrganizers } from '@/components/community-organizers';
 import { Badge } from '@/components/ui/badge';
 import { ShareMenu } from '@/components/share-menu';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { ExpandableRichText } from '@/components/ui/expandable-rich-text';
 import { useAuth } from '@/contexts/auth-context';
 import { useLoginPrompt } from '@/contexts/login-prompt-context';
@@ -28,7 +26,6 @@ import { GET_COMMUNITY_BY_SLUG_OR_ID, GET_EVENTS, PUBLIC_EVENTS_PAGE } from '@/l
 import { CommunityResponse, Event, EventsResponse } from '@/lib/types';
 
 import {
-  adjustToBrazilTimezone,
   getNextFutureEvents,
   getOngoingEvents,
   getPastEvents,
@@ -304,10 +301,7 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
   );
 }
 
-/**
- * Reusable event card grid used within the community detail page.
- * Uses the same clean Meetup-style card design as the home page.
- */
+/** Event grid of the community page: the same card as the home. */
 function EventCardGrid({
   events,
   variant = 'default',
@@ -315,101 +309,10 @@ function EventCardGrid({
   events: Event[];
   variant?: 'default' | 'ongoing' | 'past';
 }) {
-  const borderClass =
-    variant === 'ongoing'
-      ? 'border-green-500/50 hover:border-green-500'
-      : variant === 'past'
-        ? 'border-border/60 hover:border-primary/30'
-        : 'border-border/60 hover:border-primary/30';
-
-  const hoverTitleClass =
-    variant === 'ongoing'
-      ? 'group-hover:text-green-700 dark:group-hover:text-green-400'
-      : 'group-hover:text-primary-text';
-
-  const badgeEl =
-    variant === 'ongoing' ? (
-      <Badge className="absolute top-3 left-3 bg-green-700 text-white text-xs">
-        Ao Vivo
-      </Badge>
-    ) : variant === 'past' ? (
-      <Badge className="absolute top-3 left-3 bg-zinc-600 text-white text-xs">
-        Finalizado
-      </Badge>
-    ) : null;
-
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {events.map((event: Event) => (
-        <Link
-          key={event.id}
-          href={`/events/${event.slug || event.id}`}
-          className="block group h-full"
-        >
-          <Card
-            className={`overflow-hidden hover:shadow-lg transition-all duration-300 h-full flex flex-col ${borderClass}`}
-          >
-            <div className="relative overflow-hidden">
-              <Image
-                src={
-                  Array.isArray(event.images) && event.images.length > 0
-                    ? event.images[0]
-                    : '/placeholder.svg'
-                }
-                alt={typeof event.title === 'string' ? event.title : 'Event'}
-                width={400}
-                height={300}
-                className={`aspect-[4/3] w-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ${variant === 'past' ? 'opacity-80 group-hover:opacity-100' : ''}`}
-                unoptimized
-              />
-              {badgeEl}
-            </div>
-            <CardContent className="p-4 flex flex-col flex-1">
-              <h3
-                className={`font-bold text-foreground text-lg leading-snug mb-2 line-clamp-2 transition-colors ${hoverTitleClass}`}
-              >
-                {typeof event.title === 'string' ? event.title : 'Evento'}
-              </h3>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground mb-3">
-                {typeof event.start_date === 'string' && (
-                  <span>
-                    {adjustToBrazilTimezone(
-                      new Date(event.start_date)
-                    ).toLocaleDateString('pt-BR', {
-                      day: '2-digit',
-                      month: 'short',
-                      year: 'numeric',
-                    })}{' '}
-                    {adjustToBrazilTimezone(
-                      new Date(event.start_date)
-                    ).toLocaleTimeString('pt-BR', {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
-                  </span>
-                )}
-                {event.location?.title && (
-                  <>
-                    <span className="text-border">·</span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5" />
-                      {event.location.city || event.location.title}
-                    </span>
-                  </>
-                )}
-              </div>
-              <div className="mt-auto flex items-center justify-between text-xs text-muted-foreground">
-                <span>{'\u00A0'}</span>
-                {event.talks?.length > 0 && (
-                  <span className="flex items-center gap-1">
-                    <Users className="h-3.5 w-3.5" />
-                    {event.talks.length} palestra{event.talks.length !== 1 ? 's' : ''}
-                  </span>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
+        <EventCard key={event.id} event={event} status={variant === 'default' ? undefined : variant} />
       ))}
     </div>
   );

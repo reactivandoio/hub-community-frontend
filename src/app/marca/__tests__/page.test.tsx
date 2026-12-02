@@ -35,7 +35,21 @@ describe('/marca', () => {
     const apps = document.getElementById('aplicacoes')!;
     expect(apps.querySelector('.light')).not.toBeNull();
     expect(apps.querySelector('.dark')).not.toBeNull();
-    expect(within(apps).getAllByRole('button', { name: 'Quero ir' })).toHaveLength(2);
+    // A barra de inscrição de exemplo traz o "Quero ir": um link por tema.
+    expect(within(apps).getAllByRole('link', { name: 'Quero ir' })).toHaveLength(2);
+    expect(within(apps).queryAllByRole('button', { name: 'Quero ir' })).toHaveLength(0);
+  });
+
+  it('aplicações mostram o card real, o mini topo e a barra de inscrição nos dois temas', () => {
+    render(<MarcaPage />);
+    for (const theme of ['light', 'dark']) {
+      const half = within(screen.getByTestId(`app-${theme}`));
+      expect(half.getByRole('link', { name: /Encontro de comunidades/ })).toHaveAttribute('href', '/events/exemplo');
+      expect(half.getByTestId('mini-topo')).toBeInTheDocument();
+      expect(half.getByRole('region', { name: 'Inscrição' })).toBeInTheDocument();
+    }
+    // Nenhum h1 a mais: a página só tem o seu.
+    expect(document.querySelectorAll('h1')).toHaveLength(1);
   });
 
   it('tem metadados próprios', () => {
