@@ -147,6 +147,8 @@ export interface Batch {
 export interface Product {
   id?: string;
   enabled: boolean;
+  /** false hides the product from the event page (e.g. import-only batches). */
+  can_be_listed?: boolean | null;
   name: string;
   batches: Batch[];
 }

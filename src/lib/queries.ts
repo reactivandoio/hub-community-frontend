@@ -255,11 +255,14 @@ export const GET_EVENT_BY_SLUG_OR_ID = gql`
         id
         enabled
         name
+        can_be_listed
         batches {
           id
           batch_number
           value
           max_quantity
+          valid_from
+          valid_until
           enabled
           half_price_eligible
         }

@@ -43,6 +43,34 @@ describe('eventPriceSummary', () => {
   });
 });
 
+describe('eventPriceSummary (alinhado à inscrição)', () => {
+  it('produto com can_be_listed false não conta, mesmo gratuito', () => {
+    const s = eventPriceSummary(
+      [product([batch({ value: 0 })], { can_be_listed: false }), product([batch({ value: 3000, batch_number: 2 })])],
+      now,
+    );
+    expect(s).toEqual({ kind: 'paid', fromCents: 3000, batchNumber: 2 });
+  });
+  it('datas nulas, vazias ou ausentes: lote aberto', () => {
+    for (const d of [null, '', undefined]) {
+      const b = batch({ value: 2000, valid_from: d as never, valid_until: d as never });
+      expect(eventPriceSummary([product([b])], now)).toEqual({ kind: 'paid', fromCents: 2000, batchNumber: 1 });
+    }
+  });
+  it('data inválida é tratada como sem limite', () => {
+    const b = batch({ value: 0, valid_from: 'nope', valid_until: 'also-nope' });
+    expect(eventPriceSummary([product([b])], now)).toEqual({ kind: 'free' });
+  });
+  it('valid_from igual a now conta; valid_until igual a now não', () => {
+    expect(eventPriceSummary([product([batch({ valid_from: now.toISOString() })])], now)).toEqual({ kind: 'free' });
+    expect(eventPriceSummary([product([batch({ valid_until: now.toISOString() })])], now)).toEqual({ kind: 'closed' });
+  });
+  it('meia-entrada não reduz o "a partir de"', () => {
+    const s = eventPriceSummary([product([batch({ value: 4000, half_price_eligible: true })])], now);
+    expect(s).toEqual({ kind: 'paid', fromCents: 4000, batchNumber: 1 });
+  });
+});
+
 describe('priceLabel', () => {
   it('textos no tom de voz', () => {
     expect(priceLabel({ kind: 'free' })).toBe('Gratuito');
