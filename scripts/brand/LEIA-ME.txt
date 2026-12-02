@@ -1,0 +1,47 @@
+HUB COMMUNITY - KIT DA MARCA
+============================
+
+Guia completo: https://hubcommunity.io/marca
+
+O QUE TEM AQUI
+- claro/   versões para fundo claro (arcos Jade, ponto Sol, texto Tinta)
+- escuro/  versões para fundo escuro (arcos Jade vivo, ponto Sol, texto branco)
+- mono/    versões de uma cor só (Tinta ou branco)
+- hub-cores.json e hub-cores.css: a paleta e os tokens de tema
+- OFL-Sora.txt: licença da fonte Sora, usada no logotipo
+
+O SÍMBOLO
+Dois arcos que se encontram em volta de um ponto Sol: o ponto de encontro da comunidade.
+Os arquivos SVG são só formas preenchidas (sem texto e sem traço), por isso não dependem de fonte instalada.
+
+O LOGOTIPO
+"hub community", tudo em minúsculas, em Sora SemiBold com espaçamento de -0,03em.
+No texto corrido, o nome é escrito "Hub Community".
+
+REGRAS DE USO
+- Use a versão clara em fundo claro e a escura em fundo escuro. Em foto ou cor de fundo, use a mono.
+- Não gire, não estique, não troque as cores do símbolo e não adicione sombra ou contorno.
+- Não escreva o logotipo com outra fonte nem em maiúsculas.
+- O ponto é sempre Sol (#FFB800) nas versões coloridas.
+
+ÁREA DE PROTEÇÃO
+Deixe ao redor do logo uma margem livre igual à metade da altura do símbolo.
+
+TAMANHO MÍNIMO
+- Símbolo sozinho: 16 px (tela) ou 6 mm (impresso).
+- Logo horizontal: 96 px de largura (tela) ou 25 mm (impresso).
+
+CORES
+- Jade        #00875A   ação e arcos no fundo claro
+- Jade escuro #00704B   texto e links na cor da marca no tema claro
+- Jade vivo   #00C27C   ação, texto e arcos no tema escuro (nunca com texto branco)
+- Sol         #FFB800   o ponto, selos e realces (nunca texto no tema claro)
+- Tinta       #0E1A2B   texto no tema claro
+- Névoa       #EEF6F2   superfície suave no tema claro
+- Noite       #0B1220   fundo do tema escuro
+- Céu         #5AB4E8   só em gráficos e ilustrações
+
+COMBINAÇÕES
+- Logo claro sobre branco ou Névoa.
+- Logo escuro sobre Noite.
+- Mono branco sobre Jade, Tinta ou fotos escuras; mono Tinta sobre fotos claras.
