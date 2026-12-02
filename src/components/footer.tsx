@@ -59,6 +59,11 @@ export function Footer() {
                       Sobre
                     </Link>
                   </li>
+                  <li>
+                    <Link href="/marca" className="hover:text-white transition-colors">
+                      Marca
+                    </Link>
+                  </li>
                 </ul>
               </div>
 

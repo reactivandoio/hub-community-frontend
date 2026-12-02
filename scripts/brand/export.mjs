@@ -120,8 +120,42 @@ for (const w of [192, 512]) {
   out(`public/icons/icon-maskable-${w}.png`, png(appIcon('claro', { maskable: true }), w));
 }
 
-zipFile('hub-cores.json', JSON.stringify(C, null, 2));
-zipFile('hub-cores.css', readFileSync(path.join(root, 'src/app/globals.css'), 'utf8').match(/:root \{[\s\S]*?\n {2}\}|\.dark \{[\s\S]*?\n {2}\}/g).join('\n\n'));
+// Tokens dos dois temas, lidos do globals.css (fonte da verdade do app).
+const globals = readFileSync(path.join(root, 'src/app/globals.css'), 'utf8');
+const INTERNAL_VARS = ['--admin-header-height']; // detalhe do app: não vai para o kit
+const block = (sel) => globals.match(new RegExp(`${sel} \\{[\\s\\S]*?\\n {2}\\}`))[0];
+const cleanBlock = (b) =>
+  b
+    .split('\n')
+    .filter((l) => !INTERNAL_VARS.some((v) => l.includes(v)) && !/Admin: height shared/.test(l))
+    .join('\n')
+    .replace(/\n{2,}( {2}\})$/, '\n$1');
+function hslToRgb(hsl) {
+  const [h, s, l] = hsl.match(/[\d.]+/g).map(Number);
+  const a = (s / 100) * Math.min(l / 100, 1 - l / 100);
+  const k = (n) => (n + h / 30) % 12;
+  const f = (n) => l / 100 - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return [f(0), f(8), f(4)].map((x) => Math.round(x * 255));
+}
+const tokensOf = (b) =>
+  [...b.matchAll(/^\s*(--[\w-]+):\s*(\d[\d.]*\s+[\d.]+%\s+[\d.]+%);/gm)].map(([, name, hsl]) => {
+    const rgb = hslToRgb(hsl);
+    return { name, hex: '#' + rgb.map((n) => n.toString(16).padStart(2, '0')).join('').toUpperCase(), rgb: `rgb(${rgb.join(', ')})`, hsl };
+  });
+function hexToHsl(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return `0 0% ${Math.round(l * 100)}%`;
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return `${Math.round(h * 60)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%`;
+}
+const rgbOf = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+const names = { jade: 'Jade', 'jade-escuro': 'Jade escuro', 'jade-vivo': 'Jade vivo', sol: 'Sol', tinta: 'Tinta', nevoa: 'Névoa', noite: 'Noite', ceu: 'Céu' };
+const cores = Object.entries(C).map(([key, hex]) => ({ key, name: names[key], hex, rgb: rgbOf(hex), hsl: hexToHsl(hex) }));
+const rootBlock = cleanBlock(block(':root'));
+zipFile('hub-cores.json', JSON.stringify({ cores, temas: { claro: tokensOf(rootBlock), escuro: tokensOf(block('\\.dark')) } }, null, 2));
+zipFile('hub-cores.css', [rootBlock, cleanBlock(block('\\.dark'))].join('\n\n'));
 zipFile('LEIA-ME.txt', readFileSync(path.join(root, 'scripts/brand/LEIA-ME.txt'), 'utf8'));
 zipFile('OFL-Sora.txt', readFileSync(require.resolve('@fontsource/sora/LICENSE'), 'utf8'));
 out('public/brand/hub-community-marca.zip', await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', compressionOptions: { level: 9 }, platform: 'UNIX' }));

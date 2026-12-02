@@ -25,7 +25,7 @@ REGRAS DE USO
 - O ponto é sempre Sol (#FFB800) nas versões coloridas.
 
 ÁREA DE PROTEÇÃO
-Deixe ao redor do logo uma margem livre igual à metade da altura do símbolo.
+Deixe ao redor do logo uma margem livre igual a 2× o diâmetro do ponto.
 
 TAMANHO MÍNIMO
 - Símbolo sozinho: 16 px (tela) ou 6 mm (impresso).

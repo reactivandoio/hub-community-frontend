@@ -6,6 +6,7 @@ import {
   CONTRAST_PAIRS,
   THEME_TOKENS,
   contrastRatio,
+  hexToRgb,
   hslToHex,
   tokenContrast,
 } from '@/lib/brand';
@@ -22,6 +23,16 @@ describe('contrastRatio', () => {
   });
   it('aceita HSL de token', () => {
     expect(contrastRatio('0 0% 0%', '0 0% 100%')).toBeCloseTo(21, 1);
+  });
+});
+
+describe('hexToRgb', () => {
+  it('converte HEX em rgb', () => {
+    expect(hexToRgb('#00875A')).toEqual([0, 135, 90]);
+    expect(hexToRgb('#ffb800')).toEqual([255, 184, 0]);
+  });
+  it('rejeita HEX inválido', () => {
+    expect(() => hexToRgb('00875A')).toThrow();
   });
 });
 
