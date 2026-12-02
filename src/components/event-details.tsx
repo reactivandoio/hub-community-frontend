@@ -23,6 +23,7 @@ import { BottomSlotPortal } from '@/components/bottom-slot';
 import { EventDetailsSkeleton } from '@/components/event-details-skeleton';
 import { EventHero } from '@/components/event/event-hero';
 import { MapOnDemand } from '@/components/event/map-on-demand';
+import { MoreFromCommunity } from '@/components/event/more-from-community';
 import { SignupBar, SignupCtaButton, signupBarVisible } from '@/components/event/signup-bar';
 import { ShareMenu } from '@/components/share-menu';
 import { TalkCard } from '@/components/talk-card';
@@ -648,6 +649,13 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
             </a>
           </div>
         </div>
+      )}
+
+      {event.communities?.[0] && (
+        <MoreFromCommunity
+          communitySlug={event.communities[0].slug || String(event.communities[0].id)}
+          excludeId={String(event.id)}
+        />
       )}
     </div>
     </FadeIn>
