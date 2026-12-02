@@ -9,7 +9,6 @@ import {
   ExternalLink,
   ImagePlus,
   MapPin,
-  Share2,
   Tag,
   Users,
   Video,
@@ -25,6 +24,7 @@ import { useEffect, useState } from 'react';
 import { AddToCalendarButton } from '@/components/add-to-calendar-button';
 import { FadeIn } from '@/components/animations';
 import { EventDetailsSkeleton } from '@/components/event-details-skeleton';
+import { ShareMenu } from '@/components/share-menu';
 import { TalkCard } from '@/components/talk-card';
 import { Button } from '@/components/ui/button';
 import { ExpandableRichText } from '@/components/ui/expandable-rich-text';
@@ -422,38 +422,18 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
       {/* Action Buttons — below the info card */}
       <div className="container mx-auto px-4 mb-8 space-y-3">
         <div className="grid grid-cols-2 gap-3">
-          <Button
-            size="lg"
-            variant="outline"
-            className="rounded-full w-full"
-            onClick={() => {
+          <ShareMenu
+            className="w-full"
+            url={typeof window !== 'undefined' ? window.location.href : ''}
+            title={typeof event.title === 'string' ? event.title : 'Evento'}
+            onShare={() =>
               track({
                 eventType: 'share_click',
                 eventDocumentId: event?.documentId,
                 metadata: { route: `/events/${event?.slug || slugOrId}` },
-              });
-              if (
-                typeof navigator !== 'undefined' &&
-                typeof window !== 'undefined' &&
-                'share' in navigator
-              ) {
-                navigator.share({
-                  title: `Confira o evento ${
-                    typeof event.title === 'string' ? event.title : 'Evento'
-                  }\n`,
-                  text: `\n${
-                    typeof event?.description === 'string'
-                      ? event.description
-                      : 'Descrição não disponível'
-                  }`,
-                  url: window.location.href,
-                });
-              }
-            }}
-          >
-            <Share2 className="h-4 w-4 mr-2" />
-            Compartilhar
-          </Button>
+              })
+            }
+          />
           {(() => {
             const eventHasPassed = new Date() > endDate;
             const certificateDisabled = isAuthenticated && !eventHasPassed;
