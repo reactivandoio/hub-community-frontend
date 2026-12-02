@@ -10,7 +10,7 @@ import { StaggerContainer, StaggerItem } from '@/components/animations';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { useFilters } from '@/contexts/filter-context';
-import { GET_EVENTS } from '@/lib/queries';
+import { GET_EVENTS, PUBLIC_EVENTS_PAGE } from '@/lib/queries';
 import { Event, EventsResponse } from '@/lib/types';
 import { adjustToBrazilTimezone, isEventOngoing } from '@/utils/event';
 
@@ -25,6 +25,7 @@ export function OngoingEventsSection({
 
   const { data, error } = useQuery<EventsResponse>(GET_EVENTS, {
     variables: {
+      pagination: PUBLIC_EVENTS_PAGE,
       filters: debouncedSearchTerm
         ? { title: { contains: debouncedSearchTerm } }
         : {},

@@ -15,7 +15,7 @@ import { ExpandableRichText } from '@/components/ui/expandable-rich-text';
 import { useAgenda } from '@/contexts/agenda-context';
 import { useFilters } from '@/contexts/filter-context';
 import { useWithLogin } from '@/contexts/login-prompt-context';
-import { CREATE_AGENDA, GET_EVENTS } from '@/lib/queries';
+import { CREATE_AGENDA, GET_EVENTS, PUBLIC_EVENTS_PAGE } from '@/lib/queries';
 import { Event, EventsResponse } from '@/lib/types';
 import { adjustToBrazilTimezone } from '@/utils/event';
 
@@ -32,6 +32,7 @@ export function EventsSection({
 
   const { data, error, refetch } = useQuery<EventsResponse>(GET_EVENTS, {
     variables: {
+      pagination: PUBLIC_EVENTS_PAGE,
       filters: debouncedSearchTerm
         ? { title: { contains: debouncedSearchTerm } }
         : {},

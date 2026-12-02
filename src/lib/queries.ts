@@ -120,9 +120,12 @@ export const GET_COMMUNITY_BY_SLUG_OR_ID = gql`
   }
 `;
 
+/** Public lists ask for one big page: the BFF defaults to 25 and would drop upcoming events. */
+export const PUBLIC_EVENTS_PAGE = { page: 1, pageSize: 100 };
+
 export const GET_EVENTS = gql`
-  query GetEvents($filters: EventFilter, $sort: [EventSort], $include_unlisted: Boolean) {
-    events(filters: $filters, sort: $sort, include_unlisted: $include_unlisted) {
+  query GetEvents($filters: EventFilter, $sort: [EventSort], $include_unlisted: Boolean, $pagination: PaginationInput) {
+    events(filters: $filters, sort: $sort, include_unlisted: $include_unlisted, pagination: $pagination) {
       data {
         id
         documentId
@@ -133,6 +136,20 @@ export const GET_EVENTS = gql`
         end_date
         images
         unlisted
+        is_online
+        products {
+          enabled
+          can_be_listed
+          name
+          batches {
+            batch_number
+            value
+            enabled
+            valid_from
+            valid_until
+            half_price_eligible
+          }
+        }
         communities {
           id
           slug

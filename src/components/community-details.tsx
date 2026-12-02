@@ -24,7 +24,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ExpandableRichText } from '@/components/ui/expandable-rich-text';
 import { useAuth } from '@/contexts/auth-context';
 import { useLoginPrompt } from '@/contexts/login-prompt-context';
-import { GET_COMMUNITY_BY_SLUG_OR_ID, GET_EVENTS } from '@/lib/queries';
+import { GET_COMMUNITY_BY_SLUG_OR_ID, GET_EVENTS, PUBLIC_EVENTS_PAGE } from '@/lib/queries';
 import { CommunityResponse, Event, EventsResponse } from '@/lib/types';
 
 import {
@@ -52,7 +52,9 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
   );
 
   // Supplementary query to get full event data with images
-  const { data: eventsData } = useQuery<EventsResponse>(GET_EVENTS);
+  const { data: eventsData } = useQuery<EventsResponse>(GET_EVENTS, {
+    variables: { pagination: PUBLIC_EVENTS_PAGE },
+  });
 
   if (loading) {
     return <CommunityDetailsSkeleton />;

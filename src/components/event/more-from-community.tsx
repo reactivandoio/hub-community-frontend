@@ -5,7 +5,7 @@ import { MapPin } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { GET_EVENTS } from '@/lib/queries';
+import { GET_EVENTS, PUBLIC_EVENTS_PAGE } from '@/lib/queries';
 import { adjustToBrazilTimezone } from '@/utils/event';
 
 interface MoreEvent {
@@ -23,7 +23,7 @@ interface MoreEvent {
 const LIMIT = 3;
 
 /** Same call as the home's events list (public `events`, nearest first). */
-export const MORE_EVENTS_VARIABLES = { filters: {}, sort: [{ start_date: 'ASC' }] };
+export const MORE_EVENTS_VARIABLES = { filters: {}, sort: [{ start_date: 'ASC' }], pagination: PUBLIC_EVENTS_PAGE };
 
 /** Upcoming, listed events of the community other than the current one, nearest first. */
 export function pickMoreEvents(
