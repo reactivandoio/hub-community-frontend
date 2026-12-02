@@ -7,6 +7,7 @@ import Link from 'next/link';
 import React from 'react';
 
 import { StaggerContainer, StaggerItem } from '@/components/animations';
+import { CommunityGridSkeleton } from '@/components/community-grid-skeleton';
 import { LoadError } from '@/components/load-error';
 import { Badge } from '@/components/ui/badge';
 import { useFilters } from '@/contexts/filter-context';
@@ -18,21 +19,27 @@ import { adjustToBrazilTimezone, getNextFutureEvents } from '../utils/event';
 
 export function CommunityGrid({
   onCountChange,
+  featured,
 }: {
   onCountChange?: (count: number) => void;
+  /** Home: the first N communities, ignoring the /communities search and tags. */
+  featured?: number;
 }) {
-  const { debouncedSearchTerm, selectedTags } = useFilters();
+  const filters = useFilters();
+  const debouncedSearchTerm = featured ? '' : filters.debouncedSearchTerm;
+  const selectedTags = featured ? [] : filters.selectedTags;
 
-  const { data, error, refetch } = useQuery<CommunitiesResponse>(GET_COMMUNITIES, {
+  const { data, loading, error, refetch } = useQuery<CommunitiesResponse>(GET_COMMUNITIES, {
     variables: {},
     fetchPolicy: 'network-only',
   });
 
-  const communities = filterCommunities(
+  const filtered = filterCommunities(
     data?.communities?.data || [],
     debouncedSearchTerm,
     selectedTags,
   );
+  const communities = featured ? filtered.slice(0, featured) : filtered;
 
   // Call the onCountChange callback if provided
   React.useEffect(() => {
@@ -49,6 +56,9 @@ export function CommunityGrid({
       </div>
     );
   }
+
+  // Without this the empty message flashed while the list loaded (the query does not suspend).
+  if (loading && !data) return <CommunityGridSkeleton />;
 
   if (communities.length === 0) {
     return (
