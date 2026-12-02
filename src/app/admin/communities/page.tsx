@@ -46,6 +46,7 @@ import { CommunityOrganizersDialog } from '@/components/admin/management-people'
 import {
   CREATE_COMMUNITY,
   DELETE_COMMUNITY,
+  COMMUNITIES_VARIABLES,
   GET_COMMUNITIES,
 } from '@/lib/queries';
 
@@ -76,7 +77,7 @@ function CommunitiesContent() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const { data, loading, error, refetch } = useQuery(GET_COMMUNITIES);
+  const { data, loading, error, refetch } = useQuery(GET_COMMUNITIES, { variables: COMMUNITIES_VARIABLES });
   const [createCommunity] = useMutation(CREATE_COMMUNITY);
   const [deleteCommunity] = useMutation(DELETE_COMMUNITY);
 

@@ -17,7 +17,7 @@ export function filterCommunities(list: Community[], q: string, tags: string[]):
   const query = norm(q.trim());
   return list.filter((c) => {
     if (query && !norm(`${c.title} ${plain(c.short_description)}`).includes(query)) return false;
-    const values = new Set((c.tags || []).map((t) => t.value));
-    return tags.every((t) => values.has(t));
+    const values = new Set((c.tags || []).map((t) => t.value.toLowerCase()));
+    return tags.every((t) => values.has(t.toLowerCase()));
   });
 }

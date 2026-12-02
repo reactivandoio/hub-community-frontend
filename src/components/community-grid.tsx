@@ -12,7 +12,7 @@ import { LoadError } from '@/components/load-error';
 import { Badge } from '@/components/ui/badge';
 import { useFilters } from '@/contexts/filter-context';
 import { filterCommunities } from '@/lib/community-filters';
-import { GET_COMMUNITIES } from '@/lib/queries';
+import { COMMUNITIES_VARIABLES, GET_COMMUNITIES } from '@/lib/queries';
 import { CommunitiesResponse, Community, Tag } from '@/lib/types';
 
 import { adjustToBrazilTimezone, getNextFutureEvents } from '../utils/event';
@@ -30,7 +30,7 @@ export function CommunityGrid({
   const selectedTags = featured ? [] : filters.selectedTags;
 
   const { data, loading, error, refetch } = useQuery<CommunitiesResponse>(GET_COMMUNITIES, {
-    variables: {},
+    variables: COMMUNITIES_VARIABLES,
     fetchPolicy: 'network-only',
   });
 

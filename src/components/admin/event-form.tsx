@@ -37,7 +37,7 @@ import { RichTextEditor } from '@/components/ui/rich-text-editor';
 import { formatCents, reaisToCents } from '@/lib/money';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { GET_COMMUNITIES, GET_LOCATIONS } from '@/lib/queries';
+import { COMMUNITIES_VARIABLES, GET_COMMUNITIES, GET_LOCATIONS } from '@/lib/queries';
 import { Community, EventLocation, Product, Talk } from '@/lib/types';
 import { useQuery } from '@apollo/client';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -156,7 +156,7 @@ export function EventForm({
     initialData?.communityIds || []
   );
 
-  const { data: communitiesData } = useQuery(GET_COMMUNITIES);
+  const { data: communitiesData } = useQuery(GET_COMMUNITIES, { variables: COMMUNITIES_VARIABLES });
   // A community-manager only adds and removes the communities it organizes (the BFF checks it).
   const adminAccess = useOptionalAdminAccess();
 

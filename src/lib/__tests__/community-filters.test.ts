@@ -20,6 +20,13 @@ describe('filterCommunities', () => {
     expect(filterCommunities(list, '', ['devops']).map((x) => x.title)).toEqual(['DevOps GO']);
     expect(filterCommunities(list, '', ['devops', 'react'])).toEqual([]);
   });
+  it('título sem diferença de maiúsculas', () => {
+    expect(filterCommunities(list, 'PYTHON', []).map((x) => x.title)).toEqual(['Python Anápolis']);
+  });
+  it('tags sem diferença de maiúsculas, combinadas com a busca', () => {
+    expect(filterCommunities(list, 'react', ['FrontEnd']).map((x) => x.title)).toEqual(['Reactivando']);
+    expect(filterCommunities(list, 'python', ['FrontEnd'])).toEqual([]);
+  });
   it('descrição em blocos (rich text) não quebra', () => {
     const rich = { ...c('Rich', []), short_description: [{ type: 'paragraph', children: [{ type: 'text', text: 'Flutter' }] }] } as never;
     expect(filterCommunities([rich], 'flutter', [])).toHaveLength(1);

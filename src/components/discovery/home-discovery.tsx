@@ -33,12 +33,18 @@ export function HomeDiscovery() {
   );
   const ongoingIds = useMemo(() => new Set(sections.ongoing.map((e) => e.id)), [sections]);
   const waiting = loading && !events;
+  const announce = filtering && !waiting && !(error && !events);
 
   return (
     <>
       <div className="mx-auto mb-12 max-w-3xl">
         <DiscoveryBar cities={cities} value={filters} onChange={setFilters} />
       </div>
+
+      {/* Always mounted, so the first announcement is read. */}
+      <p role="status" className={announce ? 'mb-4 text-sm text-muted-foreground' : 'sr-only'}>
+        {announce ? countLabel(results.length) : ''}
+      </p>
 
       {error && !events ? (
         <div className="mx-auto max-w-md py-8">
@@ -51,9 +57,6 @@ export function HomeDiscovery() {
             <EventGridSkeleton />
           ) : (
             <>
-              <p role="status" className="mb-4 text-sm text-muted-foreground">
-                {countLabel(results.length)}
-              </p>
               {results.length > 0 ? (
                 <EventGrid
                   events={results}
@@ -72,8 +75,8 @@ export function HomeDiscovery() {
             <AnimateOnScroll>
               <section aria-labelledby="agora" className="mb-16">
                 <SectionHeading id="agora">
-                  {/* estado, não marca (REA-101): green marks "live", like the card badge. */}
-                  <span className="inline-block h-3 w-3 rounded-full bg-green-600 motion-safe:animate-pulse" aria-hidden />
+                  {/* Jade vivo: the spec's "live" dot. */}
+                  <span className="inline-block h-3 w-3 rounded-full bg-primary motion-safe:animate-pulse" aria-hidden />
                   Acontecendo agora
                 </SectionHeading>
                 <EventGrid events={sections.ongoing} now={now} status="ongoing" />

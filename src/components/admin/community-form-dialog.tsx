@@ -21,7 +21,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { CREATE_COMMUNITY, GET_COMMUNITIES } from '@/lib/queries';
+import { COMMUNITIES_VARIABLES, CREATE_COMMUNITY, GET_COMMUNITIES } from '@/lib/queries';
 import {
   createCommunitySchema,
   generateSlugFromTitle,
@@ -48,7 +48,7 @@ export function CommunityFormDialog({
   const [createCommunity, { loading }] = useMutation<CreateCommunityResponse>(
     CREATE_COMMUNITY,
     {
-      refetchQueries: [{ query: GET_COMMUNITIES }],
+      refetchQueries: [{ query: GET_COMMUNITIES, variables: COMMUNITIES_VARIABLES }],
     }
   );
 

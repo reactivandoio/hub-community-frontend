@@ -1,8 +1,11 @@
 import { gql } from '@apollo/client';
 
+/** Every GET_COMMUNITIES caller passes this, so the cache keys match (the BFF default is 25). */
+export const COMMUNITIES_VARIABLES = { pagination: { page: 1, pageSize: 100 } };
+
 export const GET_COMMUNITIES = gql`
-  query GetCommunities($filters: CommunityFilter) {
-    communities(filters: $filters) {
+  query GetCommunities($filters: CommunityFilter, $pagination: PaginationInput) {
+    communities(filters: $filters, pagination: $pagination) {
       data {
         id
         title

@@ -44,7 +44,10 @@ export function EventCard({ event, now = new Date(), status, preview = false }: 
     <Wrapper
       href={href}
       preview={preview}
-      className="group block h-full overflow-hidden rounded-2xl border border-border/60 bg-card text-card-foreground transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className={cn(
+        'group block h-full overflow-hidden rounded-2xl border border-border/60 bg-card text-card-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        !preview && 'hover:border-primary/40',
+      )}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         {/* Decorative: the title is right below. */}
@@ -55,8 +58,10 @@ export function EventCard({ event, now = new Date(), status, preview = false }: 
           unoptimized
           sizes="(min-width: 768px) 50vw, 100vw"
           className={cn(
-            'object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]',
-            status === 'past' && 'opacity-80 group-hover:opacity-100',
+            'object-cover',
+            !preview && 'motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]',
+            status === 'past' && 'opacity-80',
+            status === 'past' && !preview && 'group-hover:opacity-100',
           )}
         />
         {event.start_date && <DateBlock start={event.start_date} className="absolute bottom-3 left-3" />}

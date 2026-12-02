@@ -45,8 +45,38 @@ describe('DiscoveryBar', () => {
   });
   it('o seletor de cidade tem rótulo e mostra a cidade da URL mesmo fora da lista', () => {
     render(<DiscoveryBar cities={['Goiânia']} value={{ ...DEFAULT_FILTERS, cidade: 'Rio Verde' }} onChange={vi.fn()} />);
-    const select = screen.getByRole('combobox', { name: 'Cidade' });
+    const select = screen.getByRole('combobox', { name: /Cidade/ });
     expect(select).toHaveTextContent('Rio Verde');
+  });
+  it('o nome acessível do seletor inclui o valor escolhido', () => {
+    render(<DiscoveryBar cities={['Goiânia']} value={{ ...DEFAULT_FILTERS, cidade: 'Goiânia' }} onChange={vi.fn()} />);
+    expect(screen.getByRole('combobox', { name: 'Cidade Goiânia' })).toBeInTheDocument();
+  });
+  it('formato online sem cidade mostra "Online" no seletor', () => {
+    render(<DiscoveryBar cities={['Goiânia']} value={{ ...DEFAULT_FILTERS, formato: 'online' }} onChange={vi.fn()} />);
+    expect(screen.getByRole('combobox', { name: 'Cidade Online' })).toHaveTextContent('Online');
+  });
+  it('escolher "Online" no seletor define o formato e limpa a cidade', async () => {
+    const onChange = vi.fn();
+    render(<DiscoveryBar cities={['Goiânia']} value={{ ...DEFAULT_FILTERS, cidade: 'Goiânia' }} onChange={onChange} />);
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' });
+    const option = await screen.findByRole('option', { name: 'Online' });
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Todas as cidades', 'Online', 'Goiânia']);
+    fireEvent.click(option);
+    expect(onChange).toHaveBeenCalledWith({ formato: 'online', cidade: '' });
+  });
+  it.each([['hoje', 'Hoje'], ['mes', 'Este mês']] as const)('quando=%s da URL aparece como atalho marcado e limpa ao clicar', (quando, label) => {
+    const onChange = vi.fn();
+    render(<DiscoveryBar cities={[]} value={{ ...DEFAULT_FILTERS, quando }} onChange={onChange} />);
+    const chip = screen.getByRole('button', { name: label });
+    expect(chip).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(chip);
+    expect(onChange).toHaveBeenCalledWith({ quando: 'todos' });
+  });
+  it('sem quando extra, não há atalho Hoje nem Este mês', () => {
+    render(<DiscoveryBar cities={[]} value={DEFAULT_FILTERS} onChange={vi.fn()} />);
+    expect(screen.queryByRole('button', { name: 'Hoje' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Este mês' })).toBeNull();
   });
   it('com #busca no endereço (o "Buscar" do cabeçalho), o campo já vem com o foco', () => {
     window.history.replaceState(null, '', '/events#busca');

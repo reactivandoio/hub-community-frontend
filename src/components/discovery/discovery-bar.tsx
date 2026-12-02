@@ -1,14 +1,19 @@
 'use client';
 
 import { Search } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { EventFilters } from '@/lib/event-filters';
 import { cn } from '@/lib/utils';
 
 const SEARCH_LABEL = 'Buscar eventos, comunidades ou cidades';
+// Shorter than the label so it does not truncate at 360-390px; the accessible name stays the full label.
+const SEARCH_PLACEHOLDER = 'Buscar eventos ou cidades';
 const ALL_CITIES = 'todas';
+const ONLINE = 'online';
+/** `quando` values the URL accepts but no shortcut chip covers. */
+const EXTRA_WHEN: Partial<Record<EventFilters['quando'], string>> = { hoje: 'Hoje', mes: 'Este mês' };
 /** The header's "Buscar" links to /events#busca: the field takes this id and the focus. */
 const SEARCH_ID = 'busca';
 
@@ -18,6 +23,9 @@ const CHIPS: { label: string; key: keyof EventFilters; on: string; off: string }
   { label: 'Online', key: 'formato', on: 'online', off: 'todos' },
   { label: 'Presencial', key: 'formato', on: 'presencial', off: 'todos' },
 ];
+
+const CHIP =
+  'h-9 rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
 interface DiscoveryBarProps {
   cities: string[];
@@ -36,6 +44,8 @@ export function DiscoveryBar({ cities, value, onChange }: DiscoveryBarProps) {
     if (draft.trim() !== value.q) setDraft(value.q);
   }
 
+  const labelId = useId();
+  const valueId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (window.location.hash === `#${SEARCH_ID}`) searchRef.current?.focus();
@@ -62,20 +72,28 @@ export function DiscoveryBar({ cities, value, onChange }: DiscoveryBarProps) {
               setDraft(e.target.value);
               onChange({ q: e.target.value });
             }}
-            placeholder={SEARCH_LABEL}
+            placeholder={SEARCH_PLACEHOLDER}
             enterKeyHint="search"
             className="h-12 w-full scroll-mt-24 rounded-full border border-input bg-background pl-11 pr-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           />
         </label>
         <Select
-          value={value.cidade || ALL_CITIES}
-          onValueChange={(v) => onChange({ cidade: v === ALL_CITIES ? '' : v })}
+          value={value.cidade || (value.formato === 'online' ? ONLINE : ALL_CITIES)}
+          onValueChange={(v) => {
+            if (v === ONLINE) onChange({ formato: 'online', cidade: '' });
+            else onChange({ cidade: v === ALL_CITIES ? '' : v });
+          }}
         >
-          <SelectTrigger className="h-12 rounded-full px-4 text-base sm:w-56" aria-label="Cidade">
-            <SelectValue placeholder="Todas as cidades" />
+          {/* aria-label would replace the content: labelledby keeps "Cidade" plus the chosen value. */}
+          <span id={labelId} className="sr-only">
+            Cidade
+          </span>
+          <SelectTrigger className="h-12 rounded-full px-4 text-base sm:w-56" aria-labelledby={`${labelId} ${valueId}`}>
+            <SelectValue id={valueId} placeholder="Todas as cidades" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={ALL_CITIES}>Todas as cidades</SelectItem>
+            <SelectItem value={ONLINE}>Online</SelectItem>
             {options.map((c) => (
               <SelectItem key={c} value={c}>
                 {c}
@@ -94,7 +112,7 @@ export function DiscoveryBar({ cities, value, onChange }: DiscoveryBarProps) {
               aria-pressed={active}
               onClick={() => onChange({ [chip.key]: active ? chip.off : chip.on } as Partial<EventFilters>)}
               className={cn(
-                'h-9 rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                CHIP,
                 active
                   ? 'border-primary bg-primary text-primary-foreground'
                   : 'border-border bg-background text-foreground hover:bg-secondary hover:text-secondary-foreground',
@@ -104,6 +122,16 @@ export function DiscoveryBar({ cities, value, onChange }: DiscoveryBarProps) {
             </button>
           );
         })}
+        {EXTRA_WHEN[value.quando] && (
+          <button
+            type="button"
+            aria-pressed
+            onClick={() => onChange({ quando: 'todos' })}
+            className={cn(CHIP, 'border-primary bg-primary text-primary-foreground')}
+          >
+            {EXTRA_WHEN[value.quando]}
+          </button>
+        )}
       </div>
     </div>
   );
