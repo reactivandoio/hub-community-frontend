@@ -48,7 +48,7 @@ export function UserMenu() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="sm" className="relative gap-2">
           <User className="h-4 w-4" aria-hidden />
-          <span>{name}</span>
+          <span className="max-w-[10rem] truncate">{name}</span>
           {!user?.phone && <PhoneMissingDot className="-right-0.5 -top-0.5" />}
           {!user?.phone && <span className="sr-only">(falta o telefone)</span>}
         </Button>
@@ -83,7 +83,7 @@ export function UserMenu() {
           </>
         )}
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="cursor-pointer text-red-600 focus:text-red-600 dark:text-red-400 dark:focus:text-red-400" onClick={() => signOut()}>
+        <DropdownMenuItem className="cursor-pointer text-red-700 focus:text-red-700 dark:text-red-400 dark:focus:text-red-400" onClick={() => signOut()}>
           <LogOut className="mr-2 h-4 w-4" />
           <span>Sair</span>
         </DropdownMenuItem>

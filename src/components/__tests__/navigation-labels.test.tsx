@@ -42,7 +42,23 @@ describe('navegação', () => {
 
   it('barra inferior: rótulos com pelo menos 13 px', () => {
     render(<Navigation />);
-    expect(screen.getByText('Comunidades')).toHaveClass('text-[13px]');
+    const label = screen.getByText('Comunidades');
+    expect(label).toHaveClass('text-[13px]');
+    // Fits at 360 px with 4 items: never truncated, columns of equal width with little padding.
+    expect(label).not.toHaveClass('truncate');
+    expect(label).toHaveClass('whitespace-nowrap');
+    expect(label.closest('a')).toHaveClass('flex-1', 'basis-0', 'px-0');
+  });
+
+  it('as duas navegações têm rótulos acessíveis distintos', () => {
+    render(
+      <>
+        <SiteHeader />
+        <Navigation />
+      </>,
+    );
+    expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Navegação inferior' })).toBeInTheDocument();
   });
 
   it('barra inferior: marca a rota atual com aria-current', () => {
@@ -93,7 +109,10 @@ describe('navegação', () => {
   it('cabeçalho: link ativo com aria-current e o tema ao alcance', () => {
     nav.pathname = '/communities/react-go';
     render(<SiteHeader />);
-    expect(screen.getByRole('link', { name: 'Comunidades' })).toHaveAttribute('aria-current', 'page');
+    const ativo = screen.getByRole('link', { name: 'Comunidades' });
+    expect(ativo).toHaveAttribute('aria-current', 'page');
+    // Not by color alone.
+    expect(ativo).toHaveClass('underline', 'font-semibold');
     expect(screen.getByRole('link', { name: 'Eventos' })).not.toHaveAttribute('aria-current');
     expect(screen.getByRole('button', { name: 'Alternar tema' })).toBeInTheDocument();
   });
@@ -108,5 +127,6 @@ describe('navegação', () => {
     const header = screen.getByRole('banner');
     expect(within(header).queryByRole('button', { name: 'Entrar' })).toBeNull();
     expect(within(header).getByRole('button', { name: /Ana/ })).toBeInTheDocument();
+    expect(within(header).getByText('Ana')).toHaveClass('max-w-[10rem]', 'truncate');
   });
 });

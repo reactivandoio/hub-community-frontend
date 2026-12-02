@@ -64,7 +64,7 @@ export function DiscoveryBar({ cities, value, onChange }: DiscoveryBarProps) {
             }}
             placeholder={SEARCH_LABEL}
             enterKeyHint="search"
-            className="h-12 w-full rounded-full border border-input bg-background pl-11 pr-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="h-12 w-full scroll-mt-24 rounded-full border border-input bg-background pl-11 pr-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           />
         </label>
         <Select

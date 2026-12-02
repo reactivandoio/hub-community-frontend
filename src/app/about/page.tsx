@@ -121,7 +121,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-background">
       {/* Compact Header */}
       <div className="border-b border-border/40 bg-card/30">
-        <div className="container mx-auto px-4 pt-24 pb-8">
+        <div className="container mx-auto px-4 pt-24 pb-8 lg:pt-8">
           <FadeIn direction="up" duration={0.3}>
             <div className="max-w-3xl">
               <div className="flex items-center gap-3 mb-2">

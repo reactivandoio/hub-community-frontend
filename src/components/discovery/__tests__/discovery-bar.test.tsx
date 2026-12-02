@@ -53,6 +53,8 @@ describe('DiscoveryBar', () => {
     render(<DiscoveryBar cities={[]} value={DEFAULT_FILTERS} onChange={vi.fn()} />);
     expect(screen.getByRole('searchbox')).toHaveFocus();
     expect(screen.getByRole('searchbox')).toHaveAttribute('id', 'busca');
+    // The hash scroll must not leave the field under the sticky header.
+    expect(screen.getByRole('searchbox')).toHaveClass('scroll-mt-24');
     window.history.replaceState(null, '', '/');
   });
   it('sem #busca, não rouba o foco', () => {

@@ -60,7 +60,7 @@ export function SiteHeader() {
           </Link>
         </Button>
 
-        <nav aria-label="Principal" className="flex items-center gap-1">
+        <nav aria-label="Navegação principal" className="flex items-center gap-1">
           {LINKS.map(({ href, label }) => {
             const active = isActivePath(pathname, href);
             return (
@@ -70,7 +70,10 @@ export function SiteHeader() {
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'rounded-md px-3 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-                  active ? 'text-primary-text' : 'text-muted-foreground hover:text-foreground',
+                  // Not by color alone: weight and an underline too, no transition.
+                  active
+                    ? 'font-semibold text-primary-text underline decoration-primary decoration-2 underline-offset-8'
+                    : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 {label}
