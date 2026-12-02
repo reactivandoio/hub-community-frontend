@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import * as mod from '@/app/site-metadata';
 
@@ -17,8 +17,26 @@ describe('metadados do site', () => {
 
   it('tem metadataBase, manifest e appleWebApp', () => {
     expect(mod.metadata.metadataBase).toBeInstanceOf(URL);
-    expect(mod.metadata.metadataBase?.href).toMatch(/^https:\/\/hubcommunity\.io\/?$|^https?:\/\//);
     expect(mod.metadata.manifest).toBe('/manifest.json');
     expect(mod.metadata.appleWebApp).toBeTruthy();
+  });
+
+  describe('resolveSiteUrl', () => {
+    afterEach(() => vi.unstubAllEnvs());
+
+    it('sem env, cai em https://hubcommunity.io', () => {
+      vi.stubEnv('NEXT_PUBLIC_SITE_URL', '');
+      expect(mod.resolveSiteUrl().origin).toBe('https://hubcommunity.io');
+    });
+
+    it('env sem esquema não derruba o layout: usa o fallback', () => {
+      vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'hubcommunity.io');
+      expect(mod.resolveSiteUrl().origin).toBe('https://hubcommunity.io');
+    });
+
+    it('env válida é respeitada', () => {
+      vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://staging.hubcommunity.io');
+      expect(mod.resolveSiteUrl().origin).toBe('https://staging.hubcommunity.io');
+    });
   });
 });

@@ -205,7 +205,7 @@ export const ShareArtTemplate = forwardRef<
   return (
     <div
       ref={ref}
-      className="relative flex shrink-0 flex-col overflow-hidden bg-[#0B1220] bg-[radial-gradient(circle_at_0%_0%,rgba(16,185,129,0.28),transparent_45%),radial-gradient(circle_at_100%_100%,rgba(139,92,246,0.32),transparent_50%)] p-4 font-sans"
+      className="relative flex shrink-0 flex-col overflow-hidden bg-[#0B1220] bg-[radial-gradient(circle_at_0%_0%,rgba(0,194,124,0.28),transparent_45%),radial-gradient(circle_at_100%_100%,rgba(0,135,90,0.32),transparent_50%)] p-4 font-sans"
       style={{ width: layout.width, height: layout.height }}
     >
       <div

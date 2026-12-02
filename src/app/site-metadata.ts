@@ -7,8 +7,19 @@ export const viewport: Viewport = {
   ],
 };
 
+const FALLBACK_SITE_URL = 'https://hubcommunity.io';
+
+/** URL do site; um valor de env ausente ou sem esquema não pode derrubar o layout. */
+export function resolveSiteUrl(): URL {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SITE_URL || FALLBACK_SITE_URL);
+  } catch {
+    return new URL(FALLBACK_SITE_URL);
+  }
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://hubcommunity.io'),
+  metadataBase: resolveSiteUrl(),
   title: 'Hub Community',
   description: 'A casa open source da sua comunidade',
   keywords: 'tecnologia, comunidades, eventos, programação, desenvolvimento',
