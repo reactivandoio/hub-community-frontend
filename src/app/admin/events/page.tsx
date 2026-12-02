@@ -34,7 +34,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { isOnlyEventManager, visibleEvents } from '@/lib/admin-access';
 import { bulkEmailToast } from '@/lib/bulk-email';
-import { DELETE_EVENT, GET_EVENTS, SEND_IMPORTED_SIGNUP_CONFIRMATIONS } from '@/lib/queries';
+import { DELETE_EVENT, GET_EVENTS, PUBLIC_EVENTS_PAGE, SEND_IMPORTED_SIGNUP_CONFIRMATIONS } from '@/lib/queries';
 import {
   DeleteEventResponse,
   EventsResponse,
@@ -53,7 +53,7 @@ export default function EventsAdminPage() {
   const { data, loading, error, refetch } = useQuery<EventsResponse>(
     GET_EVENTS,
     {
-      variables: { sort: [{ start_date: 'DESC' }], include_unlisted: true },
+      variables: { sort: [{ start_date: 'DESC' }], include_unlisted: true, pagination: PUBLIC_EVENTS_PAGE },
       // Events are created and edited on other pages; always revalidate so the
       // list shows them without a manual refresh.
       fetchPolicy: 'cache-and-network',

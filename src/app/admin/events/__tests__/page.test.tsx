@@ -32,7 +32,7 @@ const event = (id: string, title: string, unlisted: boolean, communities: { id: 
 const listMock: MockedResponse = {
   request: {
     query: GET_EVENTS,
-    variables: { sort: [{ start_date: 'DESC' }], include_unlisted: true },
+    variables: { sort: [{ start_date: 'DESC' }], include_unlisted: true, pagination: { page: 1, pageSize: 100 } },
   },
   result: {
     data: {

@@ -138,12 +138,15 @@ export const GET_EVENTS = gql`
         unlisted
         is_online
         products {
+          id
           enabled
           can_be_listed
           name
           batches {
+            id
             batch_number
             value
+            max_quantity
             enabled
             valid_from
             valid_until
@@ -168,6 +171,7 @@ export const GET_EVENTS = gql`
           }
         }
         location {
+          id
           title
           region
           latitude

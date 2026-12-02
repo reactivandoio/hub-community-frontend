@@ -51,6 +51,7 @@ function inWindow(e: Event, quando: EventFilters['quando'], now: Date): boolean 
   const end = new Date(e.end_date).getTime();
   const t = now.getTime();
   if (start <= t && t <= end) return true; // acontecendo agora
+  // "semana"/"mes" run until São Paulo midnight of the 7th/31st day.
   const days = quando === 'hoje' ? 1 : quando === 'semana' ? 7 : 31;
   const limit = startOfDaySaoPaulo(now) + days * DAY;
   return start >= t && start < limit;

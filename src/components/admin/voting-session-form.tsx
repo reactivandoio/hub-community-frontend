@@ -29,7 +29,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { GET_EVENTS } from '@/lib/queries';
+import { GET_EVENTS, PUBLIC_EVENTS_PAGE } from '@/lib/queries';
 import {
   votingSessionSchema,
   type VotingSessionFormValues,
@@ -63,7 +63,7 @@ export function VotingSessionForm({
   const [events, setEvents] = useState<{ label: string; value: string }[]>([]);
   const { data: eventsData } = useQuery(GET_EVENTS, {
     // An admin picker: an unlisted event can hold a voting session like any other.
-    variables: { sort: [{ start_date: 'DESC' }], include_unlisted: true },
+    variables: { sort: [{ start_date: 'DESC' }], include_unlisted: true, pagination: PUBLIC_EVENTS_PAGE },
   });
 
   const form = useForm<VotingSessionFormValues>({
