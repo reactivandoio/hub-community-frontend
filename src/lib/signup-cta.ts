@@ -27,6 +27,20 @@ export interface SignupCtaInput {
   coupon?: string | null;
 }
 
+interface RegistrationProduct {
+  enabled?: boolean | null;
+  can_be_listed?: boolean | null;
+  batches?: { enabled?: boolean | null }[] | null;
+}
+
+/**
+ * Internal registration: listed products with enabled batches, the same filter as the signup page.
+ * Hidden products (can_be_listed false) are not sold there, so they do not count.
+ */
+export function hasInternalRegistration(products: RegistrationProduct[] | null | undefined): boolean {
+  return !!products?.some(p => p.enabled && p.can_be_listed !== false && p.batches?.some(b => b.enabled));
+}
+
 /**
  * Never blocks what the page allowed before REA-101:
  * - batch dates do not close anything: the signup page and the BFF ignore valid_from/valid_until

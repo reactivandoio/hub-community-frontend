@@ -130,6 +130,8 @@ export const GET_EVENTS = gql`
         images
         unlisted
         is_online
+        # Scalar: safe in the normalized cache. The community highlight's "Quero ir" uses it.
+        subscription_link
         products {
           id
           enabled
