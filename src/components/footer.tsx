@@ -15,8 +15,7 @@ export function Footer() {
               <div>
                 <HubLogo tone="dark" className="mb-4 h-8" />
                 <p className="text-zinc-400 mb-4 text-sm leading-relaxed">
-                  Conectando desenvolvedores e comunidades de tecnologia em todo o
-                  Brasil.
+                  A casa open source da sua comunidade.
                 </p>
                 <div className="flex space-x-4">
                   <a
@@ -68,14 +67,10 @@ export function Footer() {
                 <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider text-zinc-300">Suporte</h4>
                 <ul className="space-y-2.5 text-zinc-400 text-sm">
                   <li>
-                    <Link href="/help" className="hover:text-white transition-colors">
-                      Ajuda
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/contact" className="hover:text-white transition-colors">
-                      Contato
-                    </Link>
+                    <a href="mailto:contato@8020digital.com.br" className="hover:text-white transition-colors">
+                      Fale com a gente
+                      <span className="block text-zinc-500">contato@8020digital.com.br</span>
+                    </a>
                   </li>
                   <li>
                     <Link href="/privacy" className="hover:text-white transition-colors">
