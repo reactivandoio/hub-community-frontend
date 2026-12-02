@@ -641,6 +641,35 @@ export const MY_SIGNUPS = gql`
   }
 `;
 
+// REA-101 Etapa 6: the "/minhas-inscricoes" list. Kept apart from MY_SIGNUPS (used by account
+// deletion). `code` and `certificate_code` are what the BFF card must deliver; every sub-object
+// selects `id` so Apollo normalizes it (docs/lessons/2026-12-02-apollo-relacao-rasa-sobrescreve-evento.md).
+export const MY_SIGNUPS_LIST = gql`
+  query MySignupsList {
+    mySignups {
+      id
+      code
+      product_name
+      payment_status
+      holds_place
+      certificate_code
+      event {
+        id
+        slug
+        title
+        start_date
+        end_date
+        images
+        is_online
+        location {
+          id
+          city
+        }
+      }
+    }
+  }
+`;
+
 // The authenticated user's own profile, read fresh from the server.
 export const ME = gql`
   query Me {
