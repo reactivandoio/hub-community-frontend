@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { joinLabel } from '@/lib/community-link';
+import { joinLabel, safeHttpUrl } from '@/lib/community-link';
 
 describe('joinLabel', () => {
   it.each([
     ['https://chat.whatsapp.com/abc', 'Entrar no grupo do WhatsApp'],
-    ['https://wa.me/5562999999999', 'Entrar no grupo do WhatsApp'],
+    // wa.me is a one-to-one chat, not a group.
+    ['https://wa.me/5562999999999', 'Falar no WhatsApp'],
     ['https://t.me/grupo', 'Entrar no grupo do Telegram'],
     ['https://discord.gg/xyz', 'Entrar no Discord'],
     ['https://reactivando.io', 'Acessar a comunidade'],
@@ -15,5 +16,21 @@ describe('joinLabel', () => {
   it('sem link: null (o botão some)', () => {
     expect(joinLabel(undefined)).toBeNull();
     expect(joinLabel('')).toBeNull();
+  });
+  it('link que não é http(s) ou inválido: null (o botão some)', () => {
+    expect(joinLabel('javascript:alert(1)')).toBeNull();
+    expect(joinLabel('data:text/html,x')).toBeNull();
+    expect(joinLabel('chat.whatsapp.com/x')).toBeNull();
+  });
+});
+
+describe('safeHttpUrl', () => {
+  it('só devolve endereços http e https', () => {
+    expect(safeHttpUrl('https://chat.whatsapp.com/x')).toBe('https://chat.whatsapp.com/x');
+    expect(safeHttpUrl('http://reactivando.io')).toBe('http://reactivando.io/');
+    expect(safeHttpUrl(' JavaScript:alert(1)')).toBeNull();
+    expect(safeHttpUrl('mailto:a@b.c')).toBeNull();
+    expect(safeHttpUrl('/relativo')).toBeNull();
+    expect(safeHttpUrl(undefined)).toBeNull();
   });
 });

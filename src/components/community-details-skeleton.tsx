@@ -4,22 +4,23 @@ import { Skeleton } from '@/components/ui/skeleton';
 export function CommunityDetailsSkeleton() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero Skeleton */}
-      <div className="relative min-h-64 md:min-h-80 lg:min-h-96 bg-brand-noite">
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-4 h-full flex items-center py-8 md:py-12">
-          <div className="max-w-4xl w-full">
-            <Skeleton className="h-10 w-3/4 mb-4 bg-white/20" />
-            <Skeleton className="h-5 w-full mb-2 bg-white/20" />
-            <Skeleton className="h-5 w-2/3 mb-6 bg-white/20" />
-            <div className="flex flex-wrap gap-4 mb-6">
-              <Skeleton className="h-5 w-32 bg-white/20" />
-              <Skeleton className="h-5 w-28 bg-white/20" />
-              <Skeleton className="h-5 w-36 bg-white/20" />
-            </div>
-            <div className="flex gap-3">
-              <Skeleton className="h-11 w-48 bg-white/20" />
-              <Skeleton className="h-11 w-36 bg-white/20" />
-            </div>
+      {/* Top skeleton: cover, name, facts, organizers and buttons on the page background. */}
+      <div className="container mx-auto px-4 pt-4">
+        <Skeleton className="aspect-[16/9] w-full rounded-2xl md:aspect-[3/1]" />
+        <div className="mt-6 max-w-4xl space-y-4">
+          <Skeleton className="h-9 w-2/3" />
+          <Skeleton className="h-5 w-full max-w-xl" />
+          <div className="flex flex-wrap gap-6">
+            <Skeleton className="h-5 w-24" />
+            <Skeleton className="h-5 w-44" />
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Skeleton className="h-10 w-36 rounded-full" />
+            <Skeleton className="h-10 w-32 rounded-full" />
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Skeleton className="h-11 w-full rounded-full sm:w-60" />
+            <Skeleton className="h-11 w-full rounded-full sm:w-40" />
           </div>
         </div>
       </div>
