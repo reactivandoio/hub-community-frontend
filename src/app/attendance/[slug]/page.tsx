@@ -27,6 +27,8 @@ import { AdultDeclaration } from '@/components/adult-declaration';
 import { ADULT_DECLARATION_REQUIRED, isAdult } from '@/lib/birth-date';
 import Link from 'next/link';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 // CPF mask: 999.999.999-99
 function maskCpf(value: string): string {
   const clean = value.replace(/\D/g, '').slice(0, 11);
@@ -207,7 +209,7 @@ export default function AttendanceFormPage() {
   if (eventLoading) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -239,7 +241,7 @@ export default function AttendanceFormPage() {
     if (!isHydrated) {
       return (
         <div className="min-h-[80vh] flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary-text" />
         </div>
       );
     }
@@ -264,7 +266,7 @@ export default function AttendanceFormPage() {
       <div className="container max-w-2xl mx-auto py-20 px-4 min-h-[80vh] flex items-center justify-center">
         <Card className="w-full text-center shadow-lg border-primary/10">
           <CardContent className="pt-10 pb-8 flex flex-col items-center">
-            <CheckCircle2 className="w-20 h-20 text-green-500 mb-6" />
+            <CheckCircle2 className="w-20 h-20 text-green-700 dark:text-green-400 mb-6" />
             <h2 className="text-3xl font-bold mb-4">Presença Registrada!</h2>
             <p className="text-muted-foreground mb-8 text-lg max-w-md">
               Sua presença no evento{' '}
@@ -291,7 +293,7 @@ export default function AttendanceFormPage() {
       <Card className="w-full shadow-lg border-primary/10">
         <CardHeader className="text-center space-y-2 pb-8">
           <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-2">
-            <ClipboardCheck className="w-8 h-8 text-primary" />
+            <ClipboardCheck className="w-8 h-8 text-primary-text" />
           </div>
           <CardTitle className="text-3xl font-bold tracking-tight">
             Lista de Presença

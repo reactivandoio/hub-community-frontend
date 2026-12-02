@@ -25,7 +25,7 @@ function UnsubscribeContent() {
         <div className="max-w-md w-full text-center space-y-6">
           {done ? (
             <>
-              <CheckCircle className="mx-auto h-12 w-12 text-primary" aria-hidden />
+              <CheckCircle className="mx-auto h-12 w-12 text-primary-text" aria-hidden />
               <h1 className="text-2xl font-bold">Pronto, você foi descadastrado</h1>
               <p className="text-muted-foreground">
                 Você não vai mais receber convites e lembretes de eventos por e-mail. Os e-mails da sua

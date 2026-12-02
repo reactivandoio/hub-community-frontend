@@ -16,20 +16,20 @@ const adminRoutes = [
     description: 'Crie, edite e exclua eventos. Gerencie certificados e inscrições.',
     href: '/admin/events',
     icon: Calendar,
-    color: 'text-emerald-500',
-    bgColor: 'bg-emerald-500/10',
-    borderHover: 'hover:border-emerald-500/30',
-    shadowHover: 'hover:shadow-emerald-500/5',
+    color: 'text-primary-text',
+    bgColor: 'bg-primary/10',
+    borderHover: 'hover:border-primary/30',
+    shadowHover: 'hover:shadow-primary/5',
   },
   {
     title: 'Gerenciar Palestrantes',
     description: 'Cadastre palestrantes, gerencie avatares e destaques.',
     href: '/admin/speakers',
     icon: Mic,
-    color: 'text-violet-500',
-    bgColor: 'bg-violet-500/10',
-    borderHover: 'hover:border-violet-500/30',
-    shadowHover: 'hover:shadow-violet-500/5',
+    color: 'text-foreground',
+    bgColor: 'bg-secondary',
+    borderHover: 'hover:border-foreground/30',
+    shadowHover: 'hover:shadow-primary/5',
   },
   {
     title: 'Sessões de Votação',
@@ -112,7 +112,7 @@ export default function AdminDashboardPage() {
                     </div>
 
                     {/* Content */}
-                    <h3 className="text-lg font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
+                    <h3 className="text-lg font-semibold text-foreground mb-1 group-hover:text-primary-text transition-colors">
                       {route.title}
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-4">
@@ -120,7 +120,7 @@ export default function AdminDashboardPage() {
                     </p>
 
                     {/* Footer */}
-                    <div className="mt-auto flex items-center text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                    <div className="mt-auto flex items-center text-sm font-medium text-primary-text opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                       Acessar
                       <ArrowRight className="h-4 w-4 ml-1 group-hover:translate-x-0.5 transition-transform" />
                     </div>

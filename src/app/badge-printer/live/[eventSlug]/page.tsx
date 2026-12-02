@@ -52,6 +52,8 @@ import {
   EventSignupsResponse,
 } from '@/lib/types';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 // Station settings survive reloads and are per event.
 const settingsKey = (slug: string) => `badge-printer-live-v1:${slug}`;
 
@@ -329,7 +331,7 @@ export default function LiveBadgePrinterPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
-                <Monitor className="w-6 h-6 text-primary" />
+                <Monitor className="w-6 h-6 text-primary-text" />
               </div>
               <div>
                 <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
@@ -340,7 +342,7 @@ export default function LiveBadgePrinterPage() {
                     variant={isConnected ? 'default' : 'destructive'}
                     className={`gap-1.5 text-xs ${
                       isConnected
-                        ? 'bg-emerald-500/10 text-emerald-600 border-emerald-200/50 dark:text-emerald-400 dark:border-emerald-800/50'
+                        ? 'bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/20'
                         : ''
                     }`}
                   >
@@ -415,7 +417,7 @@ export default function LiveBadgePrinterPage() {
                                 {signup.email || signup.phone_number || 'Sem contato'}
                               </p>
                               {signup.checked_in && (
-                                <p className="text-[10px] uppercase font-bold text-emerald-600 mt-1 inline-flex items-center gap-1">
+                                <p className="text-[10px] uppercase font-bold text-green-700 dark:text-green-400 mt-1 inline-flex items-center gap-1">
                                   <Check className="w-3 h-3" /> Credenciado
                                 </p>
                               )}
@@ -534,7 +536,7 @@ export default function LiveBadgePrinterPage() {
             <Card className="lg:col-span-1">
               <CardHeader className="text-center pb-2">
                 <CardTitle className="text-base flex items-center justify-center gap-2">
-                  <QrCode className="w-4 h-4 text-primary" />
+                  <QrCode className="w-4 h-4 text-primary-text" />
                   QR Code — Check-in
                 </CardTitle>
                 <CardDescription className="text-xs">
@@ -560,7 +562,7 @@ export default function LiveBadgePrinterPage() {
             <Card className="lg:col-span-2">
               <CardHeader>
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Users className="w-4 h-4 text-primary" />
+                  <Users className="w-4 h-4 text-primary-text" />
                   Credenciamento
                 </CardTitle>
               </CardHeader>
@@ -581,11 +583,11 @@ export default function LiveBadgePrinterPage() {
                       Check-ins
                     </div>
                   </div>
-                  <div className="bg-emerald-500/10 p-4 rounded-xl border border-emerald-500/20 text-center">
-                    <div className="text-3xl font-bold text-emerald-700 dark:text-emerald-400">
+                  <div className="bg-green-500/10 p-4 rounded-xl border border-green-500/20 text-center">
+                    <div className="text-3xl font-bold text-green-700 dark:text-green-400">
                       {printedCount}
                     </div>
-                    <div className="text-[10px] uppercase font-bold text-emerald-600 dark:text-emerald-400 tracking-wider mt-1">
+                    <div className="text-[10px] uppercase font-bold text-green-700 dark:text-green-400 tracking-wider mt-1">
                       Impressos
                     </div>
                   </div>
@@ -614,13 +616,13 @@ export default function LiveBadgePrinterPage() {
                           key={pb.signup.id}
                           className={`flex items-center justify-between p-3 rounded-xl border transition-all ${
                             index === 0
-                              ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200/50 dark:border-emerald-800/30 animate-in fade-in slide-in-from-top-2'
+                              ? 'bg-green-500/10 border-green-500/20 animate-in fade-in slide-in-from-top-2'
                               : 'bg-card border-border/50'
                           }`}
                         >
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                              <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                            <div className="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center">
+                              <Check className="w-4 h-4 text-green-700 dark:text-green-400" />
                             </div>
                             <div>
                               <p className="text-sm font-semibold">{pb.signup.name}</p>

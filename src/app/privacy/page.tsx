@@ -168,7 +168,7 @@ export default function PrivacyPage() {
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center">
-                <Shield className="h-5 w-5 text-secondary" />
+                <Shield className="h-5 w-5 text-primary-text" />
               </div>
               <h1 className="text-3xl font-bold text-foreground">
                 Política de Privacidade
@@ -194,7 +194,7 @@ export default function PrivacyPage() {
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="text-sm text-primary hover:underline transition-colors"
+                    className="text-sm text-primary-text hover:underline transition-colors"
                   >
                     {section.title}
                   </a>
@@ -218,7 +218,7 @@ export default function PrivacyPage() {
                       precisar nos escrever, na página{' '}
                       <Link
                         href="/excluir-conta"
-                        className="text-primary hover:underline font-medium"
+                        className="text-primary-text hover:underline font-medium"
                       >
                         Excluir conta
                       </Link>
@@ -240,7 +240,7 @@ export default function PrivacyPage() {
                       utilizamos, consulte nossa{' '}
                       <Link
                         href="/cookies"
-                        className="text-primary hover:underline font-medium"
+                        className="text-primary-text hover:underline font-medium"
                       >
                         Política de Cookies
                       </Link>
@@ -259,19 +259,19 @@ export default function PrivacyPage() {
             <div className="flex flex-wrap gap-4 text-sm">
               <Link
                 href="/terms"
-                className="text-primary hover:underline font-medium"
+                className="text-primary-text hover:underline font-medium"
               >
                 Termos de Uso
               </Link>
               <Link
                 href="/cookies"
-                className="text-primary hover:underline font-medium"
+                className="text-primary-text hover:underline font-medium"
               >
                 Política de Cookies
               </Link>
               <Link
                 href="/excluir-conta"
-                className="text-primary hover:underline font-medium"
+                className="text-primary-text hover:underline font-medium"
               >
                 Excluir conta
               </Link>

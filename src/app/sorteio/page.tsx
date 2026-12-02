@@ -290,7 +290,7 @@ export default function SorteioPage() {
         <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4 px-2">
            <div className="flex items-center gap-3">
               <div className="p-3 bg-primary/10 rounded-xl">
-                 <PartyPopper className="w-6 h-6 text-primary" />
+                 <PartyPopper className="w-6 h-6 text-primary-text" />
               </div>
               <h1 className="text-2xl font-bold tracking-tight">Sorteio de Comunidade</h1>
            </div>
@@ -329,7 +329,7 @@ export default function SorteioPage() {
                       onChange={handleFileUpload}
                       className="hidden"
                     />
-                    <FileUp className="w-16 h-16 text-muted-foreground mx-auto mb-4 group-hover:text-primary transition-all group-hover:-translate-y-1" />
+                    <FileUp className="w-16 h-16 text-muted-foreground mx-auto mb-4 group-hover:text-primary-text transition-all group-hover:-translate-y-1" />
                     <p className="text-foreground font-semibold text-lg">
                       {rawData.length > 0 ? `${rawData.length} itens detectados` : 'Arraste ou clique para enviar'}
                     </p>
@@ -398,7 +398,7 @@ export default function SorteioPage() {
               {/* Participant Counter */}
               <div className="flex justify-center gap-4">
                  <div className="px-4 py-2 bg-secondary/50 rounded-full border border-border flex items-center gap-2 text-sm font-medium">
-                    <Users className="w-4 h-4 text-primary" />
+                    <Users className="w-4 h-4 text-primary-text" />
                     <span>{remainingParticipants.length} participantes restantes</span>
                  </div>
               </div>
@@ -429,7 +429,7 @@ export default function SorteioPage() {
                     <div className={`
                         text-5xl md:text-8xl font-black tracking-tight break-words transition-all
                         ${isRolling ? 'blur-[1px] opacity-70 scale-95' : 'opacity-100'}
-                        ${winner ? 'text-primary' : 'text-foreground'}
+                        ${winner ? 'text-primary-text' : 'text-foreground'}
                     `}>
                         {rollingText}
                     </div>
@@ -479,7 +479,7 @@ export default function SorteioPage() {
                        <Button 
                            variant="ghost"
                            onClick={() => setShowHistory(true)}
-                           className="text-primary hover:text-primary hover:bg-primary/5"
+                           className="text-primary-text hover:text-primary-text hover:bg-primary/5"
                        >
                            <List className="w-4 h-4 mr-2" />
                            Ver Ganhadores ({winnersHistory.length})
@@ -487,7 +487,7 @@ export default function SorteioPage() {
                        <Link href="/vencedores">
                           <Button 
                               variant="ghost"
-                              className="text-primary hover:text-primary hover:bg-primary/5"
+                              className="text-primary-text hover:text-primary-text hover:bg-primary/5"
                           >
                               <Share2 className="w-4 h-4 mr-2" />
                               Abrir Galeria
@@ -519,7 +519,7 @@ export default function SorteioPage() {
                         <CardHeader className="flex flex-row items-center justify-between border-b border-border/50 pb-4">
                           <div>
                             <CardTitle className="text-2xl font-bold flex items-center gap-2">
-                              <Trophy className="w-6 h-6 text-primary" />
+                              <Trophy className="w-6 h-6 text-primary-text" />
                               Lista de Ganhadores
                             </CardTitle>
                             <CardDescription>Participantes já sorteados nesta sessão</CardDescription>
@@ -539,12 +539,12 @@ export default function SorteioPage() {
                                 className="flex items-center justify-between p-4 rounded-xl bg-accent/30 border border-border/50 group hover:border-primary/30 transition-colors"
                               >
                                 <div className="flex items-center gap-3">
-                                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">
+                                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary-text font-bold text-xs">
                                     #{winnersHistory.length - idx}
                                   </div>
                                   <span className="font-semibold text-foreground">{item}</span>
                                 </div>
-                                <Trophy className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
+                                <Trophy className="w-4 h-4 text-primary-text opacity-0 group-hover:opacity-100 transition-opacity" />
                               </motion.div>
                             ))}
                           </div>
@@ -571,7 +571,7 @@ export default function SorteioPage() {
                   >
                     <Card className="bg-card/50 border-primary/20 mt-4 overflow-hidden">
                       <CardContent className="p-6 space-y-4">
-                         <div className="flex items-center gap-2 text-primary">
+                         <div className="flex items-center gap-2 text-primary-text">
                             <ShieldCheck className="w-5 h-5" />
                             <h3 className="font-bold">Aleatoriedade de Nível Militar</h3>
                          </div>

@@ -81,6 +81,8 @@ import { adjustToBrazilTimezone } from '@/utils/event';
 import { AdultDeclaration } from '@/components/adult-declaration';
 import { ADULT_DECLARATION_REQUIRED } from '@/lib/birth-date';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 interface Batch {
   id: string;
   batch_number: number;
@@ -584,7 +586,7 @@ export default function EventSignupPage() {
   if (loading || checkingSignup) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -637,7 +639,7 @@ export default function EventSignupPage() {
 
             <div className="bg-card border border-border rounded-2xl p-8 text-center space-y-6">
               <div className="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mx-auto">
-                <CheckCircle2 className="h-8 w-8 text-green-500" />
+                <CheckCircle2 className="h-8 w-8 text-green-700 dark:text-green-400" />
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-foreground mb-2">Você já está inscrito!</h1>
@@ -651,14 +653,14 @@ export default function EventSignupPage() {
               {event.is_online && callLink && (
                 <div className="bg-primary/5 border border-primary/20 rounded-xl p-6">
                   <div className="flex items-center gap-2 justify-center mb-3">
-                    <Video className="h-5 w-5 text-primary" />
+                    <Video className="h-5 w-5 text-primary-text" />
                     <h3 className="font-semibold text-foreground">Link da Chamada</h3>
                   </div>
                   <a
                     href={callLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-primary hover:underline font-medium"
+                    className="inline-flex items-center gap-2 text-primary-text hover:underline font-medium"
                   >
                     Acessar reunião
                     <ExternalLink className="h-4 w-4" />
@@ -752,7 +754,7 @@ export default function EventSignupPage() {
                     </span>
                   )}
                   {event.is_online && (
-                    <span className="flex items-center gap-1 text-green-400">
+                    <span className="flex items-center gap-1 text-green-700 dark:text-green-400">
                       <Video className="h-4 w-4" />
                       Online
                     </span>
@@ -770,7 +772,7 @@ export default function EventSignupPage() {
                     <p className="font-medium text-foreground">{user?.email}</p>
                   </div>
                   <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                    <span className="text-primary font-bold text-lg">
+                    <span className="text-primary-text font-bold text-lg">
                       {(user?.username || user?.email || '?')[0].toUpperCase()}
                     </span>
                   </div>
@@ -786,7 +788,7 @@ export default function EventSignupPage() {
                   <button
                     type="button"
                     onClick={() => requestLogin({ reason: 'Entre para se inscrever com a sua conta' })}
-                    className="text-sm text-primary hover:underline font-medium"
+                    className="text-sm text-primary-text hover:underline font-medium"
                   >
                     Já tenho conta
                   </button>
@@ -822,7 +824,7 @@ export default function EventSignupPage() {
               ) : (
                 <div className="space-y-4">
                   <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-                    <Ticket className="h-5 w-5 text-primary" />
+                    <Ticket className="h-5 w-5 text-primary-text" />
                     Selecione seu ingresso
                   </h2>
 
@@ -861,7 +863,7 @@ export default function EventSignupPage() {
                                     {batch.batch_number}º Lote
                                   </p>
                                   {batch.half_price_eligible && (
-                                    <span className="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                                    <span className="text-xs text-primary-text bg-primary/10 px-2 py-0.5 rounded-full">
                                       Meia-entrada disponível
                                     </span>
                                   )}
@@ -892,7 +894,7 @@ export default function EventSignupPage() {
                   {selectedBatch && selectedBatch.value > 0 && (
                     <div className="bg-card border border-border rounded-2xl p-6">
                       <h3 className="font-medium text-foreground mb-3 flex items-center gap-2">
-                        <Tag className="h-4 w-4 text-primary" />
+                        <Tag className="h-4 w-4 text-primary-text" />
                         Cupom de desconto
                       </h3>
                       <div className="flex gap-2">
@@ -928,7 +930,7 @@ export default function EventSignupPage() {
                       {couponMessage && (
                         <p
                           className={`text-sm mt-2 ${
-                            couponDiscount || appliedCoupon ? 'text-green-600' : 'text-red-500'
+                            couponDiscount || appliedCoupon ? 'text-green-700 dark:text-green-400' : 'text-red-600 dark:text-red-400'
                           }`}
                         >
                           {couponMessage}
@@ -971,7 +973,7 @@ export default function EventSignupPage() {
                           </span>
                         </div>
                         {discountText && discountCents > 0 && (
-                          <div className="flex justify-between text-green-600">
+                          <div className="flex justify-between text-green-700 dark:text-green-400">
                             <span>{discountText}</span>
                             <span>-{formatCents(discountCents)}</span>
                           </div>
@@ -986,7 +988,7 @@ export default function EventSignupPage() {
                         )}
                         <div className="border-t border-border pt-2 flex justify-between font-bold text-lg">
                           <span>Total</span>
-                          <span className="text-primary">
+                          <span className="text-primary-text">
                             {finalPrice === 0
                               ? 'Grátis'
                               : formatCents(finalPrice)}
@@ -1059,7 +1061,7 @@ export default function EventSignupPage() {
                   </div>
                 )}
                 {discountText && discountCents > 0 && (
-                  <div className="flex justify-between py-2 border-b border-border/30 text-green-600">
+                  <div className="flex justify-between py-2 border-b border-border/30 text-green-700 dark:text-green-400">
                     <span>{discountText}</span>
                     <span>-{formatCents(discountCents)}</span>
                   </div>
@@ -1072,7 +1074,7 @@ export default function EventSignupPage() {
                 )}
                 <div className="flex justify-between py-2 text-lg font-bold">
                   <span>Total</span>
-                  <span className="text-primary">
+                  <span className="text-primary-text">
                     {finalPrice === 0
                       ? 'Grátis'
                       : formatCents(finalPrice)}
@@ -1156,7 +1158,7 @@ export default function EventSignupPage() {
           {step === 'confirm' && !isAuthenticated && (
             <div className="bg-card border border-border rounded-2xl p-6 space-y-6">
               <div className="flex items-center gap-2">
-                <UserPlus className="h-5 w-5 text-primary" />
+                <UserPlus className="h-5 w-5 text-primary-text" />
                 <h2 className="text-lg font-semibold text-foreground">Seus dados</h2>
               </div>
               <p className="text-sm text-muted-foreground">
@@ -1312,7 +1314,7 @@ export default function EventSignupPage() {
           {/* Step: Processing */}
           {step === 'processing' && (
             <div className="bg-card border border-border rounded-2xl p-12 text-center">
-              <Loader2 className="h-12 w-12 animate-spin text-primary mx-auto mb-4" />
+              <Loader2 className="h-12 w-12 animate-spin text-primary-text mx-auto mb-4" />
               <h2 className="text-lg font-semibold text-foreground">Processando inscrição...</h2>
               <p className="text-sm text-muted-foreground mt-2">
                 Aguarde enquanto confirmamos sua inscrição.
@@ -1324,7 +1326,7 @@ export default function EventSignupPage() {
           {step === 'success' && (
             <div className="bg-card border border-border rounded-2xl p-8 text-center space-y-6">
               <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto">
-                <CheckCircle2 className="h-10 w-10 text-green-500" />
+                <CheckCircle2 className="h-10 w-10 text-green-700 dark:text-green-400" />
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-foreground mb-2">
@@ -1348,7 +1350,7 @@ export default function EventSignupPage() {
               {guestResult?.ownSignup && (
                 <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 text-left space-y-2" data-testid="guest-notice">
                   <div className="flex items-center gap-2">
-                    <Mail className="h-5 w-5 text-primary" />
+                    <Mail className="h-5 w-5 text-primary-text" />
                     <h3 className="font-semibold text-foreground">Confira seu email</h3>
                   </div>
                   <p className="text-sm text-muted-foreground">{guestResult.body}</p>
@@ -1359,7 +1361,7 @@ export default function EventSignupPage() {
               {isNewAccount && !guestResult && (
                 <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 text-left">
                   <div className="flex items-center gap-2 mb-2">
-                    <Mail className="h-5 w-5 text-primary" />
+                    <Mail className="h-5 w-5 text-primary-text" />
                     <h3 className="font-semibold text-foreground">Confira seu email</h3>
                   </div>
                   <p className="text-sm text-muted-foreground">
@@ -1372,7 +1374,7 @@ export default function EventSignupPage() {
               {event.is_online && (
                 <div className="bg-primary/5 border border-primary/20 rounded-xl p-6">
                   <div className="flex items-center gap-2 justify-center mb-3">
-                    <Video className="h-5 w-5 text-primary" />
+                    <Video className="h-5 w-5 text-primary-text" />
                     <h3 className="font-semibold text-foreground">Evento Online</h3>
                   </div>
                   <p className="text-sm text-muted-foreground mb-2">

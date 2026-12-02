@@ -76,7 +76,7 @@ export function DuplicateCpfGroups() {
                 {group.users.map((user) => (
                   <TableRow key={user.id}>
                     <TableCell>
-                      <GuardedLink href={adminUserHref(user.id)} className="font-medium text-primary hover:underline">
+                      <GuardedLink href={adminUserHref(user.id)} className="font-medium text-primary-text hover:underline">
                         {user.name || 'Sem nome'}
                       </GuardedLink>
                       <div className="break-all text-sm text-muted-foreground">{user.email} · #{user.id}</div>

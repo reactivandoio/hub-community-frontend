@@ -127,7 +127,7 @@ export default function TermsPage() {
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                <FileText className="h-5 w-5 text-primary" />
+                <FileText className="h-5 w-5 text-primary-text" />
               </div>
               <h1 className="text-3xl font-bold text-foreground">
                 Termos de Uso do Serviço
@@ -153,7 +153,7 @@ export default function TermsPage() {
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="text-sm text-primary hover:underline transition-colors"
+                    className="text-sm text-primary-text hover:underline transition-colors"
                   >
                     {section.title}
                   </a>
@@ -176,7 +176,7 @@ export default function TermsPage() {
                       regidos pela nossa{' '}
                       <Link
                         href="/privacy"
-                        className="text-primary hover:underline font-medium"
+                        className="text-primary-text hover:underline font-medium"
                       >
                         Política de Privacidade
                       </Link>
@@ -189,7 +189,7 @@ export default function TermsPage() {
                       consulte nossa{' '}
                       <Link
                         href="/cookies"
-                        className="text-primary hover:underline font-medium"
+                        className="text-primary-text hover:underline font-medium"
                       >
                         Política de Cookies
                       </Link>
@@ -208,13 +208,13 @@ export default function TermsPage() {
             <div className="flex flex-wrap gap-4 text-sm">
               <Link
                 href="/privacy"
-                className="text-primary hover:underline font-medium"
+                className="text-primary-text hover:underline font-medium"
               >
                 Política de Privacidade
               </Link>
               <Link
                 href="/cookies"
-                className="text-primary hover:underline font-medium"
+                className="text-primary-text hover:underline font-medium"
               >
                 Política de Cookies
               </Link>

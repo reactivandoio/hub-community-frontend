@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Desenvolvimento em Docker (REA-21): cópia local do .env.dev.example
 .env.dev
+
+# env locais (segredos): nunca commitar
+.env*.local

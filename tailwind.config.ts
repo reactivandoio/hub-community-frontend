@@ -23,6 +23,22 @@ const config: Config = {
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
+          text: 'hsl(var(--primary-text))',
+        },
+        highlight: {
+          DEFAULT: 'hsl(var(--highlight))',
+          foreground: 'hsl(var(--highlight-foreground))',
+        },
+        // Só para ilustração/arte, onde a cor não é papel de tema (spec §5.3).
+        brand: {
+          jade: '#00875A',
+          'jade-escuro': '#00704B',
+          'jade-vivo': '#00C27C',
+          sol: '#FFB800',
+          tinta: '#0E1A2B',
+          nevoa: '#EEF6F2',
+          noite: '#0B1220',
+          ceu: '#5AB4E8',
         },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
@@ -60,6 +76,10 @@ const config: Config = {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+      },
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

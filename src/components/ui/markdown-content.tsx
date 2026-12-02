@@ -92,11 +92,11 @@ export function MarkdownContent({ content, className }: MarkdownContentProps) {
       className={cn(
         'prose prose-sm sm:prose-base dark:prose-invert max-w-none break-words',
         'prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:my-3',
-        'prose-li:text-muted-foreground prose-li:my-1 prose-li:marker:text-primary',
+        'prose-li:text-muted-foreground prose-li:my-1 prose-li:marker:text-primary-text',
         'prose-ul:my-3 prose-ol:my-3',
         'prose-strong:text-foreground prose-strong:font-semibold',
         'prose-em:text-foreground/90',
-        'prose-a:text-primary prose-a:font-medium prose-a:underline-offset-4 prose-a:decoration-primary/40 hover:prose-a:decoration-primary',
+        'prose-a:text-primary-text prose-a:font-medium prose-a:underline-offset-4 prose-a:decoration-primary/40 hover:prose-a:decoration-primary',
         'prose-blockquote:border-l-primary prose-blockquote:bg-primary/5 prose-blockquote:rounded-r-lg prose-blockquote:py-1 prose-blockquote:not-italic prose-blockquote:text-muted-foreground',
         'prose-code:before:content-none prose-code:after:content-none prose-code:bg-muted prose-code:text-foreground prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal',
         'prose-pre:bg-muted prose-pre:text-foreground prose-pre:border prose-pre:border-border/50 [&_pre_code]:bg-transparent [&_pre_code]:p-0',

@@ -26,7 +26,7 @@ export function CertificateCard({ certificate, config, showPreview = false }: Ce
     <Card className="shadow-lg border-primary/10">
       <CardHeader className="text-center">
         <div className="mx-auto w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-2">
-          <Award className="w-8 h-8 text-primary" />
+          <Award className="w-8 h-8 text-primary-text" />
         </div>
         <CardTitle className="text-2xl">{certificate.name}</CardTitle>
         {event ? (

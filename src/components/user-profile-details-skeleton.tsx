@@ -5,7 +5,7 @@ export function UserProfileDetailsSkeleton() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-700 py-10 sm:py-12 lg:py-16 xl:py-20">
+      <div className="bg-brand-noite py-10 sm:py-12 lg:py-16 xl:py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center gap-4 lg:flex-row lg:items-center lg:gap-6">
             <Skeleton className="h-24 w-24 sm:h-28 sm:w-28 lg:h-32 lg:w-32 rounded-full bg-white/20" />

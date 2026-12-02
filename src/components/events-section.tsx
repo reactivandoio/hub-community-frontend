@@ -7,6 +7,7 @@ import Link from 'next/link';
 import React from 'react';
 
 import { StaggerContainer, StaggerItem } from '@/components/animations';
+import { LoadError } from '@/components/load-error';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -29,7 +30,7 @@ export function EventsSection({
 
   const [createAgendaMutation] = useMutation(CREATE_AGENDA);
 
-  const { data, error } = useQuery<EventsResponse>(GET_EVENTS, {
+  const { data, error, refetch } = useQuery<EventsResponse>(GET_EVENTS, {
     variables: {
       filters: debouncedSearchTerm
         ? { title: { contains: debouncedSearchTerm } }
@@ -96,23 +97,10 @@ export function EventsSection({
     withLogin(() => createAgenda(event), 'Entre para salvar o evento na sua agenda');
 
   if (error) {
+    console.error('Error loading events:', error);
     return (
-      <div className="text-center py-12">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md mx-auto">
-          <h3 className="text-lg font-semibold text-red-800 mb-2">
-            Erro de Conexão
-          </h3>
-          <p className="text-red-600 mb-4">
-            Não foi possível conectar ao servidor GraphQL. Verifique se o
-            servidor está rodando.
-          </p>
-          <details className="text-sm text-red-500">
-            <summary className="cursor-pointer">Detalhes do erro</summary>
-            <pre className="mt-2 text-xs bg-red-100 p-2 rounded overflow-auto">
-              {error.message}
-            </pre>
-          </details>
-        </div>
+      <div className="py-12 max-w-md mx-auto">
+        <LoadError what="os eventos" onRetry={() => refetch()} />
       </div>
     );
   }
@@ -154,7 +142,7 @@ export function EventsSection({
               {/* Event Info */}
               <CardContent className="p-4 flex flex-col flex-1">
                 {/* Title */}
-                <h3 className="font-bold text-foreground text-lg leading-snug mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                <h3 className="font-bold text-foreground text-lg leading-snug mb-2 line-clamp-2 group-hover:text-primary-text transition-colors">
                   {typeof event.title === 'string' ? event.title : 'Evento'}
                 </h3>
 

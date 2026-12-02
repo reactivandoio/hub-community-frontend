@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@apollo/client';
-import { Calendar, MapPin, Search, Sparkles, Users } from 'lucide-react';
+import { Calendar, MapPin, Search } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense, useState } from 'react';
@@ -24,6 +24,8 @@ import { Event, EventsResponse } from '@/lib/types';
 import { adjustToBrazilTimezone } from '@/utils/event';
 import { CommunityGridSkeleton } from '../components/community-grid-skeleton';
 import { EventsSectionSkeleton } from '../components/events-section-skeleton';
+
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
 
 function EventSearchResults() {
   const { debouncedSearchTerm } = useFilters();
@@ -148,21 +150,13 @@ export default function HomePage() {
         {!searchTerm && (
           <AnimateOnScroll>
             <div className="max-w-2xl mx-auto text-center mb-16 px-4">
-              <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4 leading-tight">
-                A plataforma para{' '}
-                <span className="inline-flex items-center"><Users className="h-7 w-7 md:h-8 md:w-8 text-primary mx-1" /></span>{' '}
-                comunidades.{' '}
+              <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4 leading-tight">
+                Encontre sua comunidade.{' '}
                 <br className="hidden sm:block" />
-                Onde{' '}
-                <span className="inline-flex items-center"><Sparkles className="h-7 w-7 md:h-8 md:w-8 text-secondary mx-1" /></span>{' '}
-                interesses se tornam{' '}
-                <span className="inline-flex items-center">💜</span>{' '}
-                conexões.
+                Apareça no próximo encontro.
               </h1>
               <p className="text-muted-foreground text-base md:text-lg mb-8 max-w-lg mx-auto leading-relaxed">
-                Descubra comunidades de tecnologia, participe de eventos incríveis
-                e conecte-se com pessoas que compartilham seus interesses.
-                Eventos estão acontecendo todos os dias — junte-se agora.
+                A casa open source da sua comunidade.
               </p>
               <Link href="/communities">
                 <Button size="lg" className="rounded-full px-8 text-base font-semibold">

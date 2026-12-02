@@ -136,7 +136,7 @@ export default function ProfilePage() {
             unoptimized
           />
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-700" />
+          <div className="absolute inset-0 bg-brand-noite" />
         )}
         <div className="absolute inset-0 bg-black/80" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent" />
@@ -203,7 +203,7 @@ export default function ProfilePage() {
               <div className="px-5 sm:px-6 py-3.5 flex items-center gap-4 border-t border-border/40">
                 <div className={`flex items-center justify-center h-10 w-10 rounded-xl flex-shrink-0 ${
                   user?.phone
-                    ? 'bg-emerald-500/10 text-emerald-500'
+                    ? 'bg-primary/10 text-primary-text'
                     : 'bg-amber-500/10 text-amber-500'
                 }`}>
                   <Phone className="h-5 w-5" />
@@ -218,7 +218,7 @@ export default function ProfilePage() {
 
               {/* Username Row */}
               <div className="px-5 sm:px-6 py-3.5 flex items-center gap-4 border-t border-border/40">
-                <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-violet-500/10 text-violet-500 flex-shrink-0">
+                <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-secondary text-foreground flex-shrink-0">
                   <User className="h-5 w-5" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -273,7 +273,7 @@ export default function ProfilePage() {
                   <p className="text-xs text-red-500 mt-2">{phoneError}</p>
                 )}
                 {phoneSuccess && (
-                  <p className="text-xs text-emerald-600 mt-2 flex items-center gap-1">
+                  <p className="text-xs text-primary-text mt-2 flex items-center gap-1">
                     <Check className="h-3.5 w-3.5" />
                     Telefone atualizado com sucesso!
                   </p>
@@ -342,13 +342,13 @@ export default function ProfilePage() {
                             unoptimized
                           />
                         ) : (
-                          <div className="h-full w-full bg-gradient-to-br from-violet-500/20 to-blue-500/20 flex items-center justify-center">
+                          <div className="h-full w-full bg-secondary flex items-center justify-center">
                             <Calendar className="h-6 w-6 text-muted-foreground/60" />
                           </div>
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="text-sm font-medium text-foreground truncate group-hover:text-primary transition-colors">
+                        <h4 className="text-sm font-medium text-foreground truncate group-hover:text-primary-text transition-colors">
                           {agenda?.event?.title}
                         </h4>
                         <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
@@ -381,7 +381,7 @@ export default function ProfilePage() {
 
               <div className="px-5 sm:px-6 py-4 border-t border-border/40">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-purple-500/10 text-purple-500 flex-shrink-0">
+                  <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-secondary text-foreground flex-shrink-0">
                     <Palette className="h-5 w-5" />
                   </div>
                   <div>

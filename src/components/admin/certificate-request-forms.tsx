@@ -34,6 +34,8 @@ import type {
   UpdateCertificateRequestFormResponse,
 } from '@/lib/types';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 // Starting points for the category field — it stays a free-text input so an event can
 // invent its own ("Equipe de apoio", "Jurado"…).
 const CATEGORY_SUGGESTIONS = ['Organizador', 'Mentor', 'Palestrante', 'Voluntário', 'Staff'];
@@ -130,7 +132,7 @@ export function CertificateRequestForms({ eventId }: Props) {
   if (loading) {
     return (
       <div className="flex justify-center py-16">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -182,7 +184,7 @@ export function CertificateRequestForms({ eventId }: Props) {
                   </div>
                   <div className="flex items-center gap-1">
                     <Button variant="ghost" size="icon" onClick={() => copyLink(form)} aria-label="Copiar link">
-                      {copied === form.id ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
+                      {copied === form.id ? <Check className="w-4 h-4 text-green-700 dark:text-green-400" /> : <Copy className="w-4 h-4" />}
                     </Button>
                     <Button
                       variant="ghost"

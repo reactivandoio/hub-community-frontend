@@ -93,7 +93,7 @@ export default function SolicitarCertificadoPage() {
   if (loading) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -118,7 +118,7 @@ export default function SolicitarCertificadoPage() {
 
   if (sent) {
     return (
-      <Message icon={<CheckCircle2 className="w-10 h-10 text-primary" />} title="Solicitação enviada">
+      <Message icon={<CheckCircle2 className="w-10 h-10 text-primary-text" />} title="Solicitação enviada">
         <p>
           Sua solicitação de certificado como <strong>{category}</strong> em &quot;{event.title}&quot; foi
           registrada. A organização vai emitir e enviar por e-mail.

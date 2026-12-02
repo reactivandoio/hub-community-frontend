@@ -235,7 +235,7 @@ export default function EditProfilePage() {
             unoptimized
           />
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-700" />
+          <div className="absolute inset-0 bg-brand-noite" />
         )}
         <div className="absolute inset-0 bg-black/80" />
 
@@ -453,7 +453,7 @@ export default function EditProfilePage() {
 
                 <div className="space-y-2">
                   <Label htmlFor="website" className="flex items-center gap-2 text-sm">
-                    <Globe className="h-4 w-4 text-emerald-500" />
+                    <Globe className="h-4 w-4 text-primary-text" />
                     Website
                   </Label>
                   <Input
@@ -482,9 +482,9 @@ export default function EditProfilePage() {
               )}
 
               {success && (
-                <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3 flex items-center gap-2">
-                  <Check className="h-4 w-4 text-emerald-500" />
-                  <p className="text-sm text-emerald-600 dark:text-emerald-400">
+                <div className="bg-primary/10 border border-primary/20 rounded-xl p-3 flex items-center gap-2">
+                  <Check className="h-4 w-4 text-primary-text" />
+                  <p className="text-sm text-primary-text">
                     Perfil atualizado com sucesso!
                   </p>
                 </div>

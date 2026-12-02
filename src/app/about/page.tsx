@@ -41,8 +41,8 @@ const values = [
     title: 'Foco',
     description:
       'Mantemos o foco em conectar pessoas com as oportunidades certas.',
-    color: 'text-emerald-500',
-    bg: 'bg-emerald-500/10',
+    color: 'text-primary-text',
+    bg: 'bg-primary/10',
   },
   {
     icon: Heart,
@@ -125,7 +125,7 @@ export default function AboutPage() {
             <div className="max-w-3xl">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center">
-                  <Info className="h-5 w-5 text-secondary" />
+                  <Info className="h-5 w-5 text-primary-text" />
                 </div>
                 <h1 className="text-3xl font-bold text-foreground">
                   Sobre o Hub Community
@@ -147,14 +147,14 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <Sparkles className="h-5 w-5 text-primary" />
-                  <span className="text-sm font-semibold text-primary uppercase tracking-wider">
+                  <Sparkles className="h-5 w-5 text-primary-text" />
+                  <span className="text-sm font-semibold text-primary-text uppercase tracking-wider">
                     Nossa História
                   </span>
                 </div>
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6 leading-tight">
                   De uma ideia local para uma{' '}
-                  <span className="text-primary">plataforma nacional</span>
+                  <span className="text-primary-text">plataforma nacional</span>
                 </h2>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
                   O HubCommunity nasceu da necessidade de centralizar informações
@@ -197,7 +197,7 @@ export default function AboutPage() {
                   <StaggerItem key={stat.label}>
                     <div className="relative rounded-2xl border border-border/50 bg-card p-6 text-center hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300">
                       <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3">
-                        <Icon className="h-5 w-5 text-primary" />
+                        <Icon className="h-5 w-5 text-primary-text" />
                       </div>
                       <div className="text-3xl font-bold text-foreground mb-1">
                         {stat.value}
@@ -255,8 +255,8 @@ export default function AboutPage() {
         <AnimateOnScroll>
           <section className="mb-20">
             <div className="flex items-center gap-2 mb-2">
-              <Users className="h-5 w-5 text-secondary" />
-              <span className="text-sm font-semibold text-secondary uppercase tracking-wider">
+              <Users className="h-5 w-5 text-primary-text" />
+              <span className="text-sm font-semibold text-primary-text uppercase tracking-wider">
                 Equipe
               </span>
             </div>
@@ -290,7 +290,7 @@ export default function AboutPage() {
                       <h3 className="text-base font-semibold text-foreground mb-0.5">
                         {member.name}
                       </h3>
-                      <p className="text-xs font-medium text-primary mb-3">
+                      <p className="text-xs font-medium text-primary-text mb-3">
                         {member.role}
                       </p>
                       <p className="text-xs text-muted-foreground leading-relaxed mb-4 line-clamp-3">
@@ -348,7 +348,7 @@ export default function AboutPage() {
 
               <div className="relative p-8 md:p-12 text-center">
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <Mail className="h-6 w-6 text-primary" />
+                  <Mail className="h-6 w-6 text-primary-text" />
                 </div>
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
                   Entre em Contato

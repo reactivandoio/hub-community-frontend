@@ -1,5 +1,4 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Sora } from 'next/font/google';
 import type React from 'react';
 import { Toaster as SonnerToaster } from 'sonner';
 
@@ -21,26 +20,10 @@ import { FilterProvider } from '@/contexts/filter-context';
 import { LoginPromptProvider } from '@/contexts/login-prompt-context';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const sora = Sora({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-display', display: 'swap' });
 
-export const metadata: Metadata = {
-  title: 'Hub Community',
-  description: 'A casa open source da sua comunidade',
-  keywords: 'tecnologia, comunidades, eventos, programação, desenvolvimento',
-  manifest: '/manifest.json',
-  icons: {
-    icon: '/images/logo-square.png',
-    apple: '/apple-touch-icon.png',
-  },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'Hub Community',
-  },
-  other: {
-    'mobile-web-app-capable': 'yes',
-  },
-};
+export { metadata, viewport } from '@/app/site-metadata';
 
 export default function RootLayout({
   children,
@@ -48,11 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
-      <head>
-        <meta name="theme-color" content="#7c3aed" />
-      </head>
-      <body className={inter.className}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${inter.variable} ${sora.variable}`}>
+      <body className="font-sans">
         <FirebaseProvider>
           <ApolloProviderWrapper>
             <AuthProvider>

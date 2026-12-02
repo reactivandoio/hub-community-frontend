@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { SIGNUP_PAYMENT_STATUS } from '@/lib/queries';
 import type { SignupPaymentStatus } from '@/lib/types';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 interface GuestPaymentResumeProps {
   signupId: string;
   /** Leaves the payment link and shows the signup form again. */
@@ -31,7 +33,7 @@ export function GuestPaymentResume({ signupId, onStartOver }: GuestPaymentResume
   if (loading) {
     return (
       <div className="bg-card border border-border rounded-2xl p-12 flex justify-center" data-testid="payment-resume-loading">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -39,7 +41,7 @@ export function GuestPaymentResume({ signupId, onStartOver }: GuestPaymentResume
   if (paid || status?.status === 'CONFIRMED') {
     return (
       <div className="bg-card border border-border rounded-2xl p-8 text-center space-y-4">
-        <CheckCircle2 className="h-10 w-10 text-green-500 mx-auto" />
+        <CheckCircle2 className="h-10 w-10 text-green-700 dark:text-green-400 mx-auto" />
         <h2 className="text-xl font-bold text-foreground">Pagamento confirmado</h2>
         <p className="text-sm text-muted-foreground">
           Sua inscrição está confirmada. O ingresso foi enviado para o seu e-mail.

@@ -168,7 +168,7 @@ export default function CookiesPage() {
               <li>
                 <a
                   href="#o-que-sao"
-                  className="text-sm text-primary hover:underline transition-colors"
+                  className="text-sm text-primary-text hover:underline transition-colors"
                 >
                   1. O que são Cookies
                 </a>
@@ -176,7 +176,7 @@ export default function CookiesPage() {
               <li>
                 <a
                   href="#cookies-utilizados"
-                  className="text-sm text-primary hover:underline transition-colors"
+                  className="text-sm text-primary-text hover:underline transition-colors"
                 >
                   2. Cookies que Utilizamos
                 </a>
@@ -185,7 +185,7 @@ export default function CookiesPage() {
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="text-sm text-primary hover:underline transition-colors"
+                    className="text-sm text-primary-text hover:underline transition-colors"
                   >
                     {section.title}
                   </a>
@@ -294,7 +294,7 @@ export default function CookiesPage() {
                     href="https://firebase.google.com/support/privacy"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:underline font-medium"
+                    className="text-primary-text hover:underline font-medium"
                   >
                     Política de Privacidade do Firebase
                   </a>
@@ -313,7 +313,7 @@ export default function CookiesPage() {
                     href="https://policies.google.com/privacy"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:underline font-medium"
+                    className="text-primary-text hover:underline font-medium"
                   >
                     Política de Privacidade do Google
                   </a>
@@ -340,13 +340,13 @@ export default function CookiesPage() {
             <div className="flex flex-wrap gap-4 text-sm">
               <Link
                 href="/terms"
-                className="text-primary hover:underline font-medium"
+                className="text-primary-text hover:underline font-medium"
               >
                 Termos de Uso
               </Link>
               <Link
                 href="/privacy"
-                className="text-primary hover:underline font-medium"
+                className="text-primary-text hover:underline font-medium"
               >
                 Política de Privacidade
               </Link>

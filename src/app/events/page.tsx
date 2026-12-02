@@ -23,7 +23,7 @@ export default function EventsPage() {
             <div className="max-w-3xl">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <Sparkles className="h-5 w-5 text-primary" />
+                  <Sparkles className="h-5 w-5 text-primary-text" />
                 </div>
                 <h1 className="text-3xl font-bold text-foreground">
                   Eventos
@@ -62,7 +62,7 @@ export default function EventsPage() {
         <FadeIn direction="up" duration={0.3} delay={0.1}>
           <section className="mb-16">
             <h2 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-primary" />
+              <Calendar className="h-5 w-5 text-primary-text" />
               Próximos Eventos
             </h2>
             <Suspense fallback={<EventsSectionSkeleton />}>

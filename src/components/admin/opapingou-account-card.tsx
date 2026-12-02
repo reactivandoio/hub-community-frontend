@@ -48,7 +48,7 @@ interface OpaPingouAccountCardProps {
 
 type AccountData = { eventOpaPingouAccount: EventOpaPingouAccount };
 
-const externalLink = 'text-primary underline underline-offset-2';
+const externalLink = 'text-primary-text underline underline-offset-2';
 
 /**
  * REA-12: which Opa Pingou account charges the paid lots of the event. The key is typed here,
@@ -246,7 +246,7 @@ export function OpaPingouAccountCard({
           {connection ? (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-muted/50 p-3">
               <p className="text-sm flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-primary-text shrink-0" />
                 <span>
                   Conectada: <span className="font-medium">{connectionLabel(connection)}</span>
                 </span>

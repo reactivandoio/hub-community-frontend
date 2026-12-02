@@ -7,6 +7,7 @@ import Link from 'next/link';
 import React from 'react';
 
 import { StaggerContainer, StaggerItem } from '@/components/animations';
+import { LoadError } from '@/components/load-error';
 import { Badge } from '@/components/ui/badge';
 import { useFilters } from '@/contexts/filter-context';
 import { GET_COMMUNITIES } from '@/lib/queries';
@@ -21,7 +22,7 @@ export function CommunityGrid({
 }) {
   const { debouncedSearchTerm } = useFilters();
 
-  const { data, error } = useQuery<CommunitiesResponse>(GET_COMMUNITIES, {
+  const { data, error, refetch } = useQuery<CommunitiesResponse>(GET_COMMUNITIES, {
     variables: {
       filters: debouncedSearchTerm ? { title: { contains: 'over' } } : {},
     },
@@ -38,26 +39,10 @@ export function CommunityGrid({
   }, [onCountChange, communities.length]);
 
   if (error) {
+    console.error('Error loading communities:', error);
     return (
-      <div className="text-center py-16">
-        <div className="bg-destructive/5 border border-destructive/20 rounded-2xl p-8 max-w-md mx-auto">
-          <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mx-auto mb-4">
-            <span className="text-2xl">⚠️</span>
-          </div>
-          <h3 className="text-lg font-semibold text-foreground mb-2">
-            Erro de Conexão
-          </h3>
-          <p className="text-muted-foreground text-sm mb-4">
-            Não foi possível conectar ao servidor. Verifique se o
-            servidor está rodando.
-          </p>
-          <details className="text-sm text-muted-foreground">
-            <summary className="cursor-pointer hover:text-foreground transition-colors">Detalhes do erro</summary>
-            <pre className="mt-2 text-xs bg-muted p-3 rounded-xl overflow-auto text-left">
-              {error.message}
-            </pre>
-          </details>
-        </div>
+      <div className="py-16 max-w-md mx-auto">
+        <LoadError what="as comunidades" onRetry={() => refetch()} />
       </div>
     );
   }
@@ -74,7 +59,7 @@ export function CommunityGrid({
             : 'Nenhuma comunidade disponível'}
         </p>
         {debouncedSearchTerm && (
-          <p className="text-muted-foreground/60 text-sm mt-1">
+          <p className="text-muted-foreground text-sm mt-1">
             Tente buscar com outros termos
           </p>
         )}
@@ -85,7 +70,7 @@ export function CommunityGrid({
   return (
     <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {communities?.map((community: Community) => {
-        const imageSrc = community.images?.[0] || '/placeholder.svg';
+        const imageSrc = community.images?.[0];
         const communityNextEvents = getNextFutureEvents(community.events || []);
 
         return (
@@ -94,19 +79,25 @@ export function CommunityGrid({
               <div className="relative flex flex-col h-full rounded-2xl border border-border/50 bg-card overflow-hidden hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300">
                 {/* Image with overlay gradient */}
                 <div className="relative h-44 overflow-hidden bg-muted">
-                  <Image
-                    src={imageSrc}
-                    alt={
-                      typeof community.title === 'string'
-                        ? community.title
-                        : 'Community'
-                    }
-                    width={400}
-                    height={176}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                    unoptimized
-                    suppressHydrationWarning
-                  />
+                  {imageSrc ? (
+                    <Image
+                      src={imageSrc}
+                      alt={
+                        typeof community.title === 'string'
+                          ? community.title
+                          : 'Community'
+                      }
+                      width={400}
+                      height={176}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                      unoptimized
+                      suppressHydrationWarning
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-muted">
+                      <Users className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
+                    </div>
+                  )}
                   {/* Subtle bottom gradient for image-to-content transition */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
 
@@ -123,7 +114,7 @@ export function CommunityGrid({
 
                 {/* Content */}
                 <div className="flex flex-col flex-1 p-4">
-                  <h3 className="text-base font-semibold text-foreground mb-1 group-hover:text-primary transition-colors line-clamp-1">
+                  <h3 className="text-base font-semibold text-foreground mb-1 group-hover:text-primary-text transition-colors line-clamp-1">
                     {typeof community.title === 'string'
                       ? community.title
                       : 'Título não disponível'}
@@ -154,7 +145,7 @@ export function CommunityGrid({
                   <div className="mt-auto flex items-center justify-between pt-3 border-t border-border/40">
                     {!!communityNextEvents?.length ? (
                       <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <Calendar className="h-3.5 w-3.5 text-primary" />
+                        <Calendar className="h-3.5 w-3.5 text-primary-text" />
                         <span>
                           Próximo:{' '}
                           {adjustToBrazilTimezone(
@@ -166,11 +157,11 @@ export function CommunityGrid({
                         </span>
                       </div>
                     ) : (
-                      <span className="text-xs text-muted-foreground/50">
+                      <span className="text-xs text-muted-foreground">
                         Sem eventos próximos
                       </span>
                     )}
-                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all duration-200" />
+                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary-text group-hover:translate-x-0.5 transition-all duration-200" />
                   </div>
                 </div>
               </div>

@@ -31,6 +31,8 @@ import {
 import { SIGNUP_PAYMENT_STATUS } from '@/lib/queries';
 import type { PaymentKind, SignupPayment, SignupPaymentStatus } from '@/lib/types';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 const POLL_MS = 4000;
 
 interface SignupPixPaymentProps {
@@ -137,7 +139,7 @@ export function SignupPixPayment({
         href={refund.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 text-primary underline underline-offset-2"
+        className="inline-flex items-center gap-1 text-primary-text underline underline-offset-2"
       >
         <MessageCircle className="h-3 w-3" />
         WhatsApp do suporte
@@ -185,12 +187,12 @@ export function SignupPixPayment({
       <div className="space-y-2">
         <h2 className="text-xl font-bold text-foreground">Pagamento pendente</h2>
         {value ? (
-          <p className="text-2xl font-bold text-primary" data-testid="payment-value">
+          <p className="text-2xl font-bold text-primary-text" data-testid="payment-value">
             {formatCents(value)}
           </p>
         ) : null}
         {discount && originalValue > Number(value) && (
-          <p className="text-sm text-green-600">
+          <p className="text-sm text-green-700 dark:text-green-400">
             {discount}: de {formatCents(originalValue)} por {formatCents(value)}
           </p>
         )}
@@ -268,7 +270,7 @@ export function SignupPixPayment({
           <div className="flex items-center gap-2 max-w-md mx-auto">
             <Input value={brCode} readOnly className="text-xs font-mono" aria-label="Pix copia e cola" />
             <Button variant="outline" size="sm" onClick={copy} aria-label="Copiar código Pix">
-              {copied ? <CheckCircle2 className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+              {copied ? <CheckCircle2 className="h-4 w-4 text-green-700 dark:text-green-400" /> : <Copy className="h-4 w-4" />}
             </Button>
           </div>
         </div>

@@ -34,6 +34,8 @@ import {
   getPastEvents,
 } from '../utils/event';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 interface CommunityDetailsProps {
   slugOrId: string;
 }
@@ -268,7 +270,7 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm text-primary hover:underline"
+                    className="flex items-center gap-1.5 text-sm text-primary-text hover:underline"
                   >
                     <link.Icon className="h-4 w-4" />
                     {link.media.charAt(0).toUpperCase() + link.media.slice(1)}
@@ -332,17 +334,17 @@ function EventCardGrid({
     variant === 'ongoing'
       ? 'border-green-500/50 hover:border-green-500'
       : variant === 'past'
-        ? 'border-border/60 hover:border-primary/30 opacity-80 hover:opacity-100'
+        ? 'border-border/60 hover:border-primary/30'
         : 'border-border/60 hover:border-primary/30';
 
   const hoverTitleClass =
     variant === 'ongoing'
-      ? 'group-hover:text-green-600'
-      : 'group-hover:text-primary';
+      ? 'group-hover:text-green-700 dark:group-hover:text-green-400'
+      : 'group-hover:text-primary-text';
 
   const badgeEl =
     variant === 'ongoing' ? (
-      <Badge className="absolute top-3 left-3 bg-green-600 text-white text-xs">
+      <Badge className="absolute top-3 left-3 bg-green-700 text-white text-xs">
         Ao Vivo
       </Badge>
     ) : variant === 'past' ? (
@@ -372,7 +374,7 @@ function EventCardGrid({
                 alt={typeof event.title === 'string' ? event.title : 'Event'}
                 width={400}
                 height={300}
-                className="aspect-[4/3] w-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                className={`aspect-[4/3] w-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ${variant === 'past' ? 'opacity-80 group-hover:opacity-100' : ''}`}
                 unoptimized
               />
               {badgeEl}

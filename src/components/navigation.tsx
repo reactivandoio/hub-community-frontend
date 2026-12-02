@@ -1,11 +1,11 @@
 'use client';
 
 import { Calendar, Home, Info, LogIn, LogOut, Menu, Users, CalendarDays, User, X } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Suspense } from 'react';
 
+import { HubLogo } from '@/components/brand/hub-logo';
 import { ModeToggle } from '@/components/mode-toggle';
 import { Button } from '@/components/ui/button';
 import {
@@ -52,39 +52,32 @@ function NavigationContent() {
           <div className="flex items-center justify-between h-14">
             {/* Logo */}
             <Link href="/" className="flex items-center">
-              <Image
-                src="/images/logo-horizontal-raw.png"
-                alt="Hub Community"
-                width={200}
-                height={40}
-                priority
-                className="h-8 w-auto"
-              />
+              <HubLogo className="h-7" />
             </Link>
 
             {/* Desktop Menu */}
             <div className="flex items-center space-x-8">
               <Link
                 href="/"
-                className={`transition-colors ${isActive('/') ? 'text-primary font-medium' : 'text-muted-foreground hover:text-primary'}`}
+                className={`transition-colors ${isActive('/') ? 'text-primary-text font-medium' : 'text-muted-foreground hover:text-primary-text'}`}
               >
                 Início
               </Link>
               <Link
                 href="/communities"
-                className={`transition-colors ${isActive('/communities') ? 'text-primary font-medium' : 'text-muted-foreground hover:text-primary'}`}
+                className={`transition-colors ${isActive('/communities') ? 'text-primary-text font-medium' : 'text-muted-foreground hover:text-primary-text'}`}
               >
                 Comunidades
               </Link>
               <Link
                 href="/events"
-                className={`transition-colors ${isActive('/events') ? 'text-primary font-medium' : 'text-muted-foreground hover:text-primary'}`}
+                className={`transition-colors ${isActive('/events') ? 'text-primary-text font-medium' : 'text-muted-foreground hover:text-primary-text'}`}
               >
                 Eventos
               </Link>
               <Link
                 href="/about"
-                className={`transition-colors ${isActive('/about') ? 'text-primary font-medium' : 'text-muted-foreground hover:text-primary'}`}
+                className={`transition-colors ${isActive('/about') ? 'text-primary-text font-medium' : 'text-muted-foreground hover:text-primary-text'}`}
               >
                 Sobre
               </Link>
@@ -161,7 +154,7 @@ function NavigationContent() {
           <Link
             href="/"
             className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
-              isActive('/') ? 'text-primary bg-primary/10' : 'text-muted-foreground'
+              isActive('/') ? 'text-primary-text bg-primary/10' : 'text-muted-foreground'
             }`}
           >
             <Home className="h-6 w-6" />
@@ -170,7 +163,7 @@ function NavigationContent() {
           <Link
             href="/communities"
             className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
-              isActive('/communities') ? 'text-primary bg-primary/10' : 'text-muted-foreground'
+              isActive('/communities') ? 'text-primary-text bg-primary/10' : 'text-muted-foreground'
             }`}
           >
             <Users className="h-6 w-6" />
@@ -179,7 +172,7 @@ function NavigationContent() {
           <Link
             href="/events"
             className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
-              isActive('/events') ? 'text-primary bg-primary/10' : 'text-muted-foreground'
+              isActive('/events') ? 'text-primary-text bg-primary/10' : 'text-muted-foreground'
             }`}
           >
             <CalendarDays className="h-6 w-6" />
@@ -188,7 +181,7 @@ function NavigationContent() {
           <Link
             href="/about"
             className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
-              isActive('/about') ? 'text-primary bg-primary/10' : 'text-muted-foreground'
+              isActive('/about') ? 'text-primary-text bg-primary/10' : 'text-muted-foreground'
             }`}
           >
             <Info className="h-6 w-6" />
@@ -198,7 +191,7 @@ function NavigationContent() {
             <Link
               href="/profile"
               className={`relative flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
-                isActive('/profile') ? 'text-primary bg-primary/10' : 'text-muted-foreground'
+                isActive('/profile') ? 'text-primary-text bg-primary/10' : 'text-muted-foreground'
               }`}
             >
               <User className="h-6 w-6" />

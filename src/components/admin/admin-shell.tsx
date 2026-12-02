@@ -198,7 +198,7 @@ function AdminSidebar({
             <SidebarMenuItem>
               <SidebarMenuButton asChild size="lg" tooltip="Painel Admin">
                 <GuardedLink href="/admin">
-                  <span className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary/10 text-primary-text">
                     <Shield aria-hidden="true" className="size-4" />
                   </span>
                   <span className="flex flex-col leading-tight">
@@ -323,7 +323,7 @@ function SidebarUser() {
   const avatar = (
     <span
       aria-hidden="true"
-      className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary"
+      className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary-text"
     >
       {initial}
     </span>

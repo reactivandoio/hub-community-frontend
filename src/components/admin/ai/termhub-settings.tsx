@@ -110,7 +110,7 @@ export function TermhubSettingsPanel({ returnTo }: { returnTo?: string | null })
         {settings?.configured ? (
           <div className="flex flex-col gap-3 rounded-lg border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary-text" aria-hidden />
               <div className="space-y-0.5 text-sm">
                 <p className="font-medium">Token salvo {settings.token_hint} · projeto {settings.project}</p>
                 {verifiedAt && <p className="text-muted-foreground">Testado em {verifiedAt}</p>}

@@ -5,7 +5,7 @@ export function ProfileSkeleton() {
     <div className="min-h-screen bg-background">
       {/* Hero Section Skeleton */}
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-700" />
+        <div className="absolute inset-0 bg-brand-noite" />
         <div className="relative container mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-16 sm:pb-24">
           <div className="flex flex-col items-center text-center">
             <Skeleton className="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-white/10" />

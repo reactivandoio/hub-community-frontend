@@ -9,6 +9,8 @@ import { GET_CERTIFICATE_BY_CODE } from '@/lib/queries';
 import { formatDate } from '@/lib/certificate';
 import type { CertificateByCodeResponse } from '@/lib/types';
 
+// estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
+
 export default function VerificarCertificadoPage() {
   const params = useParams();
   const code = String(params?.code || '').toUpperCase();
@@ -20,7 +22,7 @@ export default function VerificarCertificadoPage() {
   if (loading) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -48,7 +50,7 @@ export default function VerificarCertificadoPage() {
       <Card className={`text-center ${valid ? 'border-green-500/30' : 'border-destructive/30'}`}>
         <CardContent className="pt-10 pb-8 flex flex-col items-center">
           {valid ? (
-            <ShieldCheck className="w-16 h-16 text-green-500 mb-4" />
+            <ShieldCheck className="w-16 h-16 text-green-700 dark:text-green-400 mb-4" />
           ) : (
             <ShieldX className="w-16 h-16 text-destructive mb-4" />
           )}
