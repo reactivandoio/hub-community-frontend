@@ -424,13 +424,12 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
         <div className="grid grid-cols-2 gap-3">
           <ShareMenu
             className="w-full"
-            url={typeof window !== 'undefined' ? window.location.href : ''}
             title={typeof event.title === 'string' ? event.title : 'Evento'}
-            onShare={() =>
+            onShare={(channel) =>
               track({
                 eventType: 'share_click',
                 eventDocumentId: event?.documentId,
-                metadata: { route: `/events/${event?.slug || slugOrId}` },
+                metadata: { route: `/events/${event?.slug || slugOrId}`, channel },
               })
             }
           />

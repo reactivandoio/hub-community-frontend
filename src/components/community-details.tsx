@@ -196,7 +196,6 @@ export function CommunityDetails({ slugOrId }: CommunityDetailsProps) {
                 </Button>
                 <ShareMenu
                   className="border-white text-white hover:bg-white hover:text-blue-600 bg-transparent w-full sm:w-auto"
-                  url={typeof window !== 'undefined' ? window.location.href : ''}
                   title={community.title}
                 />
               </div>

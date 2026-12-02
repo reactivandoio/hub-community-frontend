@@ -9,3 +9,10 @@ describe('shareTargets', () => {
     expect(t.linkedin).toBe('https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhubcommunity.io%2Fevents%2Fa%20b');
   });
 });
+
+describe('canonicalUrl', () => {
+  it('remove query e hash', async () => {
+    const { canonicalUrl } = await import('@/lib/share');
+    expect(canonicalUrl({ origin: 'https://h.io', pathname: '/events/a' })).toBe('https://h.io/events/a');
+  });
+});

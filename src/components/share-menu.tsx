@@ -1,6 +1,7 @@
 'use client';
 
 import { Share2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
@@ -10,40 +11,66 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { canonicalUrl, shareTargets } from '@/lib/share';
 import { cn } from '@/lib/utils';
-import { shareTargets } from '@/lib/share';
+
+export type ShareChannel = 'native' | 'copy' | 'whatsapp' | 'linkedin';
 
 interface ShareMenuProps {
-  url: string;
+  /** Se omitido, compartilha a URL canônica da página (sem query nem hash). */
+  url?: string;
   title: string;
   label?: string;
   className?: string;
-  /** Chamado quando a pessoa começa a compartilhar (analytics). */
-  onShare?: () => void;
+  /** Chamado só quando um compartilhamento de fato acontece. */
+  onShare?: (channel: ShareChannel) => void;
 }
 
-export function ShareMenu({
-  url,
-  title,
-  label = 'Compartilhar',
-  className,
-  onShare,
-}: ShareMenuProps) {
-  const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-  const t = shareTargets(url, title);
+const COPY_ERROR = 'Não deu para copiar. Selecione o endereço na barra e copie.';
+
+export function ShareMenu({ url, title, label = 'Compartilhar', className, onShare }: ShareMenuProps) {
+  // Começa em false para o servidor e o primeiro render do cliente coincidirem.
+  const [canNativeShare, setCanNativeShare] = useState(false);
+  const [pageUrl, setPageUrl] = useState('');
+
+  useEffect(() => {
+    setCanNativeShare(typeof navigator !== 'undefined' && typeof navigator.share === 'function');
+    setPageUrl(canonicalUrl());
+  }, []);
+
+  const resolveUrl = () => url ?? canonicalUrl();
+  const t = shareTargets(url ?? pageUrl, title);
   const buttonClass = cn('rounded-full', className);
+
+  const copy = async (): Promise<boolean> => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard indisponível');
+      await navigator.clipboard.writeText(resolveUrl());
+      toast.success('Link copiado');
+      return true;
+    } catch {
+      toast.error(COPY_ERROR);
+      return false;
+    }
+  };
+
+  const handleCopy = async () => {
+    if (await copy()) onShare?.('copy');
+  };
+
+  const handleNative = async () => {
+    try {
+      await navigator.share({ title, url: resolveUrl() });
+      onShare?.('native');
+    } catch (err) {
+      if ((err as { name?: string } | null)?.name === 'AbortError') return;
+      await handleCopy();
+    }
+  };
 
   if (canNativeShare) {
     return (
-      <Button
-        size="lg"
-        variant="outline"
-        className={buttonClass}
-        onClick={() => {
-          onShare?.();
-          navigator.share({ title, url }).catch(() => {});
-        }}
-      >
+      <Button size="lg" variant="outline" className={buttonClass} onClick={handleNative}>
         <Share2 className="mr-2 h-4 w-4" aria-hidden />
         {label}
       </Button>
@@ -51,7 +78,7 @@ export function ShareMenu({
   }
 
   return (
-    <DropdownMenu onOpenChange={(open) => open && onShare?.()}>
+    <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button size="lg" variant="outline" className={buttonClass}>
           <Share2 className="mr-2 h-4 w-4" aria-hidden />
@@ -59,23 +86,14 @@ export function ShareMenu({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuItem
-          onSelect={() =>
-            navigator.clipboard
-              ?.writeText(url)
-              .then(() => toast.success('Link copiado'))
-              .catch(() => toast.error('Não deu para copiar. Selecione o endereço na barra e copie.'))
-          }
-        >
-          Copiar link
-        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={handleCopy}>Copiar link</DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <a href={t.whatsapp} target="_blank" rel="noopener noreferrer">
+          <a href={t.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => onShare?.('whatsapp')}>
             WhatsApp
           </a>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <a href={t.linkedin} target="_blank" rel="noopener noreferrer">
+          <a href={t.linkedin} target="_blank" rel="noopener noreferrer" onClick={() => onShare?.('linkedin')}>
             LinkedIn
           </a>
         </DropdownMenuItem>
