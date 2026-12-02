@@ -23,6 +23,8 @@ interface HeroEvent {
 interface EventHeroProps {
   event: HeroEvent;
   onOpenImage: () => void;
+  /** Price line chosen by the page (signupPriceLine); defaults to the plain price label. */
+  price?: string | null;
   /** Ações da página (botão primário, compartilhar…): o fluxo de dados continua em event-details. */
   children?: ReactNode;
 }
@@ -34,7 +36,7 @@ function formatBadge(event: HeroEvent): string | null {
   return null;
 }
 
-export function EventHero({ event, onOpenImage, children }: EventHeroProps) {
+export function EventHero({ event, onOpenImage, price: priceOverride, children }: EventHeroProps) {
   const start = new Date(event.start_date);
   const end = new Date(event.end_date);
   const day = (d: Date, o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('pt-BR', { timeZone: TZ, ...o });
@@ -46,7 +48,7 @@ export function EventHero({ event, onOpenImage, children }: EventHeroProps) {
     : `${fullDate}, ${time(start)} às ${time(end)}`;
   const badge = formatBadge(event);
   const place = event.location ? event.location.title || event.location.city || 'A definir' : null;
-  const price = priceLabel(eventPriceSummary(event.products, new Date()));
+  const price = priceOverride !== undefined ? priceOverride : priceLabel(eventPriceSummary(event.products, new Date()));
   const title = typeof event.title === 'string' ? event.title : 'Evento';
 
   return (

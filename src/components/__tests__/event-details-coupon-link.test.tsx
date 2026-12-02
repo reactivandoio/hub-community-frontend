@@ -11,7 +11,7 @@ const event = {
   slug: 'meetup',
   title: 'Meetup',
   description: '',
-  // Far in the future: a past event no longer offers "Quero ir" (REA-101).
+  // Far in the future: a past event hides the signup bar and card (REA-101).
   start_date: '2099-11-01T10:00:00.000Z',
   end_date: '2099-11-01T12:00:00.000Z',
   images: [],

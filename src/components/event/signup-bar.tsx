@@ -2,8 +2,8 @@ import { Calendar, CheckCircle2, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
-import { priceLabel, type PriceSummary } from '@/lib/event-price';
-import type { SignupCta } from '@/lib/signup-cta';
+import type { PriceSummary } from '@/lib/event-price';
+import { signupPriceLine, type SignupCta } from '@/lib/signup-cta';
 import { cn } from '@/lib/utils';
 
 // estado, não marca (REA-101): "inscrito" keeps the status green, like the rest of the app.
@@ -62,7 +62,7 @@ interface SignupBarProps {
 
 /** Whether `SignupBar` renders anything; the page uses it to reserve room only when the bar is there. */
 export function signupBarVisible(cta: SignupCta, ended: boolean, variant: SignupBarProps['variant']): boolean {
-  if (ended || cta.kind === 'ended') return false;
+  if (ended) return false;
   // A fixed bar that can only say "closed" just eats the screen; the side card still says it.
   return !(variant === 'mobile' && cta.kind === 'closed');
 }
@@ -75,10 +75,11 @@ export function signupBarVisible(cta: SignupCta, ended: boolean, variant: Signup
 export function SignupBar({ summary, slotsLeft, cta, ended, variant, onNavigate }: SignupBarProps) {
   if (!signupBarVisible(cta, ended, variant)) return null;
 
-  const price = priceLabel(summary) ?? (cta.kind === 'closed' ? 'Inscrições encerradas' : 'Inscrições abertas');
-  const info = (
+  // Never the button's own label again, and never "encerradas" beside an active button.
+  const price = signupPriceLine(summary) ?? (summary === null && cta.href ? 'Inscrições abertas' : null);
+  const info = (price || slotsLeft != null) && (
     <div className="min-w-0 leading-tight">
-      <p className="font-display text-base font-semibold text-foreground">{price}</p>
+      {price && <p className="font-display text-base font-semibold text-foreground">{price}</p>}
       {slotsLeft != null && (
         <p className="mt-0.5 text-sm text-muted-foreground">
           {slotsLeft} {slotsLeft === 1 ? 'vaga' : 'vagas'}

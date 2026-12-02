@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { signupCta, slotsLeft } from '@/lib/signup-cta';
+import { signupCta, signupPriceLine, slotsLeft } from '@/lib/signup-cta';
 
 const base = {
   eventPath: '/events/x',
   hasInternalRegistration: true,
   subscriptionLink: null,
   signedUp: false,
-  ended: false,
   summary: { kind: 'free' } as const,
   coupon: null,
 };
@@ -19,10 +18,10 @@ describe('signupCta', () => {
   it('leva o cupom do link pronto no fragmento', () => {
     expect(signupCta({ ...base, coupon: 'promo10' }).href).toBe('/events/x/signup#cupom=PROMO10');
   });
-  it('inscrito vê "Ver minha inscrição", mesmo com o evento encerrado', () => {
-    const cta = { kind: 'signed-up', label: 'Ver minha inscrição', href: '/events/x/signup', external: false };
-    expect(signupCta({ ...base, signedUp: true })).toEqual(cta);
-    expect(signupCta({ ...base, signedUp: true, ended: true })).toEqual(cta);
+  it('inscrito vê "Ver minha inscrição"', () => {
+    expect(signupCta({ ...base, signedUp: true })).toEqual({
+      kind: 'signed-up', label: 'Ver minha inscrição', href: '/events/x/signup', external: false,
+    });
   });
   it('sem inscrição interna usa o link externo, em nova aba', () => {
     expect(
@@ -34,13 +33,20 @@ describe('signupCta', () => {
       kind: 'closed', label: 'Inscrições encerradas', href: null, external: false,
     });
   });
-  it('nenhum lote aberto agora: encerrado, como o resumo de preço diz', () => {
-    expect(signupCta({ ...base, summary: { kind: 'closed' } }).kind).toBe('closed');
-  });
-  it('evento que já passou, para quem não se inscreveu', () => {
-    expect(signupCta({ ...base, ended: true })).toEqual({
-      kind: 'ended', label: 'Evento encerrado', href: null, external: false,
+  it('lotes com datas vencidas não bloqueiam: a inscrição interna decide (o BFF ignora as datas)', () => {
+    expect(signupCta({ ...base, summary: { kind: 'closed' } })).toEqual({
+      kind: 'open', label: 'Quero ir', href: '/events/x/signup', external: false,
     });
+  });
+});
+
+describe('signupPriceLine', () => {
+  it('mostra o preço quando há lote aberto', () => {
+    expect(signupPriceLine({ kind: 'free' })).toBe('Gratuito');
+  });
+  it('resumo "closed" nunca vira linha de preço (nem "Inscrições encerradas" ao lado do botão)', () => {
+    expect(signupPriceLine({ kind: 'closed' })).toBeNull();
+    expect(signupPriceLine(null)).toBeNull();
   });
 });
 

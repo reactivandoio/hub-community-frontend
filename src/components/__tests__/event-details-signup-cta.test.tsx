@@ -1,10 +1,13 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { BottomSlotTarget } from '../bottom-slot';
 import { EventDetails } from '../event-details';
 
 const routerPush = vi.fn();
+const track = vi.fn();
+const auth = { user: null as { email: string } | null, isAuthenticated: false };
+let signedUp = false;
 
 const base: Record<string, unknown> = {
   id: 'ev1',
@@ -12,7 +15,6 @@ const base: Record<string, unknown> = {
   slug: 'meetup',
   title: 'Meetup',
   description: '',
-  // Far in the future: a past event no longer offers "Quero ir" (REA-101).
   start_date: '2099-11-01T10:00:00.000Z',
   end_date: '2099-11-01T12:00:00.000Z',
   images: [],
@@ -26,9 +28,9 @@ let event: Record<string, unknown> = { ...base };
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: routerPush }) }));
 vi.mock('next/image', () => ({ default: () => null }));
-vi.mock('@/contexts/auth-context', () => ({ useAuth: () => ({ user: null, isAuthenticated: false }) }));
+vi.mock('@/contexts/auth-context', () => ({ useAuth: () => auth }));
 vi.mock('@/hooks/use-tracking', () => ({
-  useTracking: () => ({ track: vi.fn() }),
+  useTracking: () => ({ track }),
   usePageVisitTracker: () => undefined,
 }));
 vi.mock('@/lib/analytics', () => ({ trackViewEventDetail: vi.fn() }));
@@ -41,58 +43,123 @@ vi.mock('@apollo/client', async (importOriginal) => {
   const name = (doc: any) => doc?.definitions?.[0]?.name?.value;
   return {
     ...actual,
-    useQuery: (doc: any) =>
-      name(doc) === 'GetEventBySlugOrId'
-        ? { data: { eventBySlugOrId: event }, loading: false }
-        : { data: undefined, loading: false, refetch: vi.fn() },
+    useQuery: (doc: any) => {
+      if (name(doc) === 'GetEventBySlugOrId') return { data: { eventBySlugOrId: event }, loading: false };
+      if (name(doc) === 'IsUserSignedUp' && signedUp) {
+        return { data: { isUserSignedUp: { is_signed_up: true, call_link: null } }, loading: false };
+      }
+      return { data: undefined, loading: false, refetch: vi.fn() };
+    },
   };
 });
+
+const PAST = { start_date: '2020-11-01T10:00:00.000Z', end_date: '2020-11-01T12:00:00.000Z' };
+
+function renderPage() {
+  return render(
+    <>
+      <BottomSlotTarget />
+      <EventDetails slugOrId="meetup" />
+    </>,
+  );
+}
+
+const queroIr = () => screen.queryAllByRole('link', { name: /Quero ir/ });
+const signupGrid = () => document.querySelector('.lg\\:grid-cols-\\[minmax\\(0\\2c 1fr\\)_320px\\]');
 
 beforeEach(() => {
   vi.clearAllMocks();
   event = { ...base };
+  signedUp = false;
+  auth.user = null;
+  auth.isAuthenticated = false;
   window.history.replaceState(null, '', '/events/meetup');
 });
 
-// REA-101 §8 Etapa 3: every signup button on the page comes from one decision (signupCta).
+// REA-101 §8 Etapa 3: every signup button on the page comes from one decision (signupCta),
+// and that decision never blocks what the old page allowed.
 describe('EventDetails (REA-101 botões de inscrição)', () => {
   it('repete "Quero ir" depois da descrição, com o mesmo destino do topo', () => {
     event.description = 'Um encontro sobre React.';
-    render(<EventDetails slugOrId="meetup" />);
+    renderPage();
     const about = screen.getByRole('heading', { name: 'Sobre o Evento' }).closest('section')!;
     expect(within(about).getByRole('link', { name: /Quero ir/ })).toHaveAttribute('href', '/events/meetup/signup');
-    // Top, after the description and the side card.
-    expect(screen.getAllByRole('link', { name: /Quero ir/ })).toHaveLength(3);
+    // Top, after the description, side card and mobile bar.
+    expect(queroIr()).toHaveLength(4);
+    for (const link of queroIr()) expect(link).toHaveAttribute('href', '/events/meetup/signup');
+    expect(signupGrid()).not.toBeNull();
   });
 
   it('põe a barra do celular no slot da navegação inferior', () => {
-    render(
-      <>
-        <BottomSlotTarget />
-        <EventDetails slugOrId="meetup" />
-      </>,
-    );
+    renderPage();
     const slot = document.getElementById('bottom-slot')!;
     expect(within(slot).getByRole('link', { name: 'Quero ir' })).toHaveAttribute('href', '/events/meetup/signup');
     expect(within(slot).getByText('A partir de R$ 50,00 · 1º lote')).toBeInTheDocument();
   });
 
-  it('evento que já passou: sem "Quero ir", sem barra e sem card', () => {
-    event.start_date = '2020-11-01T10:00:00.000Z';
-    event.end_date = '2020-11-01T12:00:00.000Z';
-    event.description = 'Um encontro sobre React.';
-    render(
-      <>
-        <BottomSlotTarget />
-        <EventDetails slugOrId="meetup" />
-      </>,
-    );
-    expect(screen.queryByRole('link', { name: /Quero ir/ })).toBeNull();
-    expect(screen.getByRole('button', { name: 'Evento encerrado' })).toBeDisabled();
-    expect(screen.getAllByRole('button', { name: 'Evento encerrado' })).toHaveLength(1);
+  it('lotes com valid_until vencido: continua "Quero ir" para /signup, sem "encerradas"', () => {
+    event.products = [
+      {
+        id: 'p1', name: 'Ingresso', enabled: true,
+        batches: [{ id: 'b1', batch_number: 1, value: 5000, enabled: true, valid_until: '2020-01-01T00:00:00.000Z' }],
+      },
+    ];
+    renderPage();
+    expect(queroIr().length).toBeGreaterThan(0);
+    for (const link of queroIr()) expect(link).toHaveAttribute('href', '/events/meetup/signup');
+    expect(screen.queryByText(/encerrad/i)).toBeNull();
+  });
+
+  it('evento que já passou, sem inscrição: o botão do topo continua ativo', () => {
+    Object.assign(event, PAST);
+    renderPage();
+    const links = queroIr();
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute('href', '/events/meetup/signup');
+    expect(screen.queryByText('Evento encerrado')).toBeNull();
+  });
+
+  it('evento que já passou: sem barra, sem card, sem botão repetido e sem coluna vazia', () => {
+    Object.assign(event, PAST, { description: 'Um encontro sobre React.' });
+    renderPage();
     expect(document.getElementById('bottom-slot')).toBeEmptyDOMElement();
-    // No bar, so no room reserved for it at the end of the page.
     expect(document.body).not.toHaveClass('has-bottom-slot');
     expect(screen.queryByRole('complementary', { name: 'Inscrição' })).toBeNull();
+    const about = screen.getByRole('heading', { name: 'Sobre o Evento' }).closest('section')!;
+    expect(within(about).queryByRole('link')).toBeNull();
+    expect(signupGrid()).toBeNull();
+  });
+
+  it('registra signup_click em "Quero ir"', () => {
+    renderPage();
+    fireEvent.click(queroIr()[0]);
+    expect(track).toHaveBeenCalledWith(expect.objectContaining({ eventType: 'signup_click' }));
+  });
+
+  it('não registra signup_click em "Ver minha inscrição"', () => {
+    signedUp = true;
+    auth.user = { email: 'a@b.c' };
+    auth.isAuthenticated = true;
+    renderPage();
+    const links = screen.getAllByRole('link', { name: /Ver minha inscrição/ });
+    links.forEach((l) => fireEvent.click(l));
+    expect(track).not.toHaveBeenCalledWith(expect.objectContaining({ eventType: 'signup_click' }));
+  });
+
+  it('só produtos ocultos e um link externo: o botão vai para o link externo', () => {
+    event.products = [
+      {
+        id: 'p1', name: 'Convite', enabled: true, can_be_listed: false,
+        batches: [{ id: 'b1', batch_number: 1, value: 0, enabled: true }],
+      },
+    ];
+    event.subscription_link = 'https://sympla.com/e';
+    renderPage();
+    const links = queroIr();
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      expect(link).toHaveAttribute('href', 'https://sympla.com/e');
+      expect(link).toHaveAttribute('target', '_blank');
+    }
   });
 });

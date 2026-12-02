@@ -37,8 +37,9 @@ import { usePageVisitTracker, useTracking } from '@/hooks/use-tracking';
 import { trackViewEventDetail } from '@/lib/analytics';
 import { eventPriceSummary } from '@/lib/event-price';
 import { richTextToMarkdown } from '@/lib/rich-text';
-import { signupCta, slotsLeft } from '@/lib/signup-cta';
+import { ctaTracksSignup, signupCta, signupPriceLine, slotsLeft } from '@/lib/signup-cta';
 import { GET_AGENDA_BY_EVENT_ID, GET_EVENT_BY_SLUG_OR_ID, IS_USER_SIGNED_UP } from '@/lib/queries';
+import { cn } from '@/lib/utils';
 import { adjustToBrazilTimezone } from '@/utils/event';
 
 // estado, não marca (REA-101): green/red mark a status, so they stay out of the brand tokens.
@@ -98,9 +99,11 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
   const isAlreadySignedUp = signupCheckData?.isUserSignedUp?.is_signed_up;
   const callLink = signupCheckData?.isUserSignedUp?.call_link;
 
-  // Check if event has internal registration (products with enabled batches)
-  const hasInternalRegistration =
-    event?.products?.some((p: any) => p.enabled && p.batches?.some((b: any) => b.enabled));
+  // Internal registration: listed products with enabled batches, the same filter as the signup page.
+  // Hidden products (can_be_listed false) are not sold there, so they do not count here.
+  const hasInternalRegistration = event?.products?.some(
+    (p: any) => p.enabled && p.can_be_listed !== false && p.batches?.some((b: any) => b.enabled),
+  );
 
   // Handle agenda changes
   const handleAgendaChange = () => {
@@ -226,17 +229,20 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
     hasInternalRegistration: !!hasInternalRegistration,
     subscriptionLink: event.subscription_link,
     signedUp: !!isAlreadySignedUp,
-    ended: eventHasPassed,
     summary: priceSummary,
     coupon: linkCoupon,
   });
+  // "Ver minha inscrição" is not a signup click.
+  const onCtaNavigate = ctaTracksSignup(cta) ? trackSignupClick : undefined;
   const signupBarProps = {
     summary: priceSummary,
     slotsLeft: slotsLeft(event.max_slots, event.signups_count),
     cta,
     ended: eventHasPassed,
-    onNavigate: trackSignupClick,
+    onNavigate: onCtaNavigate,
   };
+  // A past event keeps the top button only: no bar, no side card (and no empty column), no repeat.
+  const showAside = signupBarVisible(cta, eventHasPassed, 'aside');
 
   // Talk occur_date is stored as local Brazil time but incorrectly tagged as UTC — strip Z
   const parseTalkDate = (isoStr: string) =>
@@ -303,7 +309,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
         </div>
       )}
 
-      <EventHero event={event} onOpenImage={() => setShowLightbox(true)}>
+      <EventHero event={event} price={signupPriceLine(priceSummary)} onOpenImage={() => setShowLightbox(true)}>
       {/* Action Buttons — below the info card */}
       <div className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
@@ -368,7 +374,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
               size="lg"
               className="w-full"
             />
-            <SignupCtaButton cta={cta} onNavigate={trackSignupClick} className="w-full" />
+            <SignupCtaButton cta={cta} onNavigate={onCtaNavigate} className="w-full" />
             <Button
               size="lg"
               variant="outline"
@@ -392,7 +398,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
                 </span>
               </p>
             )}
-            <SignupCtaButton cta={cta} onNavigate={trackSignupClick} className="w-full" />
+            <SignupCtaButton cta={cta} onNavigate={onCtaNavigate} className="w-full" />
             {/* REA-45: the organizer opened the "eu vou" art to people who are not signed up. */}
             {event.share_art_open && (
               <Button
@@ -419,7 +425,12 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
       )}
 
       {/* Main Content — one column; from lg a sticky signup card on the right */}
-      <div className="container mx-auto px-4 pb-16 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8">
+      <div
+        className={cn(
+          'container mx-auto px-4 pb-16',
+          showAside && 'lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8',
+        )}
+      >
       <div className="min-w-0 space-y-12">
 
         {/* About Section */}
@@ -438,9 +449,9 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
               </div>
             </div>
             {/* The signup button again, for whoever read all the way down. */}
-            {cta.kind !== 'ended' && (
+            {!eventHasPassed && (
               <div className="mt-6 max-w-4xl">
-                <SignupCtaButton cta={cta} onNavigate={trackSignupClick} className="w-full sm:w-auto sm:px-8" />
+                <SignupCtaButton cta={cta} onNavigate={onCtaNavigate} className="w-full sm:w-auto sm:px-8" />
               </div>
             )}
           </section>
@@ -624,7 +635,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
           </div>
         </section>
       </div>
-      <SignupBar {...signupBarProps} variant="aside" />
+      {showAside && <SignupBar {...signupBarProps} variant="aside" />}
       </div>
 
       {/* Online Event Call Link for signed-up users */}
