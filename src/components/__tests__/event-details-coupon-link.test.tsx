@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { EventDetails } from '../event-details';
@@ -11,8 +11,9 @@ const event = {
   slug: 'meetup',
   title: 'Meetup',
   description: '',
-  start_date: '2026-11-01T10:00:00.000Z',
-  end_date: '2026-11-01T12:00:00.000Z',
+  // Far in the future: a past event no longer offers "Quero ir" (REA-101).
+  start_date: '2099-11-01T10:00:00.000Z',
+  end_date: '2099-11-01T12:00:00.000Z',
   images: [],
   talks: [],
   communities: [],
@@ -58,8 +59,10 @@ describe('EventDetails (REA-18 cupom pelo link)', () => {
     expect(await screen.findByTestId('link-coupon-notice')).toHaveTextContent(
       'Cupom PROMO10 será aplicado na inscrição.',
     );
-    fireEvent.click(screen.getByRole('button', { name: /Quero ir/ }));
-    expect(routerPush).toHaveBeenCalledWith('/events/meetup/signup#cupom=PROMO10');
+    // Top button and side card: one decision, one target.
+    const links = screen.getAllByRole('link', { name: /Quero ir/ });
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(link).toHaveAttribute('href', '/events/meetup/signup#cupom=PROMO10');
     expect(window.localStorage.getItem('pending_coupon:meetup')).toContain('PROMO10');
   });
 
@@ -67,8 +70,9 @@ describe('EventDetails (REA-18 cupom pelo link)', () => {
     window.history.replaceState(null, '', '/events/meetup#agenda');
     render(<EventDetails slugOrId="meetup" />);
     expect(screen.queryByTestId('link-coupon-notice')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Quero ir/ }));
-    expect(routerPush).toHaveBeenCalledWith('/events/meetup/signup');
+    for (const link of screen.getAllByRole('link', { name: /Quero ir/ })) {
+      expect(link).toHaveAttribute('href', '/events/meetup/signup');
+    }
     expect(window.location.hash).toBe('#agenda');
   });
 });

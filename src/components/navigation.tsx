@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Suspense } from 'react';
 
+import { BottomSlotTarget } from '@/components/bottom-slot';
 import { HubLogo } from '@/components/brand/hub-logo';
 import { ModeToggle } from '@/components/mode-toggle';
 import { Button } from '@/components/ui/button';
@@ -46,8 +47,16 @@ function NavigationContent() {
 
   return (
     <>
+      {/*
+        One fixed container for everything at the bottom (REA-101): the page's slot (e.g. the event
+        signup bar) sits right above the navigation, with the same offset, safe area and
+        pwa-bottom-offset, so the two stack and never overlap. Only its children take clicks.
+      */}
+      <div className="fixed bottom-4 left-4 right-4 z-50 flex flex-col gap-2 pointer-events-none pwa-bottom-offset">
+      <BottomSlotTarget className="pointer-events-auto empty:hidden md:container md:mx-auto md:max-w-6xl md:px-0" />
+
       {/* Desktop Navigation - floating bottom bar */}
-      <nav className="hidden md:block fixed bottom-4 left-4 right-4 z-50 pwa-bottom-offset">
+      <nav className="hidden md:block pointer-events-auto">
         <div className="container mx-auto max-w-6xl bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 shadow-lg shadow-black/5 dark:shadow-black/20 border border-border/50 rounded-2xl px-6">
           <div className="flex items-center justify-between h-14">
             {/* Logo */}
@@ -149,7 +158,7 @@ function NavigationContent() {
       </nav>
 
       {/* Mobile Navigation - floating bottom icon bar */}
-      <nav className="md:hidden fixed bottom-4 left-4 right-4 z-50 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 border border-border/50 rounded-2xl shadow-lg shadow-black/5 dark:shadow-black/20 safe-area-bottom pwa-bottom-offset">
+      <nav className="md:hidden pointer-events-auto bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 border border-border/50 rounded-2xl shadow-lg shadow-black/5 dark:shadow-black/20 safe-area-bottom">
         <div className="flex items-center justify-around h-14">
           <Link
             href="/"
@@ -211,6 +220,7 @@ function NavigationContent() {
           )}
         </div>
       </nav>
+      </div>
     </>
   );
 }

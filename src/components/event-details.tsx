@@ -4,7 +4,6 @@ import { useQuery } from '@apollo/client';
 import {
   Award,
   Calendar,
-  CheckCircle2,
   ExternalLink,
   ImagePlus,
   MapPin,
@@ -20,9 +19,11 @@ import { useEffect, useState } from 'react';
 
 import { AddToCalendarButton } from '@/components/add-to-calendar-button';
 import { FadeIn } from '@/components/animations';
+import { BottomSlotPortal } from '@/components/bottom-slot';
 import { EventDetailsSkeleton } from '@/components/event-details-skeleton';
 import { EventHero } from '@/components/event/event-hero';
 import { MapOnDemand } from '@/components/event/map-on-demand';
+import { SignupBar, SignupCtaButton, signupBarVisible } from '@/components/event/signup-bar';
 import { ShareMenu } from '@/components/share-menu';
 import { TalkCard } from '@/components/talk-card';
 import { Button } from '@/components/ui/button';
@@ -33,8 +34,9 @@ import { useLoginPrompt } from '@/contexts/login-prompt-context';
 import { useCouponLink } from '@/hooks/use-coupon-link';
 import { usePageVisitTracker, useTracking } from '@/hooks/use-tracking';
 import { trackViewEventDetail } from '@/lib/analytics';
-import { couponHash } from '@/lib/coupon-link';
+import { eventPriceSummary } from '@/lib/event-price';
 import { richTextToMarkdown } from '@/lib/rich-text';
+import { signupCta, slotsLeft } from '@/lib/signup-cta';
 import { GET_AGENDA_BY_EVENT_ID, GET_EVENT_BY_SLUG_OR_ID, IS_USER_SIGNED_UP } from '@/lib/queries';
 import { adjustToBrazilTimezone } from '@/utils/event';
 
@@ -105,19 +107,14 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
     refetchAgenda();
   };
 
-  // Handle "Participar" button click
-  const handleParticipate = () => {
+  // Signup buttons ("Quero ir"): the link itself navigates (internal page or the organizer's,
+  // in a new tab); this only records the click.
+  const trackSignupClick = () => {
     track({
       eventType: 'signup_click',
       eventDocumentId: event?.documentId,
       metadata: { route: `/events/${event?.slug || slugOrId}/signup` },
     });
-    if (hasInternalRegistration) {
-      // The coupon of a ready-made link goes along in the fragment (REA-18).
-      router.push(`/events/${event?.slug || slugOrId}/signup${couponHash(linkCoupon)}`);
-    } else if (event?.subscription_link) {
-      window.open(event.subscription_link, '_blank');
-    }
   };
 
   if (loading) {
@@ -219,6 +216,26 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
   // Event start_date/end_date are proper UTC — display with explicit timezone
   const startDate = new Date(event.start_date);
   const endDate = new Date(event.end_date);
+  const eventHasPassed = new Date() > endDate;
+
+  // One decision for every signup button on the page: top, mobile bar, side card, after the description.
+  const priceSummary = eventPriceSummary(event.products, new Date());
+  const cta = signupCta({
+    eventPath: `/events/${event.slug || slugOrId}`,
+    hasInternalRegistration: !!hasInternalRegistration,
+    subscriptionLink: event.subscription_link,
+    signedUp: !!isAlreadySignedUp,
+    ended: eventHasPassed,
+    summary: priceSummary,
+    coupon: linkCoupon,
+  });
+  const signupBarProps = {
+    summary: priceSummary,
+    slotsLeft: slotsLeft(event.max_slots, event.signups_count),
+    cta,
+    ended: eventHasPassed,
+    onNavigate: trackSignupClick,
+  };
 
   // Talk occur_date is stored as local Brazil time but incorrectly tagged as UTC — strip Z
   const parseTalkDate = (isoStr: string) =>
@@ -301,7 +318,6 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
             }
           />
           {(() => {
-            const eventHasPassed = new Date() > endDate;
             const certificateDisabled = isAuthenticated && !eventHasPassed;
 
             const handleCertificateClick = () => {
@@ -351,14 +367,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
               size="lg"
               className="w-full"
             />
-            <Button
-              size="lg"
-              className="rounded-full w-full font-semibold bg-green-700 hover:bg-green-800 text-white"
-              onClick={() => router.push(`/events/${event?.slug || slugOrId}/signup`)}
-            >
-              <CheckCircle2 className="h-4 w-4 mr-2" />
-              Ver minha inscrição
-            </Button>
+            <SignupCtaButton cta={cta} onNavigate={trackSignupClick} className="w-full" />
             <Button
               size="lg"
               variant="outline"
@@ -371,7 +380,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
           </div>
         ) : (
           <>
-            {linkCoupon && hasInternalRegistration && (
+            {linkCoupon && cta.kind === 'open' && (
               <p
                 className="flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 py-2 text-sm text-foreground"
                 data-testid="link-coupon-notice"
@@ -382,15 +391,7 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
                 </span>
               </p>
             )}
-            <Button
-              size="lg"
-              className="rounded-full w-full font-semibold"
-              disabled={!hasInternalRegistration && !event.subscription_link}
-              onClick={handleParticipate}
-            >
-              <Calendar className="h-4 w-4 mr-2" />
-              Quero ir
-            </Button>
+            <SignupCtaButton cta={cta} onNavigate={trackSignupClick} className="w-full" />
             {/* REA-45: the organizer opened the "eu vou" art to people who are not signed up. */}
             {event.share_art_open && (
               <Button
@@ -409,8 +410,16 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
       </EventHero>
       <div className="mb-8" />
 
-      {/* Main Content — single-column flowing layout */}
-      <div className="container mx-auto px-4 pb-16 space-y-12">
+      {/* Phones and tablets: price + "Quero ir" fixed above the bottom navigation (same container). */}
+      {signupBarVisible(cta, eventHasPassed, 'mobile') && (
+        <BottomSlotPortal>
+          <SignupBar {...signupBarProps} variant="mobile" />
+        </BottomSlotPortal>
+      )}
+
+      {/* Main Content — one column; from lg a sticky signup card on the right */}
+      <div className="container mx-auto px-4 pb-16 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8">
+      <div className="min-w-0 space-y-12">
 
         {/* About Section */}
         {hasDescription && (
@@ -427,6 +436,12 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
                 <ExpandableRichText content={event.description} maxLines={24} />
               </div>
             </div>
+            {/* The signup button again, for whoever read all the way down. */}
+            {cta.kind !== 'ended' && (
+              <div className="mt-6 max-w-4xl">
+                <SignupCtaButton cta={cta} onNavigate={trackSignupClick} className="w-full sm:w-auto sm:px-8" />
+              </div>
+            )}
           </section>
         )}
 
@@ -607,6 +622,8 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
             )}
           </div>
         </section>
+      </div>
+      <SignupBar {...signupBarProps} variant="aside" />
       </div>
 
       {/* Online Event Call Link for signed-up users */}
