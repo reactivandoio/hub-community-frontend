@@ -15,8 +15,11 @@ import { cn } from '@/lib/utils';
 /*
   Equal columns (flex-1 basis-0) with no side padding and no gap: "Comunidades" at 13 px Inter 500 with
   tracking-tight is ~82 px, and each of the 4 columns is ~84 px at 360 px (8 px insets below sm). It must
-  never truncate. Stage 6's 5th item ("Inscrições", ~64 px) does NOT fit that way (~67 px per column at
-  360 px): that stage has to decide (drop a label, move an item to the avatar/profile, or two lines).
+  never truncate. A 5th item ("Inscrições", ~64 px) does NOT fit that way (~67 px per column at 360 px,
+  "Comunidades" breaks at 360–390 px). REA-101 Etapa 6 therefore keeps 4 items: "Inscrições" lives in the
+  avatar menu (desktop) and as the "Minhas inscrições (N)" shortcut at the top of /profile, both behind
+  MY_SIGNUPS_ENABLED. OPEN QUESTION (spec §8 asks for it in this bar): drop a label, shorten
+  "Comunidades", or two-line labels — decide before adding a 5th item here.
 */
 const ITEM =
   'relative flex min-w-0 flex-1 basis-0 flex-col items-center justify-center gap-0.5 rounded-xl px-0 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';

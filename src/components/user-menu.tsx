@@ -1,6 +1,6 @@
 'use client';
 
-import { Calendar, LogOut, User, Users } from 'lucide-react';
+import { Calendar, LogOut, Ticket, User, Users } from 'lucide-react';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/contexts/auth-context';
+import { MY_SIGNUPS_ENABLED } from '@/lib/features';
 import { cn } from '@/lib/utils';
 
 const ADMIN_EMAILS = [
@@ -38,7 +39,7 @@ export function PhoneMissingDot({ className }: { className?: string }) {
   );
 }
 
-/** The signed-in user's menu: Perfil, the admin shortcuts and Sair. */
+/** The signed-in user's menu: Perfil, Inscrições (when the BFF has `mySignups`), the admin shortcuts and Sair. */
 export function UserMenu() {
   const { user, signOut } = useAuth();
   const name = user?.name || user?.username || 'Perfil';
@@ -60,6 +61,14 @@ export function UserMenu() {
             <span>Perfil</span>
           </Link>
         </DropdownMenuItem>
+        {MY_SIGNUPS_ENABLED && (
+          <DropdownMenuItem asChild>
+            <Link href="/minhas-inscricoes" className="cursor-pointer">
+              <Ticket className="mr-2 h-4 w-4" />
+              <span>Inscrições</span>
+            </Link>
+          </DropdownMenuItem>
+        )}
         {user?.email && ADMIN_EMAILS.includes(user.email) && (
           <>
             <DropdownMenuItem asChild>

@@ -6,6 +6,12 @@ const auth = vi.hoisted(() => ({
   value: { user: null as null | Record<string, unknown>, isAuthenticated: false, signOut: () => {} },
 }));
 const requestLogin = vi.hoisted(() => vi.fn());
+const flags = vi.hoisted(() => ({ mySignups: false }));
+vi.mock('@/lib/features', () => ({
+  get MY_SIGNUPS_ENABLED() {
+    return flags.mySignups;
+  },
+}));
 
 vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname, useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@/contexts/auth-context', () => ({ useAuth: () => auth.value }));
@@ -22,6 +28,7 @@ beforeEach(() => {
   nav.pathname = '/';
   auth.value = { user: null, isAuthenticated: false, signOut: vi.fn() };
   requestLogin.mockClear();
+  flags.mySignups = false;
 });
 
 describe('navegação', () => {
@@ -59,6 +66,15 @@ describe('navegação', () => {
     );
     expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Navegação inferior' })).toBeInTheDocument();
+  });
+
+  it('barra inferior: 4 itens mesmo com "Minhas inscrições" ligada (o 5º não cabe a 360 px)', () => {
+    flags.mySignups = true;
+    loggedIn({ name: 'Ana', phone: '1' });
+    const { container } = render(<Navigation />);
+    const bar = container.querySelector('nav')!;
+    expect(within(bar).getAllByRole('link')).toHaveLength(4);
+    expect(within(bar).queryByText('Inscrições')).toBeNull();
   });
 
   it('barra inferior: marca a rota atual com aria-current', () => {
