@@ -64,7 +64,7 @@ import {
   uploadShareArt,
 } from '@/lib/share-art-image';
 
-const HUB_LOGO = '/brand/escuro/hub-logo-horizontal-escuro.svg';
+const HUB_LOGO = '/brand/escuro/hub-logo-horizontal-escuro-2000.png';
 
 interface ShareArtGeneratorProps {
   event: ShareArtEventInput & { slug: string };

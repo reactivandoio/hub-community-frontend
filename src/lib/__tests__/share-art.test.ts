@@ -107,8 +107,8 @@ describe('sameOriginImageUrl', () => {
     ).toBe(
       '/api/og-image?url=https%3A%2F%2Fmanager.hubcommunity.io%2Fuploads%2Fa%20b.png'
     );
-    expect(sameOriginImageUrl('/brand/escuro/hub-logo-horizontal-escuro.svg')).toBe(
-      '/brand/escuro/hub-logo-horizontal-escuro.svg'
+    expect(sameOriginImageUrl('/brand/escuro/hub-logo-horizontal-escuro-2000.png')).toBe(
+      '/brand/escuro/hub-logo-horizontal-escuro-2000.png'
     );
   });
 });
