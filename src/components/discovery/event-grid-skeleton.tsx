@@ -13,7 +13,7 @@ export function EventGridSkeleton({ count = 3, className }: { count?: number; cl
         <div key={i} className="overflow-hidden rounded-2xl border border-border/60 bg-card">
           <Skeleton className="aspect-[1200/630] w-full rounded-none" />
           <div className="flex gap-3 p-4">
-            <Skeleton className="h-[72px] w-12 shrink-0 rounded-xl" />
+            <Skeleton className="h-[72px] w-[3.75rem] shrink-0 rounded-xl" />
             <div className="flex-1 space-y-2">
               <div className="flex gap-1.5">
                 <Skeleton className="h-5 w-20 rounded-full" />

@@ -88,6 +88,11 @@ describe('EventCard capa (REA-112)', () => {
     expect(screen.getByText('13')).toBeInTheDocument();
     expect(screen.getByText('Finalizado')).toBeInTheDocument();
   });
+
+  it('o selo de data tem largura fixa, para os títulos alinharem entre cards no celular', () => {
+    render(<EventCard event={base} />);
+    expect(screen.getByText('13').parentElement).toHaveClass('w-[3.75rem]', 'shrink-0');
+  });
 });
 
 describe('EventCard preview', () => {

@@ -62,7 +62,7 @@ export function EventCard({ event, now = new Date(), status, preview = false }: 
       {/* REA-112: the date and the status badge sit below the art, never over it. */}
       <div className="flex gap-3 p-4">
         {event.start_date && (
-          <DateBlock start={event.start_date} className="h-fit shrink-0 border border-border/60 bg-muted/60 shadow-none" />
+          <DateBlock start={event.start_date} className="h-fit w-[3.75rem] shrink-0 border border-border/60 bg-muted/60 px-0 shadow-none" />
         )}
         <div className="flex min-w-0 flex-1 flex-col space-y-2">
           <div className="flex flex-wrap gap-1.5 text-[13px] font-medium">
