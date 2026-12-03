@@ -5,25 +5,25 @@ import { cn } from '@/lib/utils';
 // instead of the string (docs/lessons/2026-12-01-buttonvariants-no-servidor.md).
 export const EVENT_GRID_CLASS = 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3';
 
-/** Same shape as EventCard: 4:3 cover with the date block, chips, two-line title, time and community. */
+/** Same shape as EventCard: the 1200×630 cover, then the date block beside chips, two-line title, time and community. */
 export function EventGridSkeleton({ count = 3, className }: { count?: number; className?: string }) {
   return (
     <div className={cn(EVENT_GRID_CLASS, className)} aria-hidden>
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="overflow-hidden rounded-2xl border border-border/60 bg-card">
-          <div className="relative aspect-[4/3]">
-            <Skeleton className="h-full w-full rounded-none" />
-            <Skeleton className="absolute bottom-3 left-3 h-14 w-12 rounded-xl bg-background/70" />
-          </div>
-          <div className="space-y-2 p-4">
-            <div className="flex gap-1.5">
-              <Skeleton className="h-5 w-20 rounded-full" />
-              <Skeleton className="h-5 w-16 rounded-full" />
+          <Skeleton className="aspect-[1200/630] w-full rounded-none" />
+          <div className="flex gap-3 p-4">
+            <Skeleton className="h-[72px] w-[3.75rem] shrink-0 rounded-xl" />
+            <div className="flex-1 space-y-2">
+              <div className="flex gap-1.5">
+                <Skeleton className="h-5 w-20 rounded-full" />
+                <Skeleton className="h-5 w-16 rounded-full" />
+              </div>
+              <Skeleton className="h-5 w-11/12" />
+              <Skeleton className="h-5 w-2/3" />
+              <Skeleton className="h-4 w-1/2" />
+              <Skeleton className="h-4 w-1/3" />
             </div>
-            <Skeleton className="h-5 w-11/12" />
-            <Skeleton className="h-5 w-2/3" />
-            <Skeleton className="h-4 w-1/2" />
-            <Skeleton className="h-4 w-1/3" />
           </div>
         </div>
       ))}

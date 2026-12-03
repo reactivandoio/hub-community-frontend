@@ -1,8 +1,7 @@
 import { Calendar, MapPin } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 
-import { DateBlock } from '@/components/event/date-block';
+import { EventCover, PLACEHOLDER } from '@/components/event/event-cover';
 import { GoingCount } from '@/components/event/going-count';
 import { Button } from '@/components/ui/button';
 import { safeHttpUrl } from '@/lib/community-link';
@@ -41,17 +40,14 @@ export function NextEventHighlight({ event, onSignupClick }: NextEventHighlightP
     summary: eventPriceSummary(event.products, new Date()),
   });
   const onClick = ctaTracksSignup(cta) ? onSignupClick : undefined;
-  const image = Array.isArray(event.images) && event.images.length > 0 ? event.images[0] : '/placeholder.svg';
+  const image = Array.isArray(event.images) && event.images.length > 0 ? event.images[0] : PLACEHOLDER;
   const start = event.start_date ? new Date(event.start_date) : null;
   const where = place(event);
 
   return (
     <article className="grid overflow-hidden rounded-2xl border border-border/60 bg-card text-card-foreground md:grid-cols-[3fr_2fr]">
-      <div className="relative aspect-[16/9] overflow-hidden bg-muted">
-        {/* Decorative: the title is right beside. */}
-        <Image src={image} alt="" fill unoptimized sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
-        {event.start_date && <DateBlock start={event.start_date} className="absolute bottom-3 left-3" />}
-      </div>
+      {/* REA-112: the whole cover, nothing over it; the date is in the list beside. */}
+      <EventCover src={image} sizes="(min-width: 768px) 60vw, 100vw" />
       <div className="flex flex-col justify-center gap-4 p-5 md:p-6">
         <h3 className="font-display text-2xl font-semibold leading-tight text-foreground">
           <Link
