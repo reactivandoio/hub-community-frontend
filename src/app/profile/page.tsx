@@ -166,7 +166,7 @@ export default function ProfilePage() {
               </p>
               <Badge
                 variant="secondary"
-                className="mt-3 bg-background text-[13px] text-foreground border border-border hover:bg-background transition-colors"
+                className="mt-3 bg-background text-[13px] leading-4 text-foreground border border-border hover:bg-background transition-colors"
               >
                 <Shield className="h-3 w-3 mr-1.5" />
                 Membro Ativo
