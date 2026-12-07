@@ -354,7 +354,7 @@ export default function LiveBadgePrinterPage() {
                     {isConnected ? 'Conectado — Escutando check-ins' : 'Desconectado'}
                   </Badge>
                   {isPrinting && (
-                    <Badge className="gap-1.5 text-xs bg-blue-500/10 text-blue-600 border-blue-200/50 dark:text-blue-400 dark:border-blue-800/50">
+                    <Badge className="gap-1.5 text-[13px] bg-primary/10 text-primary-text border-primary/20 hover:bg-primary/10">
                       <Loader2 className="w-3 h-3 animate-spin" />
                       Imprimindo...
                     </Badge>
@@ -571,15 +571,15 @@ export default function LiveBadgePrinterPage() {
                 <div className="grid grid-cols-3 gap-4 mb-6">
                   <div className="bg-muted/50 p-4 rounded-xl border border-border/50 text-center">
                     <div className="text-3xl font-bold">{totalSignups}</div>
-                    <div className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider mt-1">
+                    <div className="text-[13px] uppercase font-bold text-muted-foreground tracking-wider mt-1">
                       Inscritos
                     </div>
                   </div>
-                  <div className="bg-blue-500/10 p-4 rounded-xl border border-blue-500/20 text-center">
-                    <div className="text-3xl font-bold text-blue-700 dark:text-blue-400">
+                  <div className="bg-primary/10 p-4 rounded-xl border border-primary/20 text-center">
+                    <div className="text-3xl font-bold text-primary-text">
                       {checkedInCount}
                     </div>
-                    <div className="text-[10px] uppercase font-bold text-blue-600 dark:text-blue-400 tracking-wider mt-1">
+                    <div className="text-[13px] uppercase font-bold text-primary-text tracking-wider mt-1">
                       Check-ins
                     </div>
                   </div>
@@ -587,7 +587,7 @@ export default function LiveBadgePrinterPage() {
                     <div className="text-3xl font-bold text-green-700 dark:text-green-400">
                       {printedCount}
                     </div>
-                    <div className="text-[10px] uppercase font-bold text-green-700 dark:text-green-400 tracking-wider mt-1">
+                    <div className="text-[13px] uppercase font-bold text-green-700 dark:text-green-400 tracking-wider mt-1">
                       Impressos
                     </div>
                   </div>
@@ -605,7 +605,7 @@ export default function LiveBadgePrinterPage() {
                       <p className="text-sm text-muted-foreground">
                         Aguardando check-ins...
                       </p>
-                      <p className="text-xs text-muted-foreground/60 mt-1">
+                      <p className="text-[13px] text-muted-foreground mt-1">
                         Os crachás serão impressos automaticamente
                       </p>
                     </div>

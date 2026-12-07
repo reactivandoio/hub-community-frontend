@@ -266,7 +266,7 @@ export default function CheckinPage() {
             <p className="text-sm font-medium text-muted-foreground">
               Nenhuma inscrição encontrada
             </p>
-            <p className="text-xs text-muted-foreground/70 mt-1">
+            <p className="text-[13px] text-muted-foreground mt-1">
               Verifique o nome digitado ou procure pelo organizador
             </p>
           </div>
@@ -276,12 +276,12 @@ export default function CheckinPage() {
         {!hasSearched && signups.length === 0 && (
           <div className="text-center py-20">
             <div className="w-20 h-20 rounded-3xl bg-primary/5 flex items-center justify-center mx-auto mb-6">
-              <Search className="w-9 h-9 text-primary-text/40" />
+              <Search className="w-9 h-9 text-primary-text" />
             </div>
             <p className="text-base font-medium text-muted-foreground">
               Digite seu nome acima
             </p>
-            <p className="text-sm text-muted-foreground/60 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               para encontrar sua inscrição e fazer check-in
             </p>
           </div>
