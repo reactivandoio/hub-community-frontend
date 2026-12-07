@@ -141,7 +141,7 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-4">
             {talk.highlight && (
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-[13px] font-semibold bg-highlight text-highlight-foreground">
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-[13px] leading-4 font-semibold bg-highlight text-highlight-foreground">
                 Destaque
               </span>
             )}

@@ -354,7 +354,7 @@ export default function LiveBadgePrinterPage() {
                     {isConnected ? 'Conectado — Escutando check-ins' : 'Desconectado'}
                   </Badge>
                   {isPrinting && (
-                    <Badge className="gap-1.5 text-[13px] bg-primary/10 text-primary-text border-primary/20 hover:bg-primary/10">
+                    <Badge className="gap-1.5 text-[13px] leading-4 bg-primary/10 text-primary-text border-primary/20 hover:bg-primary/10">
                       <Loader2 className="w-3 h-3 animate-spin" />
                       Imprimindo...
                     </Badge>

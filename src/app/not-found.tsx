@@ -11,7 +11,7 @@ export default function NotFound() {
     <main className="min-h-screen bg-gradient-to-br from-background to-muted flex items-center justify-center px-4">
       <FadeIn>
         <div className="max-w-xl w-full text-center space-y-8">
-          <div className="inline-flex items-center justify-center rounded-full bg-primary/10 text-primary-text px-4 py-1 text-[13px] font-medium">
+          <div className="inline-flex items-center justify-center rounded-full bg-primary/10 text-primary-text px-4 py-1 text-[13px] leading-4 font-medium">
             <MapPinned className="h-4 w-4 mr-2" />
             Página não encontrada
           </div>

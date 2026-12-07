@@ -56,7 +56,7 @@ export function CookieSettingsModal({
               </div>
               <Badge
                 variant="secondary"
-                className="text-[13px] bg-primary/10 text-primary-text border-primary/20"
+                className="text-[13px] leading-4 bg-primary/10 text-primary-text border-primary/20"
               >
                 Sempre Ativos
               </Badge>
@@ -92,7 +92,7 @@ export function CookieSettingsModal({
               </div>
               <Badge
                 variant="secondary"
-                className="text-[13px] bg-primary/10 text-primary-text border-primary/20"
+                className="text-[13px] leading-4 bg-primary/10 text-primary-text border-primary/20"
               >
                 Obrigatórios
               </Badge>
