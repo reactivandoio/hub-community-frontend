@@ -18,6 +18,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { UserProfileDetailsSkeleton } from '@/components/user-profile-details-skeleton';
+import { safeHttpUrl } from '@/lib/community-link';
 import { GET_USER_BY_USERNAME } from '@/lib/queries';
 import { UserProfileResponse } from '@/lib/types';
 
@@ -97,7 +98,10 @@ export function UserProfileDetails({ username }: UserProfileDetailsProps) {
 
     const agenda = (user.agenda ?? []).filter((item: any) => item?.event);
     const displayName = (user as any).name || user.username;
-    const userSocials = socialLinks.filter(s => (user as any)[s.key]);
+    // Only http(s) links become buttons (same rule as the community page).
+    const userSocials = socialLinks
+        .map(s => ({ ...s, url: safeHttpUrl((user as any)[s.key]) }))
+        .filter((s): s is typeof s & { url: string } => !!s.url);
 
     return (
         <FadeIn direction="up" duration={0.3}>
@@ -113,33 +117,33 @@ export function UserProfileDetails({ username }: UserProfileDetailsProps) {
                         unoptimized
                     />
                 ) : (
-                    <div className="absolute inset-0 bg-brand-noite" />
+                    <div className="absolute inset-0 bg-muted" />
                 )}
-                <div className="absolute inset-0 bg-black/80" />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent" />
+                {/* Muted scrim over the cover: the text keeps the theme's AA pairs whatever the photo is. */}
+                <div className="absolute inset-0 bg-muted/95" />
 
                 <div className="relative container mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-16 sm:pb-24">
                     <div className="flex flex-col items-center text-center">
-                        <Avatar className="h-28 w-28 sm:h-32 sm:w-32 ring-4 ring-white/20 shadow-2xl">
+                        <Avatar className="h-28 w-28 sm:h-32 sm:w-32 ring-4 ring-background shadow-2xl">
                             <AvatarImage
                                 src={user.speaker?.avatar}
                                 alt={displayName}
                                 className="object-cover"
                             />
-                            <AvatarFallback className="text-2xl sm:text-3xl text-white bg-white/20 backdrop-blur-sm">
+                            <AvatarFallback className="text-2xl sm:text-3xl bg-primary/10 text-primary-text">
                                 {getInitials(displayName)}
                             </AvatarFallback>
                         </Avatar>
 
-                        <h1 className="text-2xl sm:text-3xl font-bold text-white mt-4">
+                        <h1 className="text-2xl sm:text-3xl font-bold text-foreground mt-4">
                             {displayName}
                         </h1>
-                        <p className="text-white/80 text-sm sm:text-base mt-1">
+                        <p className="text-muted-foreground text-sm sm:text-base mt-1">
                             @{user.username}
                         </p>
                         <Badge
                             variant="secondary"
-                            className="mt-3 bg-white/15 text-white border-0 backdrop-blur-sm hover:bg-white/25"
+                            className="mt-3 bg-background text-foreground border border-border hover:bg-background"
                         >
                             Membro Ativo
                         </Badge>
@@ -149,17 +153,16 @@ export function UserProfileDetails({ username }: UserProfileDetailsProps) {
                             <div className="flex items-center gap-3 mt-5">
                                 {userSocials.map(social => {
                                     const Icon = social.icon;
-                                    const url = (user as any)[social.key];
                                     return (
                                         <a
                                             key={social.key}
-                                            href={url}
+                                            href={social.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center justify-center h-10 w-10 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-sm transition-colors"
+                                            className="flex items-center justify-center h-10 w-10 rounded-full bg-background border border-border text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted"
                                             title={social.label}
                                         >
-                                            <Icon className="h-5 w-5 text-white" />
+                                            <Icon className="h-5 w-5" />
                                         </a>
                                     );
                                 })}

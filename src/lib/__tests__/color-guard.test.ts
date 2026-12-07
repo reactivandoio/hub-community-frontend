@@ -59,9 +59,13 @@ describe('guarda de cores: telas da Etapa 7 (REA-101)', () => {
     expect(read(rel).match(/\b(text-muted-foreground|text-primary-text)\/\d+/g) ?? []).toEqual([]);
   });
 
-  it('o topo do perfil não usa preto chapado', () => {
-    expect(read('app/profile/page.tsx')).not.toMatch(/\bbg-black\b/);
-  });
+  it.each(['app/profile/page.tsx', 'components/user-profile-details.tsx'])(
+    '%s: o topo do perfil não usa preto chapado nem branco solto',
+    (rel) => {
+      expect(read(rel)).not.toMatch(/\bbg-black\b/);
+      expect(read(rel).match(/\b[\w-]+-white\/\d+/g) ?? []).toEqual([]);
+    },
+  );
 
   it('o crachá por evento não mostra a mensagem crua do erro', () => {
     expect(read('app/badge-printer/event/[eventSlug]/page.tsx')).not.toMatch(/error\.message/);
