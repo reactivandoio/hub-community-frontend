@@ -142,7 +142,7 @@ export default function ProfilePage() {
           <div className="absolute inset-0 bg-muted" />
         )}
         {/* Muted scrim over the cover: the text keeps the theme's AA pairs whatever the photo is. */}
-        <div className="absolute inset-0 bg-muted/90" />
+        <div className="absolute inset-0 bg-muted/95" />
         <div className="relative container mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-16 sm:pb-24">
           <FadeIn direction="up" duration={0.3}>
             <div className="flex flex-col items-center text-center">
