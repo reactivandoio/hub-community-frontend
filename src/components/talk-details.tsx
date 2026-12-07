@@ -13,6 +13,7 @@ import { ExpandableRichText } from '@/components/ui/expandable-rich-text';
 import { useAuth } from '@/contexts/auth-context';
 import { useLoginPrompt } from '@/contexts/login-prompt-context';
 import { trackViewTalkDetail } from '@/lib/analytics';
+import { safeHttpUrl } from '@/lib/community-link';
 import { GET_TALK_BY_ID } from '@/lib/queries';
 import { TalkResponse } from '@/lib/types';
 import { adjustToBrazilTimezone } from '@/utils/event';
@@ -130,6 +131,8 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
   }
 
   const event = talk.event;
+  // Only an http(s) map link becomes a link (same rule as the community page).
+  const mapsUrl = safeHttpUrl(event?.location?.google_maps_url);
   const eventStartDate = adjustToBrazilTimezone(new Date(event.start_date));
   const eventEndDate = adjustToBrazilTimezone(new Date(event.end_date));
 
@@ -344,9 +347,9 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
                     <p>{event.location.full_address}</p>
                   )}
                   {event.location.city && <p>{event.location.city}</p>}
-                  {event.location.google_maps_url && (
+                  {mapsUrl && (
                     <a
-                      href={event.location.google_maps_url}
+                      href={mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-primary-text underline mt-2 inline-block"
