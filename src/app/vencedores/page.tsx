@@ -105,7 +105,7 @@ export default function VencedoresPage() {
         <Button 
           variant="outline" 
           size="icon" 
-          className="rounded-full bg-slate-900/50 border-slate-700 backdrop-blur-md hover:bg-slate-800"
+          className="rounded-full bg-slate-900/50 border-slate-700 text-slate-50 backdrop-blur-md hover:bg-slate-800 hover:text-slate-50"
           onClick={() => window.history.back()}
         >
           <ArrowLeft className="w-5 h-5" />
@@ -128,7 +128,7 @@ export default function VencedoresPage() {
             <div className="flex gap-2">
               <Button 
                 variant="outline"
-                className="rounded-full bg-slate-900/50 border-slate-700 backdrop-blur-md hover:bg-slate-800 gap-2 px-6"
+                className="rounded-full bg-slate-900/50 border-slate-700 text-slate-50 backdrop-blur-md hover:bg-slate-800 hover:text-slate-50 gap-2 px-6"
                 onClick={exportAsImage}
               >
                 <Camera className="w-4 h-4" />
