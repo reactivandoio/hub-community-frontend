@@ -31,3 +31,39 @@ describe('guarda de cores (REA-101)', () => {
     expect(offenders.map((f) => path.relative(SRC, f))).toEqual([]);
   });
 });
+
+// REA-101 Etapa 7: the remaining public screens (and two staff screens) moved to the brand tokens.
+// They must not drift back to the old palette or to washed-out text.
+describe('guarda de cores: telas da Etapa 7 (REA-101)', () => {
+  const ETAPA_7 = [
+    'components/talk-details.tsx',
+    'components/talk-card.tsx',
+    'components/user-profile-details.tsx',
+    'components/cookie-settings-modal.tsx',
+    'components/event-details.tsx',
+    'app/not-found.tsx',
+    'app/about/page.tsx',
+    'app/profile/page.tsx',
+    'app/vencedores/page.tsx',
+    'app/checkin/[eventSlug]/page.tsx',
+    'app/badge-printer/live/[eventSlug]/page.tsx',
+    'app/badge-printer/event/[eventSlug]/page.tsx',
+  ];
+  const read = (rel: string) => readFileSync(path.join(SRC, rel), 'utf8');
+
+  it.each(ETAPA_7)('%s: sem blue-, rose-, indigo-, purple-, violet- ou emerald-', (rel) => {
+    expect(read(rel).match(/\b(blue|rose|indigo|purple|violet|emerald)-\d{2,3}\b/g) ?? []).toEqual([]);
+  });
+
+  it.each(ETAPA_7)('%s: texto secundário e ícones da marca sem transparência (AA)', (rel) => {
+    expect(read(rel).match(/\b(text-muted-foreground|text-primary-text)\/\d+/g) ?? []).toEqual([]);
+  });
+
+  it('o topo do perfil não usa preto chapado', () => {
+    expect(read('app/profile/page.tsx')).not.toMatch(/\bbg-black\b/);
+  });
+
+  it('o crachá por evento não mostra a mensagem crua do erro', () => {
+    expect(read('app/badge-printer/event/[eventSlug]/page.tsx')).not.toMatch(/error\.message/);
+  });
+});
