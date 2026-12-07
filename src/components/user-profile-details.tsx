@@ -38,7 +38,7 @@ function getInitials(str: string) {
 const socialLinks = [
     { key: 'instagram', icon: Instagram, color: 'text-pink-500', label: 'Instagram' },
     { key: 'twitter', icon: Twitter, color: 'text-sky-500', label: 'Twitter / X' },
-    { key: 'linkedin', icon: Linkedin, color: 'text-blue-600', label: 'LinkedIn' },
+    { key: 'linkedin', icon: Linkedin, color: 'text-primary-text', label: 'LinkedIn' },
     { key: 'github', icon: Github, color: 'text-foreground', label: 'GitHub' },
     { key: 'website', icon: Globe, color: 'text-primary-text', label: 'Website' },
 ] as const;
@@ -221,7 +221,7 @@ export function UserProfileDetails({ username }: UserProfileDetailsProps) {
                                                     <p className="font-semibold text-foreground line-clamp-2 group-hover:text-primary-text transition-colors">
                                                         {item?.event?.title}
                                                     </p>
-                                                    <ExternalLink className="h-4 w-4 text-muted-foreground/40 group-hover:text-primary-text/60 transition-colors flex-shrink-0 ml-2" />
+                                                    <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary-text transition-colors flex-shrink-0 ml-2" />
                                                 </div>
                                             </Link>
                                         ))}

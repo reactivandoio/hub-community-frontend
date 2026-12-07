@@ -141,7 +141,7 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-4">
             {talk.highlight && (
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-[13px] font-semibold bg-highlight text-highlight-foreground">
                 Destaque
               </span>
             )}
@@ -152,14 +152,14 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
           </h1>
 
           {/* Local e Duração Section */}
-          <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6">
+          <div className="bg-muted border-l-4 border-primary p-4 mb-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Local */}
               {talk.room_description && (
                 <div className="flex items-center">
                   <div className="flex-shrink-0">
                     <svg
-                      className="h-5 w-5 text-blue-400"
+                      className="h-5 w-5 text-primary-text"
                       viewBox="0 0 20 20"
                       fill="currentColor"
                     >
@@ -171,10 +171,10 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
                     </svg>
                   </div>
                   <div className="ml-3">
-                    <p className="text-xs font-medium text-blue-600 uppercase tracking-wide">
+                    <p className="text-[13px] font-medium text-muted-foreground uppercase tracking-wide">
                       Local
                     </p>
-                    <p className="text-sm font-medium text-blue-700">
+                    <p className="text-sm font-medium text-foreground">
                       {talk.room_description}
                     </p>
                   </div>
@@ -186,7 +186,7 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
                 <div className="flex items-center">
                   <div className="flex-shrink-0">
                     <svg
-                      className="h-5 w-5 text-blue-400"
+                      className="h-5 w-5 text-primary-text"
                       viewBox="0 0 20 20"
                       fill="currentColor"
                     >
@@ -198,10 +198,10 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
                     </svg>
                   </div>
                   <div className="ml-3">
-                    <p className="text-xs font-medium text-blue-600 uppercase tracking-wide">
+                    <p className="text-[13px] font-medium text-muted-foreground uppercase tracking-wide">
                       Duração
                     </p>
-                    <p className="text-sm font-medium text-blue-700">
+                    <p className="text-sm font-medium text-foreground">
                       {talk.subtitle}
                     </p>
                   </div>
@@ -250,7 +250,7 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
                       alt={speaker.name}
                       className="object-cover"
                     />
-                    <AvatarFallback className="text-lg font-semibold bg-blue-100 text-blue-800">
+                    <AvatarFallback className="text-lg font-semibold bg-primary/10 text-primary-text">
                       {speaker.name
                         .split(' ')
                         .map(n => n[0])
@@ -281,7 +281,7 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
                           href={social.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-gray-400 hover:text-blue-600 transition-colors"
+                          className="text-muted-foreground hover:text-primary-text transition-colors"
                           title={social.social_media}
                         >
                           {getSocialIcon(social.social_media)}
@@ -349,7 +349,7 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
                       href={event.location.google_maps_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 hover:text-blue-800 underline mt-2 inline-block"
+                      className="text-primary-text underline mt-2 inline-block"
                     >
                       Ver no Google Maps
                     </a>
@@ -378,10 +378,10 @@ export function TalkDetails({ talkId }: TalkDetailsProps) {
               refetchComments={() => commentsRef.current?.refetch()}
             />
           ) : (
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 text-center">
-              <div className="text-blue-800 mb-4">
+            <div className="bg-muted border border-border rounded-lg p-6 text-center">
+              <div className="text-foreground mb-4">
                 <svg
-                  className="mx-auto h-12 w-12 text-blue-400 mb-4"
+                  className="mx-auto h-12 w-12 text-primary-text mb-4"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
