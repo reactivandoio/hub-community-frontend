@@ -568,26 +568,26 @@ export default function LiveBadgePrinterPage() {
               </CardHeader>
               <CardContent>
                 {/* Stats */}
-                <div className="grid grid-cols-3 gap-4 mb-6">
-                  <div className="bg-muted/50 p-4 rounded-xl border border-border/50 text-center">
+                <div className="grid grid-cols-3 gap-2 xl:gap-4 mb-6">
+                  <div className="bg-muted/50 px-2 py-4 xl:px-4 rounded-xl border border-border/50 text-center">
                     <div className="text-3xl font-bold">{totalSignups}</div>
-                    <div className="text-[13px] uppercase font-bold text-muted-foreground tracking-wider mt-1">
+                    <div className="text-[13px] normal-case tracking-normal font-bold text-muted-foreground mt-1">
                       Inscritos
                     </div>
                   </div>
-                  <div className="bg-primary/10 p-4 rounded-xl border border-primary/20 text-center">
+                  <div className="bg-primary/10 px-2 py-4 xl:px-4 rounded-xl border border-primary/20 text-center">
                     <div className="text-3xl font-bold text-primary-text">
                       {checkedInCount}
                     </div>
-                    <div className="text-[13px] uppercase font-bold text-primary-text tracking-wider mt-1">
+                    <div className="text-[13px] normal-case tracking-normal font-bold text-primary-text mt-1">
                       Check-ins
                     </div>
                   </div>
-                  <div className="bg-green-500/10 p-4 rounded-xl border border-green-500/20 text-center">
+                  <div className="bg-green-500/10 px-2 py-4 xl:px-4 rounded-xl border border-green-500/20 text-center">
                     <div className="text-3xl font-bold text-green-700 dark:text-green-400">
                       {printedCount}
                     </div>
-                    <div className="text-[13px] uppercase font-bold text-green-700 dark:text-green-400 tracking-wider mt-1">
+                    <div className="text-[13px] normal-case tracking-normal font-bold text-green-700 dark:text-green-400 mt-1">
                       Impressos
                     </div>
                   </div>
