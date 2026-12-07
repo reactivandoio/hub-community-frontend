@@ -35,6 +35,7 @@ import { useLoginPrompt } from '@/contexts/login-prompt-context';
 import { useCouponLink } from '@/hooks/use-coupon-link';
 import { usePageVisitTracker, useTracking } from '@/hooks/use-tracking';
 import { trackViewEventDetail } from '@/lib/analytics';
+import { safeHttpUrl } from '@/lib/community-link';
 import { eventPriceSummary } from '@/lib/event-price';
 import { richTextToMarkdown } from '@/lib/rich-text';
 import { ctaTracksSignup, hasInternalRegistration, signupCta, signupPriceLine, slotsLeft } from '@/lib/signup-cta';
@@ -222,7 +223,8 @@ export function EventDetails({ slugOrId }: EventDetailsProps) {
   const cta = signupCta({
     eventPath: `/events/${event.slug || slugOrId}`,
     hasInternalRegistration: hasInternalRegistration(event.products),
-    subscriptionLink: event.subscription_link,
+    // A link that is not http(s) never becomes a button (same rule as the community page).
+    subscriptionLink: safeHttpUrl(event.subscription_link),
     signedUp: !!isAlreadySignedUp,
     summary: priceSummary,
     coupon: linkCoupon,
