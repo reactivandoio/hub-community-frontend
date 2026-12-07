@@ -163,6 +163,22 @@ describe('EventDetails (REA-101 botões de inscrição)', () => {
     }
   });
 
+  // REA-101 Etapa 7: the organizer's link goes through safeHttpUrl, like the community page does.
+  it.each(['javascript:alert(1)', 'data:text/html,oi', 'ftp://exemplo.com/e', 'sympla.com/e'])(
+    'link externo que não é http(s) (%s): nunca vira botão',
+    (link) => {
+      Object.assign(event, {
+        products: [],
+        subscription_link: link,
+        description: 'Um encontro sobre React.',
+      });
+      renderPage();
+      expect(queroIr()).toHaveLength(0);
+      expect(document.querySelector(`a[href="${link}"]`)).toBeNull();
+      expect(screen.getAllByRole('button', { name: 'Inscrição indisponível' })).toHaveLength(1);
+    },
+  );
+
   it('sem inscrição interna nem link: só um botão desabilitado "Inscrição indisponível" no topo', () => {
     Object.assign(event, { products: [], subscription_link: null, description: 'Um encontro sobre React.' });
     renderPage();

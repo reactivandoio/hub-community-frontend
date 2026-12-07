@@ -56,7 +56,7 @@ export function CookieSettingsModal({
               </div>
               <Badge
                 variant="secondary"
-                className="text-xs bg-primary/10 text-primary-text border-primary/20"
+                className="text-[13px] leading-4 bg-primary/10 text-primary-text border-primary/20"
               >
                 Sempre Ativos
               </Badge>
@@ -83,8 +83,8 @@ export function CookieSettingsModal({
           <div className="rounded-xl border border-border/50 bg-card p-4">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
-                  <BarChart3 className="h-4 w-4 text-blue-500" />
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <BarChart3 className="h-4 w-4 text-primary-text" />
                 </div>
                 <h4 className="font-semibold text-sm">
                   Cookies de Analytics
@@ -92,7 +92,7 @@ export function CookieSettingsModal({
               </div>
               <Badge
                 variant="secondary"
-                className="text-xs bg-blue-500/10 text-blue-500 border-blue-500/20"
+                className="text-[13px] leading-4 bg-primary/10 text-primary-text border-primary/20"
               >
                 Obrigatórios
               </Badge>
@@ -125,7 +125,7 @@ export function CookieSettingsModal({
           {/* Notice */}
           <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
             <div className="flex items-start gap-2.5">
-              <Shield className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
+              <Shield className="h-4 w-4 text-amber-700 dark:text-amber-400 mt-0.5 shrink-0" />
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Para utilizar o Hub Community, é necessário aceitar todos os
                 cookies listados acima. Caso não concorde com o uso dessas

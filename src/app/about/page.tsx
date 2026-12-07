@@ -36,8 +36,8 @@ const values = [
     title: 'Comunidade',
     description:
       'Acreditamos no poder da colaboração e do compartilhamento de conhecimento.',
-    color: 'text-blue-500',
-    bg: 'bg-blue-500/10',
+    color: 'text-primary-text',
+    bg: 'bg-primary/10',
   },
   {
     icon: Target,
@@ -52,16 +52,16 @@ const values = [
     title: 'Paixão',
     description:
       'Somos apaixonados por tecnologia e pelo crescimento da comunidade tech.',
-    color: 'text-rose-500',
-    bg: 'bg-rose-500/10',
+    color: 'text-primary-text',
+    bg: 'bg-primary/10',
   },
   {
     icon: Zap,
     title: 'Inovação',
     description:
       'Buscamos sempre novas formas de melhorar a experiência dos usuários.',
-    color: 'text-amber-500',
-    bg: 'bg-amber-500/10',
+    color: 'text-primary-text',
+    bg: 'bg-primary/10',
   },
 ];
 
@@ -220,8 +220,8 @@ export default function AboutPage() {
         <AnimateOnScroll>
           <section className="mb-20">
             <div className="flex items-center gap-2 mb-2">
-              <Heart className="h-5 w-5 text-rose-500" />
-              <span className="text-sm font-semibold text-rose-500 uppercase tracking-wider">
+              <Heart className="h-5 w-5 text-primary-text" />
+              <span className="text-sm font-semibold text-primary-text uppercase tracking-wider">
                 Valores
               </span>
             </div>
@@ -293,10 +293,10 @@ export default function AboutPage() {
                       <h3 className="text-base font-semibold text-foreground mb-0.5">
                         {member.name}
                       </h3>
-                      <p className="text-xs font-medium text-primary-text mb-3">
+                      <p className="text-[13px] font-medium text-primary-text mb-3">
                         {member.role}
                       </p>
-                      <p className="text-xs text-muted-foreground leading-relaxed mb-4 line-clamp-3">
+                      <p className="text-[13px] text-muted-foreground leading-relaxed mb-4 line-clamp-3">
                         {member.bio}
                       </p>
 

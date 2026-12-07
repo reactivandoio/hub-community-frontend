@@ -139,34 +139,34 @@ export default function ProfilePage() {
             unoptimized
           />
         ) : (
-          <div className="absolute inset-0 bg-brand-noite" />
+          <div className="absolute inset-0 bg-muted" />
         )}
-        <div className="absolute inset-0 bg-black/80" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent" />
+        {/* Muted scrim over the cover: the text keeps the theme's AA pairs whatever the photo is. */}
+        <div className="absolute inset-0 bg-muted/95" />
         <div className="relative container mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-16 sm:pb-24">
           <FadeIn direction="up" duration={0.3}>
             <div className="flex flex-col items-center text-center">
-              <Avatar className="h-28 w-28 sm:h-32 sm:w-32 ring-4 ring-white/20 shadow-2xl">
+              <Avatar className="h-28 w-28 sm:h-32 sm:w-32 ring-4 ring-background shadow-2xl">
                 <AvatarImage
                   src={user?.avatar}
                   alt={user?.name || user?.username}
                   className="object-cover"
                 />
-                <AvatarFallback className="text-2xl sm:text-3xl text-white bg-white/20 backdrop-blur-sm">
+                <AvatarFallback className="text-2xl sm:text-3xl bg-primary/10 text-primary-text">
                   {user?.name
                     ? getInitials(user.name)
                     : user?.username?.charAt(0)?.toUpperCase() || 'U'}
                 </AvatarFallback>
               </Avatar>
-              <h1 className="text-2xl sm:text-3xl font-bold text-white mt-5">
+              <h1 className="text-2xl sm:text-3xl font-bold text-foreground mt-5">
                 {user?.name || 'Usuário'}
               </h1>
-              <p className="text-white/70 text-base mt-1">
+              <p className="text-muted-foreground text-base mt-1">
                 @{user?.username}
               </p>
               <Badge
                 variant="secondary"
-                className="mt-3 bg-white/15 text-[13px] text-white border-0 backdrop-blur-sm hover:bg-white/25 transition-colors"
+                className="mt-3 bg-background text-[13px] leading-4 text-foreground border border-border hover:bg-background transition-colors"
               >
                 <Shield className="h-3 w-3 mr-1.5" />
                 Membro Ativo
@@ -194,7 +194,7 @@ export default function ProfilePage() {
 
               {/* Email Row */}
               <div className="px-5 sm:px-6 py-3.5 flex items-center gap-4 border-t border-border/40">
-                <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-blue-500/10 text-blue-500 flex-shrink-0">
+                <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary-text flex-shrink-0">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -429,7 +429,7 @@ export default function ProfilePage() {
                 className="w-full px-5 sm:px-6 py-4 flex items-center gap-4 border-t border-border/40 hover:bg-accent/50 transition-colors duration-200 text-left"
                 onClick={() => router.push('/profile/edit')}
               >
-                <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-blue-500/10 text-blue-500 flex-shrink-0">
+                <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 text-primary-text flex-shrink-0">
                   <Pencil className="h-5 w-5" />
                 </div>
                 <div className="flex-1">
@@ -444,7 +444,7 @@ export default function ProfilePage() {
                 href={`/users/${user?.username}`}
                 className="w-full px-5 sm:px-6 py-4 flex items-center gap-4 border-t border-border/40 hover:bg-accent/50 transition-colors duration-200"
               >
-                <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex-shrink-0">
+                <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-secondary text-foreground flex-shrink-0">
                   <ExternalLink className="h-5 w-5" />
                 </div>
                 <div className="flex-1">

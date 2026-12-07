@@ -226,7 +226,7 @@ export function TalkCard({
             {talk.highlight && (
               <Badge
                 variant="default"
-                className="bg-blue-600/80 text-[10px] px-1.5 py-0 h-5"
+                className="text-[13px] leading-4 px-1.5 py-0 h-5 hover:bg-primary"
               >
                 Destaque
               </Badge>

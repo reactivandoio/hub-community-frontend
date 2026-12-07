@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { LoadError } from '@/components/load-error';
 import {
   Select,
   SelectContent,
@@ -404,7 +405,9 @@ export default function EventBadgePrinterPage() {
             </CardHeader>
             <CardContent>
               {error && (
-                <p className="text-sm text-destructive mb-4">Erro ao carregar inscritos: {error.message}</p>
+                <div className="mb-4">
+                  <LoadError what="os inscritos" onRetry={() => refetch()} />
+                </div>
               )}
               <div className="rounded-md border overflow-hidden">
                 <Table>
